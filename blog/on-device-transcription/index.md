@@ -29,6 +29,8 @@ For example, you might have a meeting audio file in a shared company folder and 
 
 On a shared computer, copy or download anything you need before deleting the run from the chat or clearing site data. A TXT export or clipboard copy has its own lifecycle. If your work requires someone else to verify a passage, keep the recording and link the two files by name.
 
+If you are deciding where to transcribe a particular recording, [compare local and cloud transcription by device, connection, and required output](/blog/local-vs-cloud-transcription/).
+
 If you want to try the workflow first, use a short sample you can share freely. [Transcribe an audio file in Studio](/studio/)
 
 ## Sources

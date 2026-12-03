@@ -21,6 +21,16 @@ export const posts: readonly Post[] = [
     related: ["edit-an-audio-transcript", "transcribe-iphone-voice-memos"],
   },
   {
+    slug: "local-vs-cloud-transcription",
+    title: "Local vs Cloud Transcription and When to Use Each",
+    description: "Compare local vs cloud transcription by audio path, hardware, connection, total time, and features. Use examples and a checklist to choose for your recording.",
+    excerpt: "Choose local transcription when your device can handle the recording and plain text meets the task. Consider cloud processing when an approved provider offers features or capacity you need.",
+    coverAlt: "A laptop holds a lime waveform beside a white cloud with a second waveform.",
+    category: "Guides",
+    date: "2026-12-03",
+    related: ["on-device-transcription", "transcribe-long-audio"],
+  },
+  {
     slug: "transcribe-long-audio",
     title: "How to Transcribe a Long Audio Recording in Sections",
     description: "Split a long recording at pauses, transcribe each part, and join the text while keeping timestamps you can use in the original audio.",
