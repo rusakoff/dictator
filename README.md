@@ -2,9 +2,9 @@
 
 # Dictator Dot Bot
 
-Dictator Dot Bot is an on-device transcription chat. Record or attach audio, then read, edit, copy, or download each transcript in the conversation. The English-language interface is built with React, Vite, and [HeroUI](https://heroui.com/).
+Dictator Dot Bot is an independent, open-source project for on-device audio transcription. Record or attach audio, then read, edit, copy, or download each transcript in the conversation. The English-language interface is built with React, Vite, and [HeroUI](https://heroui.com/).
 
-The layout follows the Pinterest Desk chat. Dark mode is the default, with a light mode toggle in the navigation rail. Saved chats are available from the collapsible sidebar. Transcripts created before the chat update appear in **Previous transcripts**.
+Dark mode is the default, with a light mode toggle in the navigation rail. Saved chats are available from the collapsible sidebar. Transcripts created before the chat update appear in **Previous transcripts**.
 
 ## Run locally
 
