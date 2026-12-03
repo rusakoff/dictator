@@ -2,7 +2,7 @@
 
 # Dictator Dot Bot
 
-Dictator Dot Bot is a free, independent, open-source project for on-device audio transcription. The home page at `/` opens the transcription chat in place when you record or send an audio file. The same chat studio is available directly at `/studio/`. It keeps a history of transcripts and offers two models. The English-language interface uses React, Vite, and [HeroUI](https://heroui.com/).
+Dictator Dot Bot is a free, independent, open-source project for on-device audio transcription. The home page at `/` opens the transcription chat in place when you record or send an audio file. The same chat studio is available directly at `/studio/`. It keeps a history of transcripts and offers several local models. The English-language interface uses React, Vite, and [HeroUI](https://heroui.com/).
 
 Dark mode is the default, with a light mode toggle in the navigation rail. Saved chats are available from the collapsible sidebar. Transcripts created before the chat update appear in **Previous transcripts**.
 
@@ -15,9 +15,9 @@ npm run dev
 
 Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build the site into `dist/`. Serve `studio/index.html` at `/studio/` and the blog's directory indexes under `/blog/`.
 
-Choose Whisper Tiny or Base in the composer, then select the spoken language or use Auto-detect. Available languages include English, Russian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Auto-detect compares those languages using up to the first 30 seconds. Transcripts stay in the spoken language.
+Choose a model in the composer. Whisper supports English, Russian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Its Auto-detect option compares those languages using up to the first 30 seconds. Moonshine specializes in English. GigaAM recognizes Russian and English without a language setting. Transcripts stay in the spoken language.
 
-The browser downloads the selected multilingual model from Hugging Face on first use and caches it for reuse when browser storage is available. The quantized weights are about 41 MB for [Whisper Tiny](https://huggingface.co/onnx-community/whisper-tiny) and 77 MB for [Whisper Base](https://huggingface.co/onnx-community/whisper-base). The browser also downloads the WebAssembly runtime and tokenizer. A Web Worker processes audio locally. Recent audio is available for playback while the tab is open, and transcripts and edits are saved in the browser.
+The browser downloads the selected model from Hugging Face on first use or when you press **Preload model**. It caches the files when browser storage is available. The quantized weights are about 41 MB for [Whisper Tiny](https://huggingface.co/onnx-community/whisper-tiny), 77 MB for [Whisper Base](https://huggingface.co/onnx-community/whisper-base), 28 MB for [Moonshine Tiny](https://huggingface.co/onnx-community/moonshine-tiny-ONNX), 63 MB for [Moonshine Base](https://huggingface.co/onnx-community/moonshine-base-ONNX), and 152 MB for [GigaAM v4 INT4](https://huggingface.co/ai-babai/gigaam-v4-onnx/tree/main/ctc-e2e). The browser also downloads the WebAssembly runtime and other model files. A Web Worker processes audio locally. Recent audio is available for playback while the tab is open, and transcripts and edits are saved in the browser.
 
 ## Blog
 

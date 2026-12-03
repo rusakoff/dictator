@@ -40,6 +40,7 @@ export function ChatComposer({
   const primaryAction = useRef<HTMLButtonElement>(null)
   const [dragging, setDragging] = useState(false)
   const controlsDisabled = recording || requesting || busy
+  const selectedModel = models[model]
   const chooseAudio = () => fileInput.current?.click()
   const preloadButtonRef = useCallback((button: HTMLButtonElement | null) => {
     if (!button) return
@@ -121,23 +122,31 @@ export function ChatComposer({
                 <ListBox>
                   {Object.entries(models).map(([id, option]) => (
                     <ListBox.Item id={id} key={id} textValue={option.label}>
-                      {option.label}<span className="model-size">{option.weight} MB</span><ListBox.ItemIndicator />
+                      <span>
+                        {option.label}
+                        {option.engine !== "whisper" && <small className="model-language-note">{option.languages}</small>}
+                      </span>
+                      <span className="model-size">{option.weight} MB</span><ListBox.ItemIndicator />
                     </ListBox.Item>
                   ))}
                 </ListBox>
               </Select.Popover>
             </Select>
-            <Select className="composer-select language-select" aria-label="Spoken language" value={language}
-              onChange={(value) => { if (isSpeechLanguage(value)) onLanguage(value) }} isDisabled={controlsDisabled}>
-              <Select.Trigger><Languages aria-hidden="true" /><Select.Value /><Select.Indicator /></Select.Trigger>
-              <Select.Popover className="composer-menu">
-                <ListBox>
-                  {Object.entries(speechLanguages).map(([code, label]) => (
-                    <ListBox.Item id={code} key={code} textValue={label}>{label}<ListBox.ItemIndicator /></ListBox.Item>
-                  ))}
-                </ListBox>
-              </Select.Popover>
-            </Select>
+            {selectedModel.engine === "whisper" ? (
+              <Select className="composer-select language-select" aria-label="Spoken language" value={language}
+                onChange={(value) => { if (isSpeechLanguage(value)) onLanguage(value) }} isDisabled={controlsDisabled}>
+                <Select.Trigger><Languages aria-hidden="true" /><Select.Value /><Select.Indicator /></Select.Trigger>
+                <Select.Popover className="composer-menu">
+                  <ListBox>
+                    {Object.entries(speechLanguages).map(([code, label]) => (
+                      <ListBox.Item id={code} key={code} textValue={label}>{label}<ListBox.ItemIndicator /></ListBox.Item>
+                    ))}
+                  </ListBox>
+                </Select.Popover>
+              </Select>
+            ) : (
+              <span className="composer-model-language"><Languages aria-hidden="true" />{selectedModel.languages}</span>
+            )}
           </div>
           <div className="composer-actions">
             {!controlsDisabled && (preload || !modelReady) && (

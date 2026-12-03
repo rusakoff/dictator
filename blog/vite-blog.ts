@@ -48,6 +48,7 @@ function documentHtml({ path, title, description, body, data, post }: {
     ${post ? `<meta property="article:published_time" content="${post.date}" />` : ""}
     <meta name="theme-color" content="#141414" />
     <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <link rel="stylesheet" href="/src/theme.css" />
     <link rel="stylesheet" href="/src/brand.css" />
     <link rel="stylesheet" href="/src/landing.css" />
     <link rel="stylesheet" href="/src/blog.css" />

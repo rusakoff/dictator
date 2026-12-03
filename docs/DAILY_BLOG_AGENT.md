@@ -1,6 +1,8 @@
 # Daily article workflow for Dictator Bot
 
-On each scheduled run, write exactly one original English-language article for Dictator.bot and integrate it into the blog. Deliver the article in the repository with its metadata, internal links, and search intent mapping. Carry the work through a successful local build. If you are retrying a run that already added its article, resume or verify that article.
+In Orca, Dictator handles the site owner's requests for new Dictator.bot blog articles. Dictator uses its `daily-blog` skill alongside this guide.
+
+For each scheduled run or direct request to write a new article, write exactly one original English-language article for Dictator.bot and integrate it into the blog. Deliver the article in the repository with its metadata, internal links, and search intent mapping. Carry the work through a successful local build. If you are retrying a run that already added its article, resume or verify that article.
 
 Work in the Dictator Bot checkout. Preserve existing work and follow the repository and environment instructions. An article run authorizes local editorial changes. Commit, push, deploy, or submit URLs for indexing only when the task expressly includes that action.
 

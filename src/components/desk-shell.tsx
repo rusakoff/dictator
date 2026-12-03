@@ -1,16 +1,8 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react"
 import { Button } from "@heroui/react"
 import { CircleHelp, MessageSquare, Moon, PanelLeft, Plus, Shield, Sun } from "lucide-react"
 import type { ChatSummary } from "@/lib/records"
-
-type Theme = "dark" | "light"
-
-const THEME_KEY = "dictator-bot-theme"
-
-function readTheme(): Theme {
-  try { return localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark" }
-  catch { return "dark" }
-}
+import { currentTheme, setTheme, subscribeToTheme } from "@/lib/theme"
 
 type DeskShellProps = {
   chats: ChatSummary[]
@@ -23,17 +15,10 @@ type DeskShellProps = {
 }
 
 export function DeskShell({ chats, activeId, navigationDisabled, onNewChat, onOpenChat, onHelp, children }: DeskShellProps) {
-  const [theme, setTheme] = useState(readTheme)
+  const theme = useSyncExternalStore(subscribeToTheme, currentTheme)
   const [sidebarOpen, setSidebarOpen] = useState(() => window.matchMedia("(min-width: 761px)").matches)
   const sidebar = useRef<HTMLElement>(null)
   const themeAction = theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
-
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#151515" : "#efefef")
-    try { localStorage.setItem(THEME_KEY, theme) }
-    catch { /* The theme remains available for this tab. */ }
-  }, [theme])
 
   function openChat(id: string) {
     onOpenChat(id)

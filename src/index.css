@@ -13,56 +13,8 @@
 @import "@heroui/styles/components/textarea.css" layer(components);
 
 :root {
-  color-scheme: dark;
-  --app-chrome: #151515;
-  --background: #0a0a0a;
-  --foreground: #dedede;
-  --card: #151515;
-  --primary: #d2d2d2;
-  --primary-foreground: #161616;
-  --secondary: #202020;
-  --muted: #888888;
-  --state-fill: #252525;
-  --accent: #2c2c2c;
-  --accent-foreground: #efefef;
-  --border: #2b2b2b;
-  --input: #353535;
-  --ring: #777777;
-  --sidebar: #111111;
-  --sidebar-foreground: #cccccc;
-  --sidebar-accent: #313131;
-  --signal: #a7bf9c;
-  --danger: #f17878;
-  --radius: 10px;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --app-chrome: #efefef;
-  --background: #ffffff;
-  --foreground: #222222;
-  --card: #ffffff;
-  --primary: #222222;
-  --primary-foreground: #ffffff;
-  --secondary: #f2f2f2;
-  --muted: #666666;
-  --state-fill: #f1f1f1;
-  --accent: #e9e9e9;
-  --accent-foreground: #111111;
-  --border: #dddddd;
-  --input: #cccccc;
-  --ring: #777777;
-  --sidebar: #f7f7f7;
-  --sidebar-foreground: #333333;
-  --sidebar-accent: #e5e5e5;
-  --signal: #3e6650;
-  --danger: #a42b32;
-}
-
-:root[data-theme] {
   --surface: var(--card);
   --overlay: var(--card);
   --default: var(--secondary);
@@ -179,13 +131,16 @@ button:not(:disabled) { cursor: pointer; }
 .composer-select .select__trigger > svg:first-child { width: 14px; height: 14px; flex: none; color: var(--muted); }
 .composer-select .select__indicator { right: 6px; }
 .composer-select .select__value { min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.composer-select .select__value .model-size { display: none; }
+.composer-select .select__value :is(.model-size, .model-language-note) { display: none; }
 .model-select { width: 137px; }
 .language-select { width: 128px; }
 .composer-menu { border: 1px solid var(--border); border-radius: 10px; }
 .composer-menu [role="option"] { min-height: 31px; border-radius: 6px; font-size: 13px; }
 .composer-menu:has(.model-size) { min-width: 185px; }
 .model-size { margin-inline-start: auto; padding-inline-start: 7px; color: var(--muted); font-size: 11px; }
+.model-language-note { display: block; color: var(--muted); font-size: 11px; }
+.composer-model-language { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--muted); font-size: 12px; line-height: 1.2; }
+.composer-model-language svg { width: 14px; height: 14px; flex: none; }
 .button.send-button { min-width: 37px; flex: none; border-radius: 12px; }
 .composer-error { margin: 4px 1px 5px; color: var(--danger); font-size: 13px; }
 .composer-permission-help {
@@ -245,7 +200,7 @@ button:not(:disabled) { cursor: pointer; }
   .composer-options { gap: 2px; }
   .composer-options > .button { width: 30px; }
   .composer-select .select__trigger { padding-inline: 4px 16px; }
-  .composer-select .select__trigger > svg:first-child { display: none; }
+  .composer-select .select__trigger > svg:first-child, .composer-model-language svg { display: none; }
   .composer-select .select__indicator { right: 2px; width: 13px; }
   .model-select { width: 99px; }
   .language-select { width: 93px; }

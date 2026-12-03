@@ -1,7 +1,9 @@
 import { env, pipeline, Tensor, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers"
 import { SAMPLE_RATE } from "./audio"
-import { speechLanguages } from "./languages"
+import { loadGigaAm } from "./gigaam"
+import { speechLanguages, type SpeechLanguage } from "./languages"
 import { models, type ModelId } from "./models"
+import { transcribeChunks } from "./speech-chunks"
 import type { WorkerRequest, WorkerResponse } from "./transcription"
 
 env.allowLocalModels = false
@@ -12,17 +14,42 @@ function send(message: WorkerResponse) {
   self.postMessage(message)
 }
 
-let loaded: { id: ModelId; pipeline: AutomaticSpeechRecognitionPipeline } | undefined
+type Recognizer = {
+  transcribe: (audio: Float32Array, language: SpeechLanguage) => Promise<{ text: string; language: string }>
+  dispose: () => Promise<void>
+}
+type TransformerModel = Exclude<(typeof models)[ModelId], { engine: "gigaam" }>
+
+let loaded: { id: ModelId; recognizer: Recognizer } | undefined
 
 async function load(id: ModelId) {
-  if (loaded?.id === id) return loaded.pipeline
+  if (loaded?.id === id) return loaded.recognizer
 
   const previous = loaded
   loaded = undefined
-  await previous?.pipeline.dispose()
+  await previous?.recognizer.dispose()
 
+  const model = models[id]
+  let acceptingProgress = true
+  let lastProgress = -1
+  function report(progress: number) {
+    if (!acceptingProgress || progress <= lastProgress) return
+    lastProgress = progress
+    send({ type: "progress", progress })
+  }
+
+  try {
+    const recognizer = model.engine === "gigaam" ? await loadGigaAm(model, report) : await loadTransformers(model, report)
+    loaded = { id, recognizer }
+    return recognizer
+  } finally {
+    acceptingProgress = false
+  }
+}
+
+async function loadTransformers(model: TransformerModel, report: (progress: number) => void): Promise<Recognizer> {
   const files = new Map<string, { loaded: number; total: number }>()
-  const recognizer = await pipeline("automatic-speech-recognition", models[id].repository, {
+  const recognizer = await pipeline("automatic-speech-recognition", model.repository, {
     device: "wasm",
     dtype: "q8",
     progress_callback(event) {
@@ -30,13 +57,34 @@ async function load(id: ModelId) {
       files.set(event.file, event)
       const loaded = [...files.values()].reduce((sum, file) => sum + file.loaded, 0)
       const observedTotal = [...files.values()].reduce((sum, file) => sum + file.total, 0)
-      const total = Math.max(observedTotal, models[id].weight * 1_000_000)
-      send({ type: "progress", progress: Math.min(98, Math.floor(100 * loaded / total)) })
+      const total = Math.max(observedTotal, model.weight * 1_000_000)
+      report(Math.min(98, Math.floor(100 * loaded / total)))
     },
   })
 
-  loaded = { id, pipeline: recognizer }
-  return recognizer
+  return {
+    dispose: () => recognizer.dispose(),
+    async transcribe(audio, spokenLanguage) {
+      if (model.engine === "moonshine") {
+        const text = await transcribeChunks(audio, async (chunk) => {
+          if (chunk.length >= SAMPLE_RATE) return transcriptText(await recognizer(chunk))
+          // Moonshine budgets decoder tokens in whole seconds.
+          const padded = new Float32Array(SAMPLE_RATE)
+          padded.set(chunk)
+          return transcriptText(await recognizer(padded))
+        })
+        return { text, language: "en" }
+      }
+
+      const language = spokenLanguage === "auto" ? await detectLanguage(recognizer, audio) : spokenLanguage
+      const output = await recognizer(audio, { language, task: "transcribe", chunk_length_s: 25, stride_length_s: 4 })
+      return { text: transcriptText(output), language }
+    },
+  }
+}
+
+function transcriptText(output: Awaited<ReturnType<AutomaticSpeechRecognitionPipeline>>) {
+  return (Array.isArray(output) ? output[0]?.text ?? "" : output.text).trim()
 }
 
 async function detectLanguage({ model, processor }: AutomaticSpeechRecognitionPipeline, audio: Float32Array) {
@@ -78,9 +126,9 @@ async function detectLanguage({ model, processor }: AutomaticSpeechRecognitionPi
 }
 
 self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
-  let transcribe: AutomaticSpeechRecognitionPipeline
+  let recognizer: Recognizer
   try {
-    transcribe = await load(data.model)
+    recognizer = await load(data.model)
     send({ type: "ready" })
   } catch {
     send({ type: "error", message: "Couldn't load the model. Check your connection and try again." })
@@ -89,16 +137,12 @@ self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
   if (data.type === "preload") return
 
   try {
-    const language = data.language === "auto" ? await detectLanguage(transcribe, data.audio) : data.language
-    const result = await transcribe(data.audio, {
-      language,
-      task: "transcribe",
-      chunk_length_s: 25,
-      stride_length_s: 4,
-    })
-    send({ type: "result", language, text: (Array.isArray(result) ? result[0]?.text ?? "" : result.text).trim() })
+    const result = await recognizer.transcribe(data.audio, data.language)
+    send({ type: "result", ...result })
   } catch {
-    const hint = data.language === "auto" ? "Select the spoken language or try a shorter file." : "Try a shorter audio file."
+    const hint = data.language === "auto" && models[data.model].engine === "whisper"
+      ? "Select the spoken language or try a shorter file."
+      : "Try a shorter audio file."
     send({ type: "error", message: `Couldn't transcribe this audio. ${hint}` })
   }
 }
