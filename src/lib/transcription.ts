@@ -7,5 +7,5 @@ export type WorkerRequest = TranscriptionRequest | { type: "preload"; model: Mod
 export type WorkerResponse =
   | { type: "progress"; progress: number }
   | { type: "ready" }
-  | { type: "result"; text: string; language: string }
+  | { type: "result"; text: string; language: string; processingMs: number }
   | { type: "error"; message: string }

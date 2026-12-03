@@ -106,7 +106,8 @@ button:not(:disabled) { cursor: pointer; }
 .transcript-body { min-width: 0; }
 .message-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 28px; color: var(--muted); font-size: 12px; }
 .message-heading strong { color: var(--foreground); font-size: 13px; font-weight: 550; }
-.message-heading strong + span::before { content: '·'; margin-inline-end: 8px; }
+.message-heading span::before { content: '·'; margin-inline-end: 8px; }
+.processing-time { font-variant-numeric: tabular-nums; }
 .transcript-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 3px 0 0; color: var(--foreground); font-size: 15px; line-height: 1.65; }
 .transcription-status { display: flex; align-items: center; gap: 8px; min-height: 26px; color: var(--muted); font-size: 13px; }
 .transcription-status .spinner { width: 14px; height: 14px; }
@@ -132,6 +133,8 @@ button:not(:disabled) { cursor: pointer; }
 .composer-select .select__indicator { right: 6px; }
 .composer-select .select__value { min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .composer-select .select__value :is(.model-size, .model-language-note) { display: none; }
+.compare-select .select__trigger { min-height: 28px; border-color: var(--border); padding-block: 4px; }
+.compare-select .select__value { color: var(--foreground); }
 .model-select { width: 137px; }
 .language-select { width: 128px; }
 .composer-menu { border: 1px solid var(--border); border-radius: 10px; }

@@ -147,15 +147,16 @@ export default function App({ home }: Props) {
     }
   }
 
-  async function submit(clip: AudioClip, retry?: Attempt) {
+  async function submit(clip: AudioClip, options: { retry?: Attempt; model?: ModelId; language?: SpeechLanguage } = {}) {
     if (pending.current) return
+    const { retry, model: jobModel = model, language: jobLanguage = language } = options
     const job: Attempt = {
       id: retry?.id ?? crypto.randomUUID(),
       chatId: retry?.chatId ?? chatId,
       date: retry?.date ?? Date.now(),
       title: clip.name,
       clip,
-      model,
+      model: jobModel,
       status: "preparing",
     }
     setError("")
@@ -169,7 +170,7 @@ export default function App({ home }: Props) {
         if (pending.current?.id !== job.id) return
       }
       setPreloadError(undefined)
-      const result = await client.transcribe(clip.blob, { language, model }, (update) => {
+      const result = await client.transcribe(clip.blob, { language: jobLanguage, model: jobModel }, (update) => {
         if (pending.current?.id !== job.id) return
         updateAttempt({
           status: update.phase,
@@ -178,7 +179,7 @@ export default function App({ home }: Props) {
         })
       })
       if (pending.current?.id !== job.id) return
-      const { id, title, date, chatId: jobChat, model: jobModel } = job
+      const { id, title, date, chatId: jobChat } = job
       const record = { id, title, date, chatId: jobChat, model: jobModel, ...result, seconds: clip.seconds ?? result.seconds }
       pending.current = null
       setReplay((items) => retainAudio(items, id, clip.blob))
@@ -265,7 +266,8 @@ export default function App({ home }: Props) {
           {turns.length ? (
             <section className="chat-history" aria-label="Messages">
               {turns.map((turn) => <ChatTurn key={turn.id} turn={turn} replay={replay[turn.id]} busy={busy || navigationDisabled}
-                onRetry={(attempt) => void submit(attempt.clip, attempt)}
+                onCompare={(clip, target) => void submit(clip, { model: target, language: "auto" })}
+                onRetry={(attempt) => void submit(attempt.clip, { retry: attempt })}
                 onDismiss={(id) => setAttempts((items) => items.filter((item) => item.id !== id))}
                 onEdit={(id, text) => setRecords((items) => items.map((item) => item.id === id ? { ...item, text } : item))}
                 onDelete={setToDelete} onNotice={setError} />)}
@@ -316,8 +318,11 @@ export default function App({ home }: Props) {
 
 function retainAudio(previous: Record<string, Blob>, id: string, audio: Blob) {
   let remaining = MAX_BYTES - audio.size
+  const kept = new Set([audio])
   const entries = Object.entries(previous).reverse().filter(([, blob]) => {
+    if (kept.has(blob)) return true
     if (blob.size > remaining) return false
+    kept.add(blob)
     remaining -= blob.size
     return true
   })

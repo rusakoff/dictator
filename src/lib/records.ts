@@ -9,6 +9,7 @@ export type VoiceRecord = {
   language?: string
   model?: ModelId
   seconds?: number
+  processingMs?: number
   edits?: Partial<Record<"note" | "tasks" | "post", string>>
 }
 

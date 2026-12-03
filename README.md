@@ -15,9 +15,23 @@ npm run dev
 
 Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build the site into `dist/`. Serve `studio/index.html` at `/studio/` and the blog's directory indexes under `/blog/`.
 
-Choose a model in the composer. Whisper supports English, Russian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Its Auto-detect option compares those languages using up to the first 30 seconds. Moonshine specializes in English. GigaAM recognizes Russian and English without a language setting. Transcripts stay in the spoken language.
+Choose a model in the composer. Multilingual Whisper supports English, Russian, Ukrainian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Its Auto-detect option compares those languages using up to the first 30 seconds. The model picker shows the languages of specialized models. Transcripts stay in the spoken language.
 
-The browser downloads the selected model from Hugging Face on first use or when you press **Preload model**. It caches the files when browser storage is available. The quantized weights are about 41 MB for [Whisper Tiny](https://huggingface.co/onnx-community/whisper-tiny), 77 MB for [Whisper Base](https://huggingface.co/onnx-community/whisper-base), 28 MB for [Moonshine Tiny](https://huggingface.co/onnx-community/moonshine-tiny-ONNX), 63 MB for [Moonshine Base](https://huggingface.co/onnx-community/moonshine-base-ONNX), and 152 MB for [GigaAM v4 INT4](https://huggingface.co/ai-babai/gigaam-v4-onnx/tree/main/ctc-e2e). The browser also downloads the WebAssembly runtime and other model files. A Web Worker processes audio locally. Recent audio is available for playback while the tab is open, and transcripts and edits are saved in the browser.
+The browser downloads the selected model from Hugging Face on first use or when you press **Preload model**. It caches the files when browser storage is available. A Web Worker processes audio locally.
+
+| Model | Languages | Approximate weights |
+| --- | --- | ---: |
+| [Whisper Tiny](https://huggingface.co/onnx-community/whisper-tiny) | Multilingual | 41 MB |
+| [Whisper Base](https://huggingface.co/onnx-community/whisper-base) | Multilingual | 77 MB |
+| [Whisper Tiny.en](https://huggingface.co/onnx-community/whisper-tiny.en) | English | 41 MB |
+| [Moonshine Tiny](https://huggingface.co/onnx-community/moonshine-tiny-ONNX) | English | 28 MB |
+| [Moonshine Base](https://huggingface.co/onnx-community/moonshine-base-ONNX) | English | 63 MB |
+| [Moonshine Tiny FR](https://huggingface.co/onnx-community/moonshine-tiny-fr-ONNX) | French | 28 MB |
+| [Moonshine Tiny UK](https://huggingface.co/onnx-community/moonshine-tiny-uk-ONNX) | Ukrainian | 62 MB |
+| [Wav2Vec2 Base](https://huggingface.co/Xenova/wav2vec2-base-960h) | English | 95 MB |
+| [GigaAM v4 INT4](https://huggingface.co/ai-babai/gigaam-v4-onnx/tree/main/ctc-e2e) | Russian and English | 152 MB |
+
+The browser also downloads the WebAssembly runtime and other model files. Use **Try another model** under a transcript to run the same audio through a different model and keep both results in the chat. Each new result shows recognition time after the model is loaded. Recent audio is available for playback and comparison while the tab is open. Transcripts and edits are saved in the browser.
 
 ## Blog
 

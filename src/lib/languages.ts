@@ -2,6 +2,7 @@ export const speechLanguages = {
   auto: "Auto-detect",
   en: "English",
   ru: "Russian",
+  uk: "Ukrainian",
   es: "Spanish",
   fr: "French",
   de: "German",

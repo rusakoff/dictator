@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Button, Spinner, TextArea } from "@heroui/react"
 import { ArrowDownToLine, Check, Copy, FileAudio, Pencil, RotateCcw, Trash2, X } from "lucide-react"
+import { ModelPicker } from "@/components/model-picker"
 import { timecode } from "@/lib/audio"
 import { speechLanguageName } from "@/lib/languages"
 import { models, type ModelId } from "@/lib/models"
@@ -22,6 +23,7 @@ type Props = {
   turn: Turn
   replay?: Blob
   busy: boolean
+  onCompare: (clip: AudioClip, model: ModelId) => void
   onRetry: (attempt: Attempt) => void
   onDismiss: (id: string) => void
   onEdit: (id: string, value: string) => void
@@ -29,7 +31,7 @@ type Props = {
   onNotice: (message: string) => void
 }
 
-export function ChatTurn({ turn, replay, busy, onRetry, onDismiss, onEdit, onDelete, onNotice }: Props) {
+export function ChatTurn({ turn, replay, busy, onCompare, onRetry, onDismiss, onEdit, onDelete, onNotice }: Props) {
   const record = "text" in turn ? turn : undefined
   const attempt = "status" in turn ? turn : undefined
   const audio = attempt?.clip.blob ?? replay
@@ -84,7 +86,15 @@ export function ChatTurn({ turn, replay, busy, onRetry, onDismiss, onEdit, onDel
       <div className="transcript-message">
         <span className="message-mark" aria-hidden="true"><span className="brand-mark" /></span>
         <div className="transcript-body">
-          <header className="message-heading"><strong>{model}</strong>{language && <span>{language}</span>}</header>
+          <header className="message-heading">
+            <strong>{model}</strong>
+            {language && <span>{language}</span>}
+            {record?.processingMs !== undefined && (
+              <span className="processing-time" title="Recognition time after the model is loaded">
+                {(record.processingMs / 1000).toFixed(2)} s processing
+              </span>
+            )}
+          </header>
           {record ? (
             draft !== null ? (
               <>
@@ -102,6 +112,10 @@ export function ChatTurn({ turn, replay, busy, onRetry, onDismiss, onEdit, onDel
                   <Button isIconOnly size="sm" variant="ghost" aria-label="Download transcript" onPress={() => download(record)}><ArrowDownToLine /></Button>
                   <Button isIconOnly size="sm" variant="ghost" aria-label="Edit transcript" onPress={() => setDraft(record.text)}><Pencil /></Button>
                   <Button isIconOnly size="sm" variant="ghost" aria-label="Delete transcript" onPress={() => onDelete(record)}><Trash2 /></Button>
+                  {replay && (
+                    <ModelPicker exclude={record.model} disabled={busy}
+                      onModel={(target) => onCompare({ blob: replay, name: record.title, seconds: record.seconds }, target)} />
+                  )}
                 </div>
               </>
             )

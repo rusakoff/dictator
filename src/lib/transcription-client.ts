@@ -8,7 +8,7 @@ export type TranscriptionProgress = {
   progress?: number
 }
 
-type TranscriptionResult = { text: string; language: string; seconds: number }
+type TranscriptionResult = { text: string; language: string; seconds: number; processingMs: number }
 type JobOptions = { model: ModelId; reject: (error: Error) => void }
 type TranscriptionJob = JobOptions & {
   type: "transcribe"
@@ -112,7 +112,7 @@ export class TranscriptionClient {
           break
         }
         this.active = undefined
-        job.resolve({ text: data.text, language: data.language, seconds: job.seconds })
+        job.resolve({ text: data.text, language: data.language, seconds: job.seconds, processingMs: data.processingMs })
         break
       case "error":
         this.fail(new Error(data.message))

@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState, type CSSProperties } from "react"
 import { Button, ListBox, Select, Spinner } from "@heroui/react"
-import { ArrowDownToLine, ArrowUp, Cpu, FileAudio, Languages, Mic, MicOff, Paperclip, Square, X } from "lucide-react"
+import { ArrowDownToLine, ArrowUp, FileAudio, Languages, Mic, MicOff, Paperclip, Square, X } from "lucide-react"
+import { ModelPicker } from "@/components/model-picker"
 import { timecode } from "@/lib/audio"
 import { isSpeechLanguage, speechLanguages, type SpeechLanguage } from "@/lib/languages"
-import { isModelId, models, type ModelId } from "@/lib/models"
+import { modelLanguageLabel, models, type ModelId } from "@/lib/models"
 import type { RecorderError } from "@/lib/use-recorder"
 
 export type AudioClip = { blob: Blob; name: string; seconds?: number }
@@ -40,7 +41,7 @@ export function ChatComposer({
   const primaryAction = useRef<HTMLButtonElement>(null)
   const [dragging, setDragging] = useState(false)
   const controlsDisabled = recording || requesting || busy
-  const selectedModel = models[model]
+  const fixedLanguages = modelLanguageLabel(models[model])
   const chooseAudio = () => fileInput.current?.click()
   const preloadButtonRef = useCallback((button: HTMLButtonElement | null) => {
     if (!button) return
@@ -115,24 +116,10 @@ export function ChatComposer({
         <div className="composer-controls">
           <div className="composer-options">
             <Button isIconOnly variant="ghost" aria-label="Attach audio" onPress={chooseAudio} isDisabled={controlsDisabled}><Paperclip /></Button>
-            <Select className="composer-select model-select" aria-label="Transcription model" value={model}
-              onChange={(value) => { if (isModelId(value)) onModel(value) }} isDisabled={controlsDisabled}>
-              <Select.Trigger><Cpu aria-hidden="true" /><Select.Value /><Select.Indicator /></Select.Trigger>
-              <Select.Popover className="composer-menu">
-                <ListBox>
-                  {Object.entries(models).map(([id, option]) => (
-                    <ListBox.Item id={id} key={id} textValue={option.label}>
-                      <span>
-                        {option.label}
-                        {option.engine !== "whisper" && <small className="model-language-note">{option.languages}</small>}
-                      </span>
-                      <span className="model-size">{option.weight} MB</span><ListBox.ItemIndicator />
-                    </ListBox.Item>
-                  ))}
-                </ListBox>
-              </Select.Popover>
-            </Select>
-            {selectedModel.engine === "whisper" ? (
+            <ModelPicker model={model} onModel={onModel} disabled={controlsDisabled} />
+            {fixedLanguages ? (
+              <span className="composer-model-language"><Languages aria-hidden="true" />{fixedLanguages}</span>
+            ) : (
               <Select className="composer-select language-select" aria-label="Spoken language" value={language}
                 onChange={(value) => { if (isSpeechLanguage(value)) onLanguage(value) }} isDisabled={controlsDisabled}>
                 <Select.Trigger><Languages aria-hidden="true" /><Select.Value /><Select.Indicator /></Select.Trigger>
@@ -144,8 +131,6 @@ export function ChatComposer({
                   </ListBox>
                 </Select.Popover>
               </Select>
-            ) : (
-              <span className="composer-model-language"><Languages aria-hidden="true" />{selectedModel.languages}</span>
             )}
           </div>
           <div className="composer-actions">

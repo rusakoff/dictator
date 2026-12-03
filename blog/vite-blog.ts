@@ -15,6 +15,7 @@ const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZon
 const markdown = new MarkdownIt()
 const postUrl = (slug: string) => `/blog/${slug}/`
 const postFile = (slug: string) => resolve(blogDirectory, slug, "index.html")
+const coverUrl = (slug: string) => `/blog-images/${slug}/cover.webp`
 const escape = markdown.utils.escapeHtml
 
 type Post = (typeof posts)[number]
@@ -22,6 +23,11 @@ type Post = (typeof posts)[number]
 export const blogInputs = [indexFile, ...posts.map((post) => postFile(post.slug))]
 
 const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+
+function cover(post: Post, className: string, alt: string, prioritize: boolean) {
+  const loading = prioritize ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'
+  return `<img class="${className}" src="${coverUrl(post.slug)}" width="1280" height="720" alt="${escape(alt)}" ${loading} />`
+}
 
 function documentHtml({ path, title, description, body, data, post }: {
   path: string
@@ -45,7 +51,9 @@ function documentHtml({ path, title, description, body, data, post }: {
     <meta property="og:title" content="${escape(title)}" />
     <meta property="og:description" content="${escape(description)}" />
     <meta property="og:url" content="${url}" />
-    ${post ? `<meta property="article:published_time" content="${post.date}" />` : ""}
+    ${post ? `<meta property="article:published_time" content="${post.date}" />
+    <meta property="og:image" content="${origin + coverUrl(post.slug)}" />
+    <meta property="og:image:alt" content="${escape(post.coverAlt)}" />` : ""}
     <meta name="theme-color" content="#141414" />
     <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
     <link rel="stylesheet" href="/src/theme.css" />
@@ -83,10 +91,13 @@ function documentHtml({ path, title, description, body, data, post }: {
 
 function card(post: Post, featured = false) {
   return `<article class="blog-card${featured ? " blog-card--featured" : ""}">
-    <p class="blog-category">${post.category}</p>
-    <h2><a href="${postUrl(post.slug)}">${escape(post.title)}</a></h2>
-    <p class="blog-card-summary">${escape(post.excerpt)}</p>
-    <div class="blog-card-foot"><time datetime="${post.date}">${dateFormat.format(new Date(post.date))}</time>${arrow}</div>
+    ${cover(post, "blog-card-cover", "", featured)}
+    <div class="blog-card-content">
+      <p class="blog-category">${post.category}</p>
+      <h2><a href="${postUrl(post.slug)}">${escape(post.title)}</a></h2>
+      <p class="blog-card-summary">${escape(post.excerpt)}</p>
+      <div class="blog-card-foot"><time datetime="${post.date}">${dateFormat.format(new Date(post.date))}</time>${arrow}</div>
+    </div>
   </article>`
 }
 
@@ -153,6 +164,7 @@ function renderArticle(post: Post) {
         <p class="blog-byline">${siteName} · <time datetime="${post.date}">${dateFormat.format(new Date(post.date))}</time></p>
       </header>
       <div class="blog-article-layout">
+        ${cover(post, "blog-article-cover", post.coverAlt, true)}
         <aside>
           <nav class="blog-toc" aria-label="In this article">
             <p>In this article</p>
@@ -185,6 +197,7 @@ function renderArticle(post: Post) {
           mainEntityOfPage: url,
           datePublished: post.date,
           inLanguage: "en",
+          image: origin + coverUrl(post.slug),
           author,
         },
         {
