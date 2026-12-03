@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0061, U+0063-0064, U+0069, U+006F, U+0072, U+0074;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .24em;
+  font: 700 var(--brand-size, 22px)/1 "Bricolage Grotesque", var(--font-sans, system-ui, sans-serif);
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  background-color: currentColor;
+  mask: url("../assets/icon.svg") center / 120% no-repeat;
+}

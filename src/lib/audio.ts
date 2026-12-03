@@ -2,6 +2,14 @@ export const MAX_SECONDS = 600
 export const MAX_BYTES = 64 * 1024 * 1024
 export const SAMPLE_RATE = 16_000
 
+export function audioFileError(file: File) {
+  if ((!file.type.startsWith("audio/") && !/\.(mp3|wav|m4a|webm|ogg|flac|aac)$/i.test(file.name)) || !file.size) {
+    return "Choose a non-empty audio file."
+  }
+  if (file.size > MAX_BYTES) return "The file is larger than 64 MB."
+  return ""
+}
+
 export async function decodeAudio(blob: Blob) {
   const context = new AudioContext()
   let audio: AudioBuffer

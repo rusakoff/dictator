@@ -8,4 +8,12 @@ export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   optimizeDeps: { include: ["@huggingface/transformers"] },
   worker: { format: "es" },
+  build: {
+    rollupOptions: {
+      input: {
+        home: fileURLToPath(new URL("./index.html", import.meta.url)),
+        studio: fileURLToPath(new URL("./studio/index.html", import.meta.url)),
+      },
+    },
+  },
 })

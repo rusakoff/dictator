@@ -1,19 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { Button, Modal } from "@heroui/react"
 import { AudioLines, Cpu, LockKeyhole, Mic } from "lucide-react"
 import { ChatComposer, type AudioClip } from "@/components/chat-composer"
 import { ChatTurn, type Attempt, type Turn } from "@/components/chat-turn"
 import { DeskShell } from "@/components/desk-shell"
-import { decodeAudio, MAX_BYTES, SAMPLE_RATE } from "@/lib/audio"
+import { audioFileError, MAX_BYTES } from "@/lib/audio"
 import type { SpeechLanguage } from "@/lib/languages"
 import type { ModelId } from "@/lib/models"
 import { chatFor, persistRecords, readRecords, summarizeChats, type VoiceRecord } from "@/lib/records"
-import type { WorkerRequest, WorkerResponse } from "@/lib/transcription"
+import { TranscriptionClient } from "@/lib/transcription-client"
 import { useRecorder } from "@/lib/use-recorder"
 
-export default function App() {
+type Props = { home?: { site: HTMLElement; composerSlot: HTMLElement } }
+
+export default function App({ home }: Props) {
   const [records, setRecords] = useState(readRecords)
-  const [chatId, setChatId] = useState(() => summarizeChats(records)[0]?.id ?? crypto.randomUUID())
+  const [chatId, setChatId] = useState(() => (!home && summarizeChats(records)[0]?.id) || crypto.randomUUID())
+  const [chatOpen, setChatOpen] = useState(!home)
   const [model, setModel] = useState<ModelId>("tiny")
   const [language, setLanguage] = useState<SpeechLanguage>("auto")
   const [attachments, setAttachments] = useState<Record<string, AudioClip & { date: number }>>({})
@@ -22,9 +26,11 @@ export default function App() {
   const [error, setError] = useState("")
   const [helpOpen, setHelpOpen] = useState(false)
   const [toDelete, setToDelete] = useState<VoiceRecord | null>(null)
-  const worker = useRef<Worker | null>(null)
+  const [client] = useState(() => new TranscriptionClient())
   const pending = useRef<Attempt | null>(null)
   const stream = useRef<HTMLDivElement>(null)
+  const launch = useRef<{ bounds?: DOMRect; restoreFocus: boolean } | null>(null)
+  const lastSaved = useRef(records)
 
   const busy = attempts.some((attempt) => attempt.status !== "failed")
   const recorder = useRecorder((blob, seconds) => {
@@ -41,15 +47,46 @@ export default function App() {
   const previousView = useRef<{ id: string; last?: string } | null>(null)
 
   useEffect(() => {
-    try { persistRecords(records) }
+    if (lastSaved.current === records) return
+    try {
+      persistRecords(records)
+      lastSaved.current = records
+    }
     catch { setError("Your browser couldn't save your chats. Download any transcripts you want to keep.") }
   }, [records])
 
   useEffect(() => () => {
-    worker.current?.terminate()
-    worker.current = null
     pending.current = null
-  }, [])
+    client.close()
+  }, [client])
+
+  useLayoutEffect(() => {
+    if (!home || !chatOpen) return
+    home.site.hidden = true
+    window.scrollTo({ top: 0, behavior: "instant" })
+    const composer = document.querySelector<HTMLElement>(".chat-surface .chat-composer")
+    const transition = launch.current
+    launch.current = null
+    let animation: Animation | undefined
+    if (transition?.bounds && composer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const target = composer.getBoundingClientRect()
+      const dx = transition.bounds.left - target.left
+      const dy = transition.bounds.top - target.top
+      animation = composer.animate?.(
+        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
+        { duration: 230, easing: "cubic-bezier(.2,.8,.2,1)" },
+      )
+    }
+    if (transition?.restoreFocus) {
+      const action = composer?.querySelector<HTMLButtonElement>(".send-button")
+      const target = action && !action.disabled ? action : stream.current
+      target?.focus({ preventScroll: true })
+    }
+    return () => {
+      animation?.cancel()
+      home.site.hidden = false
+    }
+  }, [chatOpen, home])
 
   useLayoutEffect(() => {
     const pane = stream.current
@@ -58,7 +95,16 @@ export default function App() {
     const nearEnd = pane.scrollHeight - pane.scrollTop - pane.clientHeight < 120
     if (changed || nearEnd) pane.scrollTop = pane.scrollHeight
     previousView.current = { id: chatId, last: lastTurn?.id }
-  }, [chatId, lastTurn?.id, lastStatus])
+  }, [chatOpen, chatId, lastTurn?.id, lastStatus])
+
+  function enterChat() {
+    if (!home || chatOpen) return
+    launch.current = {
+      bounds: home.composerSlot.querySelector(".chat-composer")?.getBoundingClientRect(),
+      restoreFocus: home.composerSlot.contains(document.activeElement),
+    }
+    setChatOpen(true)
+  }
 
   function updateAttempt(changes: Partial<Attempt>) {
     if (!pending.current) return
@@ -70,49 +116,6 @@ export default function App() {
   function failAttempt(message: string) {
     updateAttempt({ status: "failed", error: message })
     pending.current = null
-  }
-
-  function receive({ data }: MessageEvent<WorkerResponse>) {
-    const job = pending.current
-    if (!job) return
-    switch (data.type) {
-      case "progress":
-        updateAttempt({ progress: Math.max(job.progress ?? 0, data.progress) })
-        break
-      case "ready":
-        updateAttempt({ status: "transcribing" })
-        break
-      case "error":
-        failAttempt(data.message)
-        break
-      case "result": {
-        if (!data.text) {
-          failAttempt("No speech was recognized. Try a recording with clearer speech.")
-          return
-        }
-        const { id, chatId: jobChat, title, date, model: jobModel, clip } = job
-        const record = { id, chatId: jobChat, title, date, model: jobModel, seconds: clip.seconds, text: data.text, language: data.language }
-        pending.current = null
-        setReplay((items) => retainAudio(items, id, clip.blob))
-        setRecords((items) => [record, ...items])
-        setAttempts((items) => items.filter((item) => item.id !== id))
-        break
-      }
-    }
-  }
-
-  function sendToWorker(request: WorkerRequest) {
-    if (!worker.current) {
-      const instance = new Worker(new URL("./lib/transcribe.worker.ts", import.meta.url), { type: "module" })
-      instance.onmessage = receive
-      instance.onerror = () => {
-        instance.terminate()
-        worker.current = null
-        failAttempt("Local transcription is unavailable in this browser.")
-      }
-      worker.current = instance
-    }
-    worker.current.postMessage(request, [request.audio.buffer])
   }
 
   async function submit(clip: AudioClip, retry?: Attempt) {
@@ -130,10 +133,21 @@ export default function App() {
     pending.current = job
     setAttempts((items) => retry ? items.map((item) => item.id === retry.id ? job : item) : [...items, job])
     try {
-      const audio = await decodeAudio(clip.blob)
+      const result = await client.transcribe(clip.blob, { language, model }, (update) => {
+        if (pending.current?.id !== job.id) return
+        updateAttempt({
+          status: update.phase,
+          progress: update.progress,
+          clip: { ...clip, seconds: clip.seconds ?? update.seconds },
+        })
+      })
       if (pending.current?.id !== job.id) return
-      updateAttempt({ clip: { ...clip, seconds: clip.seconds ?? audio.length / SAMPLE_RATE }, status: "loading" })
-      sendToWorker({ audio, language, model })
+      const { id, title, date, chatId: jobChat, model: jobModel } = job
+      const record = { id, title, date, chatId: jobChat, model: jobModel, ...result, seconds: clip.seconds ?? result.seconds }
+      pending.current = null
+      setReplay((items) => retainAudio(items, id, clip.blob))
+      setRecords((items) => [record, ...items])
+      setAttempts((items) => items.filter((item) => item.id !== id))
     } catch (failure) {
       if (pending.current?.id !== job.id) return
       failAttempt(failure instanceof Error && failure.name === "Error" ? failure.message : "Couldn't open this audio file.")
@@ -142,12 +156,9 @@ export default function App() {
 
   function attach(file: File) {
     if (pending.current || navigationDisabled) return
-    if ((!file.type.startsWith("audio/") && !/\.(mp3|wav|m4a|webm|ogg|flac|aac)$/i.test(file.name)) || !file.size) {
-      setError("Choose a non-empty audio file.")
-      return
-    }
-    if (file.size > MAX_BYTES) {
-      setError("The file is larger than 64 MB.")
+    const error = audioFileError(file)
+    if (error) {
+      setError(error)
       return
     }
     setError("")
@@ -178,6 +189,28 @@ export default function App() {
     setToDelete(null)
   }
 
+  const composer = (
+    <ChatComposer model={model} onModel={setModel} language={language} onLanguage={setLanguage}
+      attachment={attachment} onFile={attach} onClear={clearAttachment}
+      onRecord={() => {
+        if (recorder.recording) recorder.stop()
+        else if (!pending.current) {
+          setError("")
+          enterChat()
+          void recorder.start()
+        }
+      }}
+      onSend={() => {
+        if (!attachment || pending.current) return
+        enterChat()
+        clearAttachment()
+        void submit(attachment)
+      }}
+      recording={recorder.recording} requesting={recorder.requesting} elapsed={recorder.elapsed} level={recorder.level} busy={busy} error={error} />
+  )
+
+  if (!chatOpen && home) return createPortal(composer, home.composerSlot)
+
   return (
     <>
       <DeskShell chats={chats} activeId={chatId} navigationDisabled={navigationDisabled}
@@ -203,13 +236,7 @@ export default function App() {
             </div>
           )}
         </div>
-        <ChatComposer model={model} onModel={setModel} language={language} onLanguage={setLanguage}
-          attachment={attachment} onFile={attach} onClear={clearAttachment}
-          onRecord={() => {
-            if (recorder.recording) recorder.stop()
-            else if (!pending.current) { setError(""); void recorder.start() }
-          }} onSend={() => { if (attachment && !pending.current) { clearAttachment(); void submit(attachment) } }}
-          recording={recorder.recording} requesting={recorder.requesting} elapsed={recorder.elapsed} level={recorder.level} busy={busy} error={error} />
+        {composer}
       </DeskShell>
 
       <Modal>

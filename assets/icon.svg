@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#25352c"/>
-  <path d="M17 29v6m6-10v14m6-21v28m6-24v20m6-16v12m6-9v6" stroke="#e6eadb" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="currentColor">
+  <title>Dictator</title>
+  <style>
+    svg { color: #262321; }
+    @media (prefers-color-scheme: dark) { svg { color: #f0eee7; } }
+  </style>
+  <path d="M31 18H49C68 18 78 28 78 43S68 68 49 68H44Q39 68 34.67 70.51L26.06 75.49Q20 79 20 72V29Q20 18 31 18Z" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M40.5 33.6c-5.2 1.2-8.5 5.7-8.5 11.8v1.8a5.8 5.8 0 0 0 11.6 0c0-3.1-2.2-5.4-5.1-5.6.7-2.1 2-3.3 3.8-4.4 2-1.2.5-4.4-1.8-3.6z"/>
+  <path d="M40.5 33.6c-5.2 1.2-8.5 5.7-8.5 11.8v1.8a5.8 5.8 0 0 0 11.6 0c0-3.1-2.2-5.4-5.1-5.6.7-2.1 2-3.3 3.8-4.4 2-1.2.5-4.4-1.8-3.6z" transform="translate(16 0)"/>
 </svg>

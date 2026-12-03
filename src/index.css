@@ -91,8 +91,7 @@ button:not(:disabled) { cursor: pointer; }
 .app-shell[data-sidebar="collapsed"] { --sidebar-width: 48px; }
 .window-bar { grid-column: 1 / -1; display: flex; align-items: center; }
 .window-brand { width: 264px; padding: 0 8px 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.brand { display: flex; align-items: center; gap: 9px; color: var(--sidebar-foreground); font-size: 16px; font-weight: 650; letter-spacing: -.04em; }
-.brand svg { width: 19px; height: 19px; color: var(--signal); }
+.window-brand .brand { --brand-size: 19px; color: var(--sidebar-foreground); }
 .desk-sidebar { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 2px; min-width: 0; min-height: 0; padding-block-end: 8px; }
 .app-shell[data-sidebar="collapsed"] .desk-sidebar { grid-template-columns: 48px; }
 .nav-rail { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding-block: 12px; }

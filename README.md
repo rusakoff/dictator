@@ -2,7 +2,7 @@
 
 # Dictator Dot Bot
 
-Dictator Dot Bot is an independent, open-source project for on-device audio transcription. Record or attach audio, then read, edit, copy, or download each transcript in the conversation. The English-language interface is built with React, Vite, and [HeroUI](https://heroui.com/).
+Dictator Dot Bot is an independent, open-source project for on-device audio transcription. The home page at `/` opens the transcription chat in place when you record or send an audio file. The same chat studio is available directly at `/studio/`. It keeps a history of transcripts and offers two models. The English-language interface uses React, Vite, and [HeroUI](https://heroui.com/).
 
 Dark mode is the default, with a light mode toggle in the navigation rail. Saved chats are available from the collapsible sidebar. Transcripts created before the chat update appear in **Previous transcripts**.
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build the app into `dist/`.
+Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build both pages into `dist/`. Serve `studio/index.html` at `/studio/`.
 
 Choose Whisper Tiny or Base in the composer, then select the spoken language or use Auto-detect. Available languages include English, Russian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Auto-detect compares those languages using up to the first 30 seconds. Transcripts stay in the spoken language.
 

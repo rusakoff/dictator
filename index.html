@@ -3,12 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Record and transcribe audio in your browser with Dictator Dot Bot." />
-    <meta name="theme-color" content="#151515" />
+    <title>Dictator.bot — AI Voice Dictation &amp; Speech-to-Text Bot in Your Browser</title>
+    <meta name="description" content="Turn voice notes into editable text with Dictator.bot. Record or upload audio, transcribe in 11 languages, and copy or export the result from your browser." />
+    <link rel="canonical" href="https://dictator.bot/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dictator.bot" />
+    <meta property="og:title" content="Dictator.bot — AI Voice Dictation &amp; Speech-to-Text" />
+    <meta property="og:description" content="Record or upload audio, transcribe in 11 languages, and copy or export your transcript from your browser." />
+    <meta property="og:url" content="https://dictator.bot/" />
+    <meta name="theme-color" content="#141414" />
     <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
-    <title>Transcription Chat · Dictator Dot Bot</title>
+    <link rel="stylesheet" href="/src/brand.css" />
+    <link rel="stylesheet" href="/src/landing.css" />
   </head>
   <body>
+    <div id="site-home" class="site-home">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header class="site-header">
+        <div class="site-container header-inner">
+          <a class="brand site-brand" href="/" aria-label="Dictator home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>dictator</span>
+          </a>
+          <nav class="site-nav" aria-label="Main navigation">
+            <a class="how-link" href="#how-it-works">How it works</a>
+            <a class="studio-link" href="/studio/">
+              Open Studio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="site-container hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">
+            <span>You Speak.</span>
+            <span>Dictator Writes.</span>
+          </h1>
+          <div id="home-composer" class="home-composer"></div>
+          <noscript><p class="javascript-note">Enable JavaScript to start dictating.</p></noscript>
+        </section>
+
+        <section class="site-container instructions" id="how-it-works" aria-labelledby="instructions-title">
+          <h2 id="instructions-title">How it works</h2>
+          <p class="instructions-summary">Turn voice notes into editable text with AI speech-to-text. Record or upload audio right in your browser, on desktop or mobile.</p>
+          <ul class="dictation-facts" aria-label="Dictation features">
+            <li>No installation</li>
+            <li>11 spoken languages</li>
+            <li>Audio stays on your device</li>
+          </ul>
+          <ol class="steps-list">
+            <li>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/>
+                </svg>
+              </div>
+              <h3>Record or upload</h3>
+              <p>Talk into your microphone or upload an MP3, WAV, or M4A file.</p>
+            </li>
+            <li>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10v4m4-7v10m5-15v20m5-15v10m4-7v4"/>
+                </svg>
+              </div>
+              <h3>Get an editable transcript</h3>
+              <p>Dictator transcribes your audio in the browser, in the language you spoke.</p>
+            </li>
+            <li>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+                </svg>
+              </div>
+              <h3>Copy or export</h3>
+              <p>Review and edit your text, then copy it or download a TXT file.</p>
+            </li>
+          </ol>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-container">
+          <small>© 2026 Dictator.bot. Independent AI Voice Dictation &amp; Transcription Service. Not affiliated with, endorsed by, or connected to Telegram Messenger Inc. or any third-party messaging platforms.</small>
+        </div>
+      </footer>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

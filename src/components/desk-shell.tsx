@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Button } from "@heroui/react"
-import { AudioLines, CircleHelp, MessageSquare, Moon, PanelLeft, Plus, Sun } from "lucide-react"
+import { CircleHelp, MessageSquare, Moon, PanelLeft, Plus, Sun } from "lucide-react"
 import type { ChatSummary } from "@/lib/records"
 
 type Theme = "dark" | "light"
@@ -44,10 +44,10 @@ export function DeskShell({ chats, activeId, navigationDisabled, onNewChat, onOp
     <div className="app-shell" data-sidebar={sidebarOpen ? "open" : "collapsed"}>
       <header className="window-bar">
         <div className="window-brand">
-          <div className="brand">
-            <AudioLines aria-hidden="true" />
-            <span>Dictator Dot Bot</span>
-          </div>
+          <a className="brand" href="/" aria-label="Dictator home">
+            <span className="brand-mark" aria-hidden="true" />
+            <span>dictator</span>
+          </a>
           <Button isIconOnly variant="ghost" className="rail-button sidebar-toggle"
             aria-label={sidebarOpen ? "Hide sidebar" : "Show sidebar"}
             aria-expanded={sidebarOpen} aria-controls="workspace-sidebar" onPress={() => setSidebarOpen((open) => !open)}>
