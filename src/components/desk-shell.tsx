@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { Button } from "@heroui/react"
-import { CircleHelp, MessageSquare, Moon, PanelLeft, Plus, Sun } from "lucide-react"
+import { CircleHelp, MessageSquare, Moon, PanelLeft, Plus, Shield, Sun } from "lucide-react"
 import type { ChatSummary } from "@/lib/records"
 
 type Theme = "dark" | "light"
@@ -65,6 +65,7 @@ export function DeskShell({ chats, activeId, navigationDisabled, onNewChat, onOp
               else sidebar.current?.scrollTo(0, 0)
             }}><Plus /></Button>
           <div className="rail-group rail-footer">
+            <Button isIconOnly variant="ghost" className="rail-button" aria-label="Analytics settings" data-analytics-settings=""><Shield /></Button>
             <Button isIconOnly variant="ghost" className="rail-button" aria-label={themeAction}
               onPress={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun /> : <Moon />}</Button>
             <Button isIconOnly variant="ghost" className="rail-button" aria-label="How it works" onPress={onHelp}><CircleHelp /></Button>

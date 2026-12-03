@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: '22'
       - name: Build and type-check the site
+        env:
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
         run: |
           npm ci
           npm run build

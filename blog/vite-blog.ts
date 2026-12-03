@@ -71,10 +71,11 @@ function documentHtml({ path, title, description, body, data, post }: {
       <footer class="site-footer">
         <div class="site-container blog-footer">
           <small>© 2026 Dictator.bot</small>
-          <nav aria-label="Footer"><a href="https://github.com/rusakoff/dictator">GitHub</a><a href="/LICENSE.txt" rel="license">MIT License</a></nav>
+          <nav aria-label="Footer"><a href="https://github.com/rusakoff/dictator">GitHub</a><a href="/LICENSE.txt" rel="license">MIT License</a><button type="button" data-analytics-settings>Analytics settings</button></nav>
         </div>
       </footer>
     </div>
+    <script type="module" src="/src/analytics.ts"></script>
   </body>
 </html>`
 }

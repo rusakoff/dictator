@@ -5,6 +5,7 @@ import { AudioLines, Cpu, LockKeyhole, Mic } from "lucide-react"
 import { ChatComposer, type AudioClip } from "@/components/chat-composer"
 import { ChatTurn, type Attempt, type Turn } from "@/components/chat-turn"
 import { DeskShell } from "@/components/desk-shell"
+import { trackAnalytics } from "@/lib/analytics"
 import { audioFileError, MAX_BYTES } from "@/lib/audio"
 import type { SpeechLanguage } from "@/lib/languages"
 import type { ModelId } from "@/lib/models"
@@ -132,6 +133,7 @@ export default function App({ home }: Props) {
     setError("")
     pending.current = job
     setAttempts((items) => retry ? items.map((item) => item.id === retry.id ? job : item) : [...items, job])
+    trackAnalytics("transcription_started")
     try {
       const result = await client.transcribe(clip.blob, { language, model }, (update) => {
         if (pending.current?.id !== job.id) return
@@ -148,6 +150,7 @@ export default function App({ home }: Props) {
       setReplay((items) => retainAudio(items, id, clip.blob))
       setRecords((items) => [record, ...items])
       setAttempts((items) => items.filter((item) => item.id !== id))
+      trackAnalytics("transcription_completed")
     } catch (failure) {
       if (pending.current?.id !== job.id) return
       failAttempt(failure instanceof Error && failure.name === "Error" ? failure.message : "Couldn't open this audio file.")
@@ -163,6 +166,7 @@ export default function App({ home }: Props) {
     }
     setError("")
     setAttachments((items) => ({ ...items, [chatId]: { name: file.name, blob: file, date: Date.now() } }))
+    trackAnalytics("audio_file_added")
   }
 
   function clearAttachment() {
@@ -197,7 +201,9 @@ export default function App({ home }: Props) {
         else if (!pending.current) {
           setError("")
           enterChat()
-          void recorder.start()
+          void recorder.start().then((started) => {
+            if (started) trackAnalytics("recording_started")
+          })
         }
       }}
       onSend={() => {

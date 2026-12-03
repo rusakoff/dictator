@@ -1,0 +1,42 @@
+:root:not([data-analytics]) [data-analytics-settings] { display: none; }
+
+.site-footer [data-analytics-settings] {
+  margin-inline-start: 10px;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.analytics-panel {
+  position: fixed;
+  z-index: 20;
+  inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+  box-sizing: border-box;
+  width: min(332px, calc(100vw - 24px));
+  padding: 14px;
+  border: 1px solid var(--input, #353535);
+  border-radius: 12px;
+  background: var(--card, #151515);
+  color: var(--foreground, #dedede);
+  box-shadow: 0 8px 26px #0003;
+  font: 13px/1.5 var(--font-sans, system-ui, sans-serif);
+}
+
+body:has(.app-shell) .analytics-panel { inset-block: 62px auto; }
+.analytics-panel h2 { margin: 0; font: 600 14px/1.4 var(--font-sans, system-ui, sans-serif); }
+.analytics-panel p { margin: 5px 0; }
+.analytics-panel a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.analytics-actions { display: flex; gap: 8px; margin-block-start: 10px; }
+.analytics-actions button {
+  flex: 1;
+  min-height: 36px;
+  padding-inline: 8px;
+  border: 1px solid var(--input, #353535);
+  border-radius: 8px;
+  background: var(--secondary, #202020);
+  color: inherit;
+  font: 500 13px var(--font-sans, system-ui, sans-serif);
+  cursor: pointer;
+}
+.analytics-actions button:hover { border-color: var(--ring, #777777); }

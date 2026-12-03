@@ -95,6 +95,7 @@ export function useRecorder(onStop: (blob: Blob, seconds: number) => void, onErr
       setElapsed(0)
       setLevel(0)
       setRecording(true)
+      return true
     } catch (error) {
       if (release.current) release.current()
       else stream?.getTracks().forEach((track) => track.stop())
