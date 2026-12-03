@@ -1,3 +1,18 @@
+---
+slug: "on-device-transcription"
+title: "How on-device transcription works in the browser"
+description: "See what Dictator.bot downloads, where it processes audio, and what happens to playback, browser history, and exported transcripts."
+excerpt: "Dictator.bot downloads Whisper and runs it in your browser. The recording stays on your device during transcription, and the text can remain in your browser’s history until you delete it."
+coverAlt: "A waveform and three lines of text sit side by side inside a laptop screen."
+category: "Privacy"
+date: "2026-12-03"
+related: ["whisper-tiny-vs-base", "audio-file-to-text"]
+published: true
+featured: false
+order: 50
+cover: "/blog-images/on-device-transcription/cover.webp"
+---
+
 Before transcribing a sensitive recording, trace where you already keep it. A voice memo synced by your phone or an attachment saved in a shared drive may have left your device before you opened the site. The transcription step is one part of that record’s journey.
 
 ## What goes over the network

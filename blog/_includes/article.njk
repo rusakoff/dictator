@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+<main id="main" class="site-container blog-article">
+  <nav class="blog-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a></nav>
+  <article>
+    <header class="blog-article-heading">
+      <p class="blog-category">{{ category }}</p>
+      <h1>{{ title }}</h1>
+      <p class="blog-article-intro">{{ excerpt }}</p>
+      <p class="blog-byline">{{ site.name }} · <time datetime="{{ date | isoDate }}">{{ date | longDate }}</time></p>
+    </header>
+    <div class="blog-article-layout">
+      {% coverImage {slug: slug, cover: cover}, "blog-article-cover", coverAlt, true %}
+      <aside>
+        <nav class="blog-toc" aria-label="In this article">
+          <p>In this article</p>
+          <ul>{{ content | toc | safe }}</ul>
+        </nav>
+      </aside>
+      <div class="blog-prose">{{ content | safe }}</div>
+    </div>
+  </article>
+  <section class="blog-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul>{% for post in collections.posts | relatedPosts(related) %}<li><a href="{{ post.url }}">{{ post.data.title }} {{ site.arrow | safe }}</a></li>{% endfor %}</ul>
+  </section>
+</main>

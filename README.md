@@ -13,6 +13,8 @@ npm ci
 npm run dev
 ```
 
+Use Node 22.12 or newer (CI uses Node 22). `npm run dev` serves Vite and the Eleventy blog together at `http://127.0.0.1:5173`, with live reload for Markdown. Set `PORT=5180 npm run dev` to choose another local port. `npm run preview` serves the complete production build after `npm run build`.
+
 Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build the site into `dist/`. Serve `studio/index.html` at `/studio/` and the blog's directory indexes under `/blog/`.
 
 Choose a model in the composer. Multilingual Whisper supports English, Russian, Ukrainian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Its Auto-detect option compares those languages using up to the first 30 seconds. The model picker shows the languages of specialized models. Transcripts stay in the spoken language.
@@ -35,7 +37,9 @@ The browser also downloads the WebAssembly runtime and other model files. Use **
 
 ## Blog
 
-Posts are written in English in `blog/<slug>/index.md`. Add the post's title, description, excerpt, publication date, and related articles to `blog/catalog.ts`. Create a matching `blog/<slug>/index.html` using an existing post's placeholder. Vite renders the article, adds it to the blog index and sitemap, and generates its metadata from the catalog.
+Posts are written in English in `blog/<slug>/index.md`. The Markdown front matter is the single source of article metadata; no catalog entry or HTML placeholder is needed. See the [publishing contract](docs/BLOG_ELEVENTY.md) for a complete example and ordering rules.
+
+`npm run build` type-checks, builds the home page and Studio with Vite, writes the blog and the single sitemap with Eleventy, then checks the static artifact. Vite clears `dist/` first; Eleventy only replaces `dist/blog/` and `dist/sitemap.xml`, and writes responsive cover variants under `dist/blog-images/generated/`. Original public cover URLs stay available for Open Graph. Run the full build before `npm run build:blog` when Vite assets or public originals change.
 
 Check `docs/SEO_KEYWORD_MAP.md` before assigning a search query to a new page. Write an excerpt that answers the reader's question, then use the opening paragraph for information the excerpt has not already covered. Verify product claims against the implementation and cite primary sources for external claims.
 

@@ -1,3 +1,18 @@
+---
+slug: "audio-file-to-text"
+title: "How to convert an audio file to text"
+description: "Transcribe an MP3, WAV, or M4A file in your browser. Check file limits, choose the spoken language, and download a clean TXT transcript."
+excerpt: "Turn an MP3, WAV, or M4A recording into an editable transcript. Check the names and numbers against the audio before copying the text or saving a TXT file."
+coverAlt: "A waveform leaves an audio file and becomes four lines of text."
+category: "Guides"
+date: "2026-12-03"
+related: ["edit-an-audio-transcript", "transcribe-iphone-voice-memos"]
+published: true
+featured: true
+order: 10
+cover: "/blog-images/audio-file-to-text/cover.webp"
+---
+
 Play the first few seconds of the file before you open a transcriber. Check that you can hear the person you want to transcribe. It is easy to pick the wrong version when a phone has saved an original memo, a trimmed copy, and a forwarded attachment with similar names.
 
 ## Check that your browser can open the file

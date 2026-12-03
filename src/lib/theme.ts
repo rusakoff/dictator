@@ -1,7 +1,7 @@
 export type Theme = "dark" | "light"
 
-export const themeStorageKey = "dictator-bot-theme"
-export const themeColors = { dark: "#151515", light: "#efefef" }
+import { themeColors, themeStorageKey } from "./theme-bootstrap.mjs"
+export { themeColors, themeStorageKey }
 
 export function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark"

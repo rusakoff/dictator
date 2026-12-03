@@ -1,0 +1,14 @@
+{
+  "healthchecks": {
+    "web": [
+      {
+        "type": "readiness",
+        "name": "blog index",
+        "path": "/blog/",
+        "port": 8080,
+        "attempts": 3,
+        "timeout": 5
+      }
+    ]
+  }
+}

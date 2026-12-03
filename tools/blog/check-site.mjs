@@ -1,0 +1,98 @@
+import assert from "node:assert/strict"
+import { readFile, readdir, stat } from "node:fs/promises"
+import { resolve } from "node:path"
+import { parser } from "posthtml-parser"
+
+const root = resolve("dist")
+const origin = "https://dictator.bot"
+async function files(dir) {
+  const entries = await readdir(dir, { withFileTypes: true })
+  return (await Promise.all(entries.map((entry) => entry.isDirectory() ? files(`${dir}/${entry.name}`) : `${dir}/${entry.name}`))).flat()
+}
+function flatten(tree) {
+  return tree.flatMap((node) => typeof node === "string" ? [] : [node, ...flatten(node.content || [])])
+}
+const text = (node) => (node?.content || []).map((part) => typeof part === "string" ? part : text(part)).join("")
+const all = await files(root)
+const pages = new Map()
+for (const file of all.filter((file) => file.endsWith(".html"))) {
+  const path = file.slice(root.length).replace(/index\.html$/, "")
+  const nodes = flatten(parser(await readFile(file, "utf8")))
+  pages.set(path, { nodes, ids: new Set(nodes.map((node) => node.attrs?.id).filter(Boolean)) })
+}
+const routes = [...pages.keys()].filter((path) => path.startsWith("/blog/"))
+assert(routes.length > 1, "Blog index and articles must be built")
+assert(pages.has("/") && pages.has("/studio/"), "Vite pages must survive the blog build")
+const sitemaps = all.filter((file) => file.endsWith("sitemap.xml"))
+assert.deepEqual(sitemaps, [`${root}/sitemap.xml`], "Exactly one sitemap")
+const sitemap = await readFile(sitemaps[0], "utf8")
+const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
+assert.deepEqual([...locations].sort(), ["/", ...routes].map((path) => origin + path).sort(), "Sitemap must contain every published route once and omit Studio")
+assert.equal(await readFile(`${root}/robots.txt`, "utf8"), "User-agent: *\nAllow: /\nSitemap: https://dictator.bot/sitemap.xml\n")
+
+let links = 0
+const images = new Set()
+async function checkUrl(value, path, checkFragment = true) {
+  if (!value || /^(mailto:|tel:|data:|blob:)/.test(value)) return
+  const url = new URL(value, origin + path)
+  if (url.origin !== origin) return
+  const target = resolve(root, `.${decodeURIComponent(url.pathname)}`)
+  assert(target.startsWith(root + "/") || target === root, `Invalid asset path ${value}`)
+  const file = (await stat(target).catch(() => null))?.isDirectory() ? `${target}/index.html` : target
+  assert((await stat(file).catch(() => null))?.isFile(), `Missing target ${value} on ${path}`)
+  if (checkFragment && url.hash && pages.has(url.pathname)) {
+    assert(pages.get(url.pathname).ids.has(decodeURIComponent(url.hash.slice(1))), `Missing anchor ${value} on ${path}`)
+  }
+  links++
+}
+for (const [path, { nodes }] of pages) {
+  const select = (tag, key, value) => nodes.filter((node) => node.tag === tag && (!key || node.attrs?.[key] === value))
+  const meta = (key) => select("meta", "property", key)[0]?.attrs?.content
+  const canonical = select("link", "rel", "canonical")
+  if (path === "/studio/") {
+    assert.equal(select("meta", "name", "robots")[0]?.attrs.content, "noindex,follow")
+  } else {
+    assert.equal(canonical.length, 1, `One canonical on ${path}`)
+    assert.equal(canonical[0].attrs.href, origin + path, `Self canonical on ${path}`)
+  }
+  assert(text(select("title")[0]), `Title on ${path}`)
+  assert(select("meta", "name", "description")[0]?.attrs.content, `Description on ${path}`)
+  for (const node of nodes) {
+    for (const key of ["href", "src"]) await checkUrl(node.attrs?.[key], path)
+    if (node.attrs?.srcset) for (const candidate of node.attrs.srcset.split(",")) {
+      const [url] = candidate.trim().split(/\s+/)
+      await checkUrl(url, path)
+      images.add(url)
+    }
+  }
+  if (!path.startsWith("/blog/")) continue
+  assert.equal(meta("og:url"), origin + path)
+  assert(meta("og:title") && meta("og:description"), `Open Graph on ${path}`)
+  const schemaNodes = select("script", "type", "application/ld+json")
+  assert.equal(schemaNodes.length, 1)
+  const schema = JSON.parse(text(schemaNodes[0]))
+  if (path === "/blog/") {
+    assert.equal(schema["@type"], "CollectionPage")
+    const cards = nodes.filter((node) => node.tag === "article" && node.attrs?.class?.split(" ").includes("blog-card"))
+    assert.equal(cards.length, routes.length - 1, "Every published article must have a visible index card")
+    assert.equal(cards.filter((node) => node.attrs.class.includes("blog-card--featured")).length, 1)
+    assert.equal(select("img").length, cards.length, "Every card has a cover")
+    const listed = schema.mainEntity.itemListElement.map((item) => item.url)
+    assert.deepEqual([...listed].sort(), routes.filter((route) => route !== path).map((route) => origin + route).sort())
+    continue
+  }
+  const posting = schema["@graph"].find((item) => item["@type"] === "BlogPosting")
+  const breadcrumb = schema["@graph"].find((item) => item["@type"] === "BreadcrumbList")
+  assert.equal(posting.url, origin + path)
+  assert.equal(posting.mainEntityOfPage, origin + path)
+  assert.equal(meta("og:type"), "article")
+  assert.equal(meta("article:published_time"), posting.datePublished)
+  assert.equal(posting.image, meta("og:image"))
+  assert.equal(breadcrumb.itemListElement.at(-1).item, origin + path)
+  await checkUrl(posting.image, path)
+  const cover = select("img", "class", "blog-article-cover")[0]
+  assert.equal(cover?.attrs.alt, meta("og:image:alt"))
+  assert(cover?.attrs.alt && cover.attrs.srcset && cover.attrs.sizes, `Responsive accessible cover on ${path}`)
+  assert(cover.attrs.srcset.split(",").length >= 3, `Cover widths on ${path}`)
+}
+console.log(`Checked ${pages.size} HTML routes (${routes.length - 1} published articles), ${locations.length} sitemap URLs, ${images.size} image variants and ${links} local links/assets/anchors.`)

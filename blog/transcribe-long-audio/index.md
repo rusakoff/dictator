@@ -1,3 +1,18 @@
+---
+slug: "transcribe-long-audio"
+title: "How to Transcribe a Long Audio Recording in Sections"
+description: "Split a long recording at pauses, transcribe each part, and join the text while keeping timestamps you can use in the original audio."
+excerpt: "Export shorter clips at natural pauses and record where each one starts in the original. After transcribing the clips, listen across each cut before you join the text."
+coverAlt: "A waveform is split into three strips with a lime marker at one cut."
+category: "Guides"
+date: "2026-12-03"
+related: ["audio-file-to-text", "edit-an-audio-transcript"]
+published: true
+featured: false
+order: 30
+cover: "/blog-images/transcribe-long-audio/cover.webp"
+---
+
 Before opening a transcriber, make a copy of the recording and keep the original somewhere you can replay it. As you work, write down the start time of every clip. That one detail lets you find a quote in the original even after you have copied the transcript into a document.
 
 ## Set the cuts by listening

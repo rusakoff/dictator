@@ -1,3 +1,18 @@
+---
+slug: "transcribe-iphone-voice-memos"
+title: "How to transcribe iPhone Voice Memos"
+description: "Find the transcript in Apple Voice Memos or export a recording to Files as M4A and transcribe it in your browser."
+excerpt: "If Voice Memos shows a transcript, you can copy it straight from the recording. You can also save the memo to Files as an M4A and transcribe that copy in your browser."
+coverAlt: "A sheet of text emerges from a phone displaying an audio waveform."
+category: "Guides"
+date: "2026-12-03"
+related: ["audio-file-to-text", "on-device-transcription"]
+published: true
+featured: false
+order: 40
+cover: "/blog-images/transcribe-iphone-voice-memos/cover.webp"
+---
+
 Open the memo and listen to a few seconds first. A text copy is easier to skim later, but details such as a person's name or an address are easiest to check while you still have the original recording on the phone.
 
 ## Check for a transcript inside Voice Memos

@@ -1,3 +1,18 @@
+---
+slug: "local-vs-cloud-transcription"
+title: "Local vs Cloud Transcription and When to Use Each"
+description: "Compare local vs cloud transcription by audio path, hardware, connection, total time, and features. Use examples and a checklist to choose for your recording."
+excerpt: "Choose local transcription when your device can handle the recording and plain text meets the task. Consider cloud processing when an approved provider offers features or capacity you need."
+coverAlt: "A laptop holds a lime waveform beside a white cloud with a second waveform."
+category: "Guides"
+date: "2026-12-03"
+related: ["on-device-transcription", "transcribe-long-audio"]
+published: true
+featured: false
+order: 20
+cover: "/blog-images/local-vs-cloud-transcription/cover.webp"
+---
+
 Before choosing a service, write down what you need from this recording: plain text, speaker labels, or a transcript ready before you lose your connection. In local vs cloud transcription, the useful comparison is the whole job, from opening the audio to checking the finished text.
 
 Local transcription runs speech recognition on your device. Cloud transcription sends audio to a provider that runs recognition on its servers. A website can do either. Dictator.bot runs locally in the browser; it has no cloud transcription mode. The cloud example below is the separate **Google Cloud Speech-to-Text V1 API**, whose documented features and storage conditions were checked on December 3, 2026.

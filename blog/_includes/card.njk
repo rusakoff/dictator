@@ -1,0 +1,9 @@
+<article class="blog-card{% if isFeatured %} blog-card--featured{% endif %}">
+  {% coverImage post.data, "blog-card-cover", "", isFeatured %}
+  <div class="blog-card-content">
+    <p class="blog-category">{{ post.data.category }}</p>
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    <p class="blog-card-summary">{{ post.data.excerpt }}</p>
+    <div class="blog-card-foot"><time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | longDate }}</time>{{ site.arrow | safe }}</div>
+  </div>
+</article>

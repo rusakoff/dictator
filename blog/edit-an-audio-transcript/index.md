@@ -1,3 +1,18 @@
+---
+slug: "edit-an-audio-transcript"
+title: "How to proofread and edit an audio transcript"
+description: "Check an automatic transcript against the original audio, mark unclear words, and save a clean copy without changing what the speaker meant."
+excerpt: "Listen for names, figures, negations, and any line you plan to quote. Mark unclear speech with a timestamp and keep the original recording alongside the edited text."
+coverAlt: "A pencil circles a line on a transcript beneath an audio waveform."
+category: "Guides"
+date: "2026-12-03"
+related: ["audio-file-to-text", "whisper-tiny-vs-base"]
+published: true
+featured: false
+order: 70
+cover: "/blog-images/edit-an-audio-transcript/cover.webp"
+---
+
 Decide what the text will be used for before you start editing. An interview quote needs the words that were actually said. A meeting note can put decisions in a new order as long as readers can tell which parts are summaries and what participants agreed to.
 
 ## Check details that can change the meaning

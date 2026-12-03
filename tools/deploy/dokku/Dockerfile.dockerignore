@@ -1,0 +1,8 @@
+**
+!dist/
+!dist/**
+dist/.vite/
+!tools/
+!tools/deploy/
+!tools/deploy/dokku/
+!tools/deploy/dokku/Caddyfile

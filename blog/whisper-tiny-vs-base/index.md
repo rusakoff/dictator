@@ -1,3 +1,18 @@
+---
+slug: "whisper-tiny-vs-base"
+title: "Whisper Tiny vs Base for browser transcription"
+description: "Compare the Whisper Tiny and Base downloads in Dictator.bot, then test both models on the same audio to see which takes less time to review."
+excerpt: "Start with Tiny for a smaller download. Try Base on the same excerpt when Tiny leaves you correcting names, numbers, or missing phrases."
+coverAlt: "Two round speakers of different sizes sit on the same lime line."
+category: "Whisper"
+date: "2026-12-03"
+related: ["on-device-transcription", "edit-an-audio-transcript"]
+published: true
+featured: false
+order: 60
+cover: "/blog-images/whisper-tiny-vs-base/cover.webp"
+---
+
 Model choice matters most when a transcript takes longer to fix than you expected. A short dictated reminder with one clear speaker puts different demands on Whisper than a call with unfamiliar product names and several voices. Pick a sample that resembles the recordings you actually need to use.
 
 ## What changes between Whisper Tiny and Base

@@ -8,7 +8,7 @@ Work in the Dictator Bot checkout. Preserve existing work and follow the reposit
 
 ## 1. Pick a question worth answering
 
-- Read [the search intent map](SEO_KEYWORD_MAP.md), [the catalog](../blog/catalog.ts), and the closest existing articles. Use the local [SEO](../.agents/skills/seo/SKILL.md) and [content quality](../.agents/skills/seo-content/SKILL.md) skills. Follow Dictator Bot's file structure.
+- Read [the search intent map](SEO_KEYWORD_MAP.md), [the publishing contract](BLOG_ELEVENTY.md), and the closest existing articles with their Markdown front matter. Use the local [SEO](../.agents/skills/seo/SKILL.md) and [content quality](../.agents/skills/seo-content/SKILL.md) skills. Follow Dictator Bot's file structure.
 - Consider a few questions from people who record, transcribe, or review audio. Look for an identifiable reader, a specific task, and a result the reader can check. Favor topics where an example, a set of steps, or a decision rule adds something readers can use.
 - Check current search results for the proposed query and a close variant. Compare the reader's task with the closest URL in the map. A different wording, device, or file extension earns its own article only when the steps or decision genuinely differ. Choose another topic if the existing page already answers the question.
 - Choose one primary query and a few natural variants. Use public search results to understand intent when measured data is unavailable. Report search volumes, rankings, or performance only when you have measured data and can identify its source.
@@ -31,15 +31,15 @@ Use this prompt as a starting point and replace the bracketed text with the arti
 
 > Create a wide 16:9 editorial blog cover. Show [one recognizable object or action related to the reader's task]. Use a mid-century screen-printed stencil poster style with a black background, bold white silhouettes, hard cut edges, and coarse, orderly halftone dots. If an accent helps the composition, use pale lime #D6EC85 on exactly one shape. Keep the silhouette simple, leave space around the focal point, and make the scene readable at thumbnail size. Use purely graphic forms and omit lettering, logos, watermarks, and gradients.
 
-Save the selected image as a 1280 × 720 WebP at `public/blog-images/<slug>/cover.webp`. Write a short English description of what the image shows in the post's `coverAlt` field. The blog uses the slug to render the cover in the index, on the article, and in its social metadata. If you cannot generate a cover, keep the article as a local draft and report the blocker.
+Save the selected image as a 1280 × 720 WebP at `public/blog-images/<slug>/cover.webp`. Write a short English description of what the image shows in the Markdown front matter’s `coverAlt` field. Set `cover: /blog-images/<slug>/cover.webp` in the front matter. Eleventy generates responsive widths from that original for the index and article; social metadata keeps the original public URL. If you cannot generate a cover, keep the article as a local draft and report the blocker.
 
 ## 4. Add the post to the site
 
 1. Pick a short, unique lowercase kebab-case slug. Its public URL will be `/blog/<slug>/`.
-2. Save the Markdown body in `blog/<slug>/index.md`. Start with body text or a relevant H2. The layout generates the H1 from the catalog. Keep H2 text distinct so the generated table of contents has unique targets.
-3. Add `blog/<slug>/index.html` using an existing post's HTML placeholder. Vite uses the placeholder as a build entry and renders the page from the article and catalog.
-4. Add the entry to [`blog/catalog.ts`](../blog/catalog.ts) with `slug`, `title`, `description`, `excerpt`, `coverAlt`, `category`, `date`, and `related`. Use an existing category and the run's calendar date in `YYYY-MM-DD` format unless the task supplies a date. Choose two relevant existing slugs for `related`. Insert the new post directly after the featured entry at the top of the list so it appears first among regular posts.
-5. Add the new URL, primary query, related wording, and reader task to [`docs/SEO_KEYWORD_MAP.md`](SEO_KEYWORD_MAP.md). The blog index, article metadata, structured data, and sitemap are generated from the catalog.
+2. Save the Markdown and YAML front matter in `blog/<slug>/index.md`, using the [publishing contract](BLOG_ELEVENTY.md). Include `slug`, `title`, `description`, `excerpt`, `coverAlt`, `cover`, `category`, quoted `date`, `published`, and `related`. Start the body with text or a relevant H2; the shared layout generates the H1. Keep H2 text distinct for predictable table-of-contents anchors.
+3. Set `published: true` only when the article and cover are ready. Drafts use `published: false` and generate no article, card, related entry, or sitemap URL. There is no automatic timed publication: the date is metadata, and the authorized release of the branch controls when the article goes live.
+4. Use an existing category and the run’s calendar date in quoted `"YYYY-MM-DD"` format unless the task supplies a date. Choose two relevant published slugs for `related`. Keep the existing featured article; new posts normally use `featured: false` and omit `order`. Regular posts sort by newest date, then ascending `order` (default 0), then slug. Use `order` only to break ties deliberately. Do not edit a catalog or create an HTML placeholder.
+5. Add the URL, primary query, related wording, and reader task to [`docs/SEO_KEYWORD_MAP.md`](SEO_KEYWORD_MAP.md). Eleventy’s published collection generates the index, metadata, structured data, and sitemap.
 
 ## 5. Verify and report
 

@@ -56,7 +56,7 @@ jobs:
             -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
             dictator-deploy@45.91.138.207 "deploy $GITHUB_SHA" < "$staging/site.tar.gz"
 
-          for file in dist/index.html dist/studio/index.html; do
+          for file in dist/index.html dist/studio/index.html dist/blog/index.html dist/blog/*/index.html dist/sitemap.xml dist/robots.txt dist/blog-images/*/*.webp; do
             route=${file#dist/}
             route=${route%index.html}
             curl --fail --silent --show-error --compressed --max-time 15 --retry 2 \
