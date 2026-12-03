@@ -25,6 +25,8 @@ Posts are written in English in `blog/<slug>/index.md`. Add the post's title, de
 
 Check `docs/SEO_KEYWORD_MAP.md` before assigning a search query to a new page. Write an excerpt that answers the reader's question, then use the opening paragraph for information the excerpt has not already covered. Verify product claims against the implementation and cite primary sources for external claims.
 
+Use the [daily article workflow](docs/DAILY_BLOG_AGENT.md) as the instruction file for a recurring writing agent.
+
 ## License
 
 The Dictator Dot Bot source code is licensed under the [MIT License](public/LICENSE.txt). Third-party fonts, models, and dependencies have their own licenses.

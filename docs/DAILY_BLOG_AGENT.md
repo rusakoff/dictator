@@ -1,0 +1,34 @@
+# Daily article workflow for Dictator Bot
+
+On each scheduled run, write exactly one original English-language article for Dictator.bot and integrate it into the blog. Deliver the article in the repository with its metadata, internal links, and search intent mapping. Carry the work through a successful local build. If you are retrying a run that already added its article, resume or verify that article.
+
+Work in the Dictator Bot checkout. Preserve existing work and follow the repository and environment instructions. An article run authorizes local editorial changes. Commit, push, deploy, or submit URLs for indexing only when the task expressly includes that action.
+
+## 1. Pick a question worth answering
+
+- Read [the search intent map](SEO_KEYWORD_MAP.md), [the catalog](../blog/catalog.ts), and the closest existing articles. Use the local [SEO](../.agents/skills/seo/SKILL.md) and [content quality](../.agents/skills/seo-content/SKILL.md) skills. Follow Dictator Bot's file structure.
+- Consider a few questions from people who record, transcribe, or review audio. Look for an identifiable reader, a specific task, and a result the reader can check. Favor topics where an example, a set of steps, or a decision rule adds something readers can use.
+- Check current search results for the proposed query and a close variant. Compare the reader's task with the closest URL in the map. A different wording, device, or file extension earns its own article only when the steps or decision genuinely differ. Choose another topic if the existing page already answers the question.
+- Choose one primary query and a few natural variants. Use public search results to understand intent when measured data is unavailable. Report search volumes, rankings, or performance only when you have measured data and can identify its source.
+
+## 2. Research and write
+
+- Write the article, metadata, headings, link labels, and example text in English. Use the existing articles as editorial examples. The [audio file guide](../blog/audio-file-to-text/index.md) explains a procedure, and the [Whisper comparison](../blog/whisper-tiny-vs-base/index.md) shows how to help a reader make a decision.
+- Verify Dictator.bot behavior against the current implementation in `src/`. Check the actual control labels, format and duration limits, storage behavior, model settings, and export options when relevant. Use current official documentation or project repositories for third-party claims. Open each source to verify what it supports, then put the relevant links in the article. Never invent tests, measurements, quotes, or product capabilities.
+- Write an excerpt that answers the reader's question in one or two sentences. Start the body with a different detail that helps the reader act, such as a prerequisite or a common point of confusion. A description for search results should indicate what the article covers.
+- Use specific H2 headings, steps for procedures, and a table only when it helps compare options. Mark hypothetical examples clearly. Use the length the topic needs. End with the reader's next relevant action and a `## Sources` section for external references.
+- Add relevant contextual links to existing articles and to `/studio/` when the reader can carry out the step there. Add a link from an existing article when it helps that article's reader take the next step. Review every claim, link, and example after drafting. If you use an automated editorial tool, report only the checks you ran.
+
+## 3. Add the post to the site
+
+1. Pick a short, unique lowercase kebab-case slug. Its public URL will be `/blog/<slug>/`.
+2. Save the Markdown body in `blog/<slug>/index.md`. Start with body text or a relevant H2. The layout generates the H1 from the catalog. Keep H2 text distinct so the generated table of contents has unique targets.
+3. Add `blog/<slug>/index.html` using an existing post's HTML placeholder. Vite uses the placeholder as a build entry and renders the page from the article and catalog.
+4. Add the entry to [`blog/catalog.ts`](../blog/catalog.ts) with `slug`, `title`, `description`, `excerpt`, `category`, `date`, and `related`. Use an existing category and the run's calendar date in `YYYY-MM-DD` format unless the task supplies a date. Choose two relevant existing slugs for `related`. Insert the new post directly after the featured entry at the top of the list so it appears first among regular posts.
+5. Add the new URL, primary query, related wording, and reader task to [`docs/SEO_KEYWORD_MAP.md`](SEO_KEYWORD_MAP.md). The blog index, article metadata, structured data, and sitemap are generated from the catalog.
+
+## 4. Verify and report
+
+- Run `rtk npm run build` and `rtk git diff --check`. Review the newly created files as well as the diff.
+- Verify that the new article opens at its direct URL, appears once on the blog index, and has the expected title, description, canonical URL, `BlogPosting` data, and sitemap entry. Check heading anchors, internal links, sources, and at least one narrow viewport when browser access is available. If a browser check is unavailable, inspect the generated HTML and report the gap.
+- Fix in-scope problems and rerun the affected checks. At the end, give the article title and URL path, link to the Markdown file, state the primary query and verification results, and mention any blocker or missing check. Call a locally built article ready for review. Report it as live only after a public deployment has been verified.
