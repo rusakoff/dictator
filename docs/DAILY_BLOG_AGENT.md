@@ -2,7 +2,7 @@
 
 In Orca, Dictator handles the site owner's requests for new Dictator.bot blog articles. Dictator uses its `daily-blog` skill alongside this guide.
 
-For each scheduled run or direct request to write a new article, write exactly one original English-language article for Dictator.bot and integrate it into the blog. Deliver the article in the repository with its metadata, internal links, and search intent mapping. Carry the work through a successful local build. If you are retrying a run that already added its article, resume or verify that article.
+For each scheduled run or direct request to write a new article, write exactly one original English-language article for Dictator.bot and integrate it into the blog. Deliver the article in the repository with one original cover illustration, its metadata, internal links, and search intent mapping. Carry the work through a successful local build. If you are retrying a run that already added its article, resume or verify that article and reuse its cover if it meets the requirements.
 
 Work in the Dictator Bot checkout. Preserve existing work and follow the repository and environment instructions. An article run authorizes local editorial changes. Commit, push, deploy, or submit URLs for indexing only when the task expressly includes that action.
 
@@ -21,7 +21,19 @@ Work in the Dictator Bot checkout. Preserve existing work and follow the reposit
 - Use specific H2 headings, steps for procedures, and a table only when it helps compare options. Mark hypothetical examples clearly. Use the length the topic needs. End with the reader's next relevant action and a `## Sources` section for external references.
 - Add relevant contextual links to existing articles and to `/studio/` when the reader can carry out the step there. Add a link from an existing article when it helps that article's reader take the next step. Review every claim, link, and example after drafting. If you use an automated editorial tool, report only the checks you ran.
 
-## 3. Add the post to the site
+## 3. Generate one cover in the halftone poster style
+
+- Use the approved Dictator.bot style, a mid-century screen-printed stencil poster. Build the image from bold black and white silhouettes, crisp cut edges, and large, evenly spaced halftone dots. Use a mostly black field with strong white shapes. The only optional accent is the blog's lime `#D6EC85`, used on one shape or detail.
+- Choose a concrete subject from the article and show it doing something the reader can recognize. For an article about proofreading, show a hand circling one line that connects to a sound wave. For an article about splitting a recording, show a waveform cut into two separate strips. Keep the style consistent across posts and give each topic its own composition.
+- Generate one wide 16:9 raster cover using the available image tool. Keep the focal point readable at thumbnail size and clear of the edges. Keep the image free of lettering, logos, watermarks, and UI mockups. Review the output for the topic, the visible dot pattern, and the palette before selecting it.
+
+Use this prompt as a starting point and replace the bracketed text with the article's subject and action.
+
+> Create a wide 16:9 editorial blog cover. Show [one recognizable object or action related to the reader's task]. Use a mid-century screen-printed stencil poster style with a black background, bold white silhouettes, hard cut edges, and coarse, orderly halftone dots. If an accent helps the composition, use pale lime #D6EC85 on exactly one shape. Keep the silhouette simple, leave space around the focal point, and make the scene readable at thumbnail size. Use purely graphic forms and omit lettering, logos, watermarks, and gradients.
+
+Save the selected image as `public/blog-images/<slug>/cover.webp`. Write a short English alt description of what the image shows. Attach it through the blog's cover support when available. With a Markdown-only layout, place the image just after the opening paragraph and use the public URL `/blog-images/<slug>/cover.webp`. Make sure the image fits the article column on mobile. If you cannot generate a cover, keep the article as a local draft and report the blocker.
+
+## 4. Add the post to the site
 
 1. Pick a short, unique lowercase kebab-case slug. Its public URL will be `/blog/<slug>/`.
 2. Save the Markdown body in `blog/<slug>/index.md`. Start with body text or a relevant H2. The layout generates the H1 from the catalog. Keep H2 text distinct so the generated table of contents has unique targets.
@@ -29,8 +41,8 @@ Work in the Dictator Bot checkout. Preserve existing work and follow the reposit
 4. Add the entry to [`blog/catalog.ts`](../blog/catalog.ts) with `slug`, `title`, `description`, `excerpt`, `category`, `date`, and `related`. Use an existing category and the run's calendar date in `YYYY-MM-DD` format unless the task supplies a date. Choose two relevant existing slugs for `related`. Insert the new post directly after the featured entry at the top of the list so it appears first among regular posts.
 5. Add the new URL, primary query, related wording, and reader task to [`docs/SEO_KEYWORD_MAP.md`](SEO_KEYWORD_MAP.md). The blog index, article metadata, structured data, and sitemap are generated from the catalog.
 
-## 4. Verify and report
+## 5. Verify and report
 
 - Run `rtk npm run build` and `rtk git diff --check`. Review the newly created files as well as the diff.
-- Verify that the new article opens at its direct URL, appears once on the blog index, and has the expected title, description, canonical URL, `BlogPosting` data, and sitemap entry. Check heading anchors, internal links, sources, and at least one narrow viewport when browser access is available. If a browser check is unavailable, inspect the generated HTML and report the gap.
+- Verify that the new article opens at its direct URL, appears once on the blog index, and has the expected title, description, canonical URL, `BlogPosting` data, and sitemap entry. Check that the cover loads, includes the English alt text, and fits the layout at a narrow width. Check heading anchors, internal links, and sources. If a browser check is unavailable, inspect the generated HTML and report the gap.
 - Fix in-scope problems and rerun the affected checks. At the end, give the article title and URL path, link to the Markdown file, state the primary query and verification results, and mention any blocker or missing check. Call a locally built article ready for review. Report it as live only after a public deployment has been verified.
