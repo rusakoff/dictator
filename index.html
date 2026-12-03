@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dictator.bot — AI Voice Dictation &amp; Speech-to-Text Bot in Your Browser</title>
-    <meta name="description" content="Turn voice notes into editable text with Dictator.bot. Record or upload audio, transcribe in 11 languages, and copy or export the result from your browser." />
+    <meta name="description" content="Free, open-source speech-to-text in your browser. Dictator.bot runs Whisper on your device to transcribe recordings and audio files in 11 languages." />
     <link rel="canonical" href="https://dictator.bot/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dictator.bot" />
     <meta property="og:title" content="Dictator.bot — AI Voice Dictation &amp; Speech-to-Text" />
-    <meta property="og:description" content="Record or upload audio, transcribe in 11 languages, and copy or export your transcript from your browser." />
+    <meta property="og:description" content="Free, open-source dictation powered by Whisper on your device. Record or upload audio and export your transcript right from your browser." />
     <meta property="og:url" content="https://dictator.bot/" />
     <meta name="theme-color" content="#141414" />
     <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
@@ -27,6 +27,7 @@
           </a>
           <nav class="site-nav" aria-label="Main navigation">
             <a class="how-link" href="#how-it-works">How it works</a>
+            <a href="/blog/">Blog</a>
             <a class="studio-link" href="/studio/">
               Open Studio
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
@@ -41,7 +42,13 @@
             <span>You Speak.</span>
             <span>Dictator Writes.</span>
           </h1>
-          <div id="home-composer" class="home-composer"></div>
+          <div class="hero-dictation">
+            <div id="home-composer" class="home-composer"></div>
+            <ul class="hero-facts" aria-label="About Dictator">
+              <li><a href="#open-source">Free &amp; open source</a></li>
+              <li><a href="#on-device">Runs on your device</a></li>
+            </ul>
+          </div>
           <noscript><p class="javascript-note">Enable JavaScript to start dictating.</p></noscript>
         </section>
 
@@ -82,6 +89,28 @@
               <p>Review and edit your text, then copy it or download a TXT file.</p>
             </li>
           </ol>
+        </section>
+
+        <section class="site-container project-info" id="open-source" aria-labelledby="open-source-title">
+          <div>
+            <h2 id="open-source-title">Free &amp; open source</h2>
+            <p>Every feature is free to use. The MIT-licensed source code is available on GitHub, so you can inspect it, contribute, or run Dictator yourself.</p>
+            <nav class="project-links" aria-label="Project links">
+              <a class="github-link" href="https://github.com/rusakoff/dictator">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+                </svg>
+                GitHub
+              </a>
+              <a href="/LICENSE.txt" rel="license">MIT License</a>
+              <a href="https://github.com/rusakoff/dictator#run-locally">Run locally</a>
+              <a href="https://github.com/rusakoff/dictator/issues">Report an issue</a>
+            </nav>
+          </div>
+          <div id="on-device">
+            <h2>Runs on your device</h2>
+            <p>On first use, your browser downloads the selected Whisper model from Hugging Face and caches it for reuse when browser storage is available. Transcription runs in your browser, and your audio and transcripts stay on your device.</p>
+          </div>
         </section>
       </main>
 

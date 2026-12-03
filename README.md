@@ -2,7 +2,7 @@
 
 # Dictator Dot Bot
 
-Dictator Dot Bot is an independent, open-source project for on-device audio transcription. The home page at `/` opens the transcription chat in place when you record or send an audio file. The same chat studio is available directly at `/studio/`. It keeps a history of transcripts and offers two models. The English-language interface uses React, Vite, and [HeroUI](https://heroui.com/).
+Dictator Dot Bot is a free, independent, open-source project for on-device audio transcription. The home page at `/` opens the transcription chat in place when you record or send an audio file. The same chat studio is available directly at `/studio/`. It keeps a history of transcripts and offers two models. The English-language interface uses React, Vite, and [HeroUI](https://heroui.com/).
 
 Dark mode is the default, with a light mode toggle in the navigation rail. Saved chats are available from the collapsible sidebar. Transcripts created before the chat update appear in **Previous transcripts**.
 
@@ -13,8 +13,18 @@ npm ci
 npm run dev
 ```
 
-Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build both pages into `dist/`. Serve `studio/index.html` at `/studio/`.
+Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build the site into `dist/`. Serve `studio/index.html` at `/studio/` and the blog's directory indexes under `/blog/`.
 
 Choose Whisper Tiny or Base in the composer, then select the spoken language or use Auto-detect. Available languages include English, Russian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Auto-detect compares those languages using up to the first 30 seconds. Transcripts stay in the spoken language.
 
-Each multilingual model is downloaded from Hugging Face on first use. The quantized weights are about 41 MB for Tiny and 77 MB for Base. The browser also downloads the WebAssembly runtime and tokenizer. A Web Worker processes audio locally. Recent audio is available for playback while the tab is open, and transcripts and edits are saved in the browser.
+The browser downloads the selected multilingual model from Hugging Face on first use and caches it for reuse when browser storage is available. The quantized weights are about 41 MB for [Whisper Tiny](https://huggingface.co/onnx-community/whisper-tiny) and 77 MB for [Whisper Base](https://huggingface.co/onnx-community/whisper-base). The browser also downloads the WebAssembly runtime and tokenizer. A Web Worker processes audio locally. Recent audio is available for playback while the tab is open, and transcripts and edits are saved in the browser.
+
+## Blog
+
+Posts are written in English in `blog/<slug>/index.md`. Add the post's title, description, excerpt, publication date, and related articles to `blog/catalog.ts`. Create a matching `blog/<slug>/index.html` using an existing post's placeholder. Vite renders the article, adds it to the blog index and sitemap, and generates its metadata from the catalog.
+
+Check `docs/SEO_KEYWORD_MAP.md` before assigning a search query to a new page. Write an excerpt that answers the reader's question, then use the opening paragraph for information the excerpt has not already covered. Verify product claims against the implementation and cite primary sources for external claims.
+
+## License
+
+The Dictator Dot Bot source code is licensed under the [MIT License](public/LICENSE.txt). Third-party fonts, models, and dependencies have their own licenses.

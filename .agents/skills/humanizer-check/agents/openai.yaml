@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanizer SEO Check"
+  short_description: "Humanize articles without weakening SEO"
+  default_prompt: "Use $humanizer-check to edit one blog article naturally while preserving its mapped SEO intent and keywords."

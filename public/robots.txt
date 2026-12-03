@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dictator.bot/sitemap.xml
