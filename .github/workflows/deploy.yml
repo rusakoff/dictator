@@ -1,0 +1,63 @@
+name: Deploy dictator.bot
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dictator-bot-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+      - name: Build and type-check the site
+        run: |
+          npm ci
+          npm run build
+      - name: Publish and verify the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_KEY: ${{ secrets.DICTATOR_DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$tip" != "$GITHUB_SHA" ]]; then
+            echo 'Skipping a commit superseded on main.'
+            exit 0
+          fi
+          : "${DEPLOY_KEY:?The DICTATOR_DEPLOY_SSH_KEY secret is required}"
+
+          umask 077
+          staging=$(mktemp -d)
+          trap 'rm -rf -- "$staging"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$staging/key"
+          unset DEPLOY_KEY
+          printf '%s\n' '45.91.138.207 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDwI9fCw8u07UA5elj0ZyWpHFSgGHk2oZh/NGIEGTvKi' > "$staging/known_hosts"
+          (cd dist && tar --sort=name --mtime=@0 --owner=0 --group=0 -czf "$staging/site.tar.gz" -- *)
+          ssh -F /dev/null -T -i "$staging/key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$staging/known_hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+            dictator-deploy@45.91.138.207 "deploy $GITHUB_SHA" < "$staging/site.tar.gz"
+
+          for file in dist/index.html dist/studio/index.html; do
+            route=${file#dist/}
+            route=${route%index.html}
+            curl --fail --silent --show-error --compressed --max-time 15 --retry 2 \
+              "https://dictator.bot/$route" -o "$staging/live"
+            cmp "$file" "$staging/live"
+          done
