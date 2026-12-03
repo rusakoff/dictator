@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, type CSSProperties } from "react"
 import { Button, ListBox, Select, Spinner } from "@heroui/react"
-import { ArrowDownToLine, ArrowUp, FileAudio, Languages, Mic, MicOff, Paperclip, Square, X } from "lucide-react"
+import { ArrowDownToLine, ArrowUp, FileAudio, Languages, LockKeyhole, Mic, MicOff, Paperclip, Square, X } from "lucide-react"
 import { ModelPicker } from "@/components/model-picker"
 import { timecode } from "@/lib/audio"
 import { isSpeechLanguage, speechLanguages, type SpeechLanguage } from "@/lib/languages"
@@ -156,6 +156,10 @@ export function ChatComposer({
           </div>
         </div>
       </div>
+      <p className="composer-local-note">
+        <LockKeyhole aria-hidden="true" />
+        <span><strong>Models run locally in your browser.</strong> Your audio stays on this device.</span>
+      </p>
     </footer>
   )
 }

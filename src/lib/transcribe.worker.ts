@@ -1,4 +1,4 @@
-import { env, pipeline, Tensor, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers"
+import { env, ones, pipeline, Tensor, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers"
 import { SAMPLE_RATE } from "./audio"
 import { loadGigaAm } from "./gigaam"
 import { speechLanguages, type SpeechLanguage } from "./languages"
@@ -61,6 +61,10 @@ async function loadTransformers(model: TransformerModel, report: (progress: numb
       report(Math.min(98, Math.floor(100 * loaded / total)))
     },
   })
+  const needsMask = model.engine === "moonshine" && recognizer.model.sessions.model.inputNames.includes("attention_mask")
+  if (needsMask && !recognizer.model.forward_params.includes("attention_mask")) {
+    recognizer.model.forward_params.push("attention_mask")
+  }
 
   return {
     dispose: () => recognizer.dispose(),
@@ -73,11 +77,18 @@ async function loadTransformers(model: TransformerModel, report: (progress: numb
       }
 
       const text = await transcribeChunks(audio, async (chunk) => {
-        if (chunk.length >= SAMPLE_RATE) return transcriptText(await recognizer(chunk))
         // A short final chunk still needs enough samples for feature extraction and decoding.
-        const padded = new Float32Array(SAMPLE_RATE)
-        padded.set(chunk)
-        return transcriptText(await recognizer(padded))
+        const samples = chunk.length >= SAMPLE_RATE ? chunk : new Float32Array(SAMPLE_RATE)
+        if (samples !== chunk) samples.set(chunk)
+        if (!needsMask) return transcriptText(await recognizer(samples))
+
+        // Some Moonshine ONNX exports require a mask even for one unbatched clip.
+        const attentionMask = ones([1, samples.length])
+        try {
+          return transcriptText(await recognizer(samples, { attention_mask: attentionMask }))
+        } finally {
+          attentionMask.dispose()
+        }
       })
       return { text, language: model.language }
     },

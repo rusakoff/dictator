@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { Button, Modal } from "@heroui/react"
-import { AudioLines, Cpu, LockKeyhole, Mic } from "lucide-react"
+import { AudioLines, Cpu, Mic } from "lucide-react"
 import { ChatComposer, type AudioClip } from "@/components/chat-composer"
 import { ChatTurn, type Attempt, type Turn } from "@/components/chat-turn"
 import { DeskShell } from "@/components/desk-shell"
@@ -260,7 +260,6 @@ export default function App({ home }: Props) {
         onNewChat={() => openChat(crypto.randomUUID())} onOpenChat={openChat} onHelp={() => setHelpOpen(true)}>
         <header className="conversation-bar">
           <div className="conversation-title" dir="auto">{chats.find((chat) => chat.id === chatId)?.title ?? "New chat"}</div>
-          <span className="local-status"><LockKeyhole /> On-device</span>
         </header>
         <div className="chat-stream" ref={stream} tabIndex={0} aria-label="Conversation">
           {turns.length ? (
@@ -276,7 +275,7 @@ export default function App({ home }: Props) {
             <div className="chat-welcome">
               <span className="welcome-icon" aria-hidden="true"><span className="brand-mark" /></span>
               <h1>Transcribe audio</h1>
-              <p>Record your voice or attach an audio file.<br />Your transcript will appear here.</p>
+              <p>Record your voice or attach an audio file.<br />Try different models on the same recording and compare the results.</p>
             </div>
           )}
         </div>

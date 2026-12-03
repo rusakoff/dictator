@@ -83,8 +83,6 @@ button:not(:disabled) { cursor: pointer; }
 .chat-surface { --thread-width: 48.5rem; display: flex; flex-direction: column; overflow: hidden; }
 .conversation-bar { display: flex; flex: none; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; padding: 6px 17px; }
 .conversation-title { color: var(--sidebar-foreground); font-size: 13px; font-weight: 540; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.local-status { display: inline-flex; align-items: center; flex: none; gap: 5px; font-size: 11px; color: var(--muted); }
-.local-status svg { width: 13px; height: 13px; color: var(--signal); }
 .chat-stream { flex: 1 1 0; min-height: 0; min-width: 0; overflow-y: auto; }
 .chat-stream:focus-visible { outline-offset: -2px; }
 .chat-welcome { display: grid; min-height: 100%; align-content: center; justify-items: center; gap: 12px; padding: 24px 12px; text-align: center; }
@@ -117,6 +115,9 @@ button:not(:disabled) { cursor: pointer; }
 .transcript-editor.textarea { width: 100%; min-height: 105px; margin-block-start: 4px; padding: 9px 10px; border: 1px solid var(--input); border-radius: 8px; background: var(--card); color: var(--foreground); font: 14px/1.6 var(--font-sans); resize: vertical; }
 
 .composer-wrap { flex: none; width: min(100%, var(--thread-width)); margin-inline: auto; padding: 7px 17px 19px; }
+.composer-local-note { display: flex; align-items: flex-start; justify-content: center; gap: 6px; margin-block-start: 7px; color: var(--muted); font-size: 12px; }
+.composer-local-note svg { width: 13px; height: 13px; flex: none; margin-block-start: 3px; color: var(--signal); }
+.composer-local-note strong { color: var(--foreground); font-weight: 600; }
 .chat-composer { display: grid; gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 19px; background: var(--card); }
 .chat-composer:focus-within { border-color: var(--input); }
 .chat-composer[data-dragging="true"] { border-color: var(--signal); background: color-mix(in srgb, var(--signal) 11%, var(--card)); }
