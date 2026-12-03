@@ -11,7 +11,7 @@ import type { SpeechLanguage } from "@/lib/languages"
 import type { ModelId } from "@/lib/models"
 import { chatFor, persistRecords, readRecords, summarizeChats, type VoiceRecord } from "@/lib/records"
 import { TranscriptionClient } from "@/lib/transcription-client"
-import { useRecorder } from "@/lib/use-recorder"
+import { useRecorder, type RecorderError } from "@/lib/use-recorder"
 
 type Props = { home?: { site: HTMLElement; composerSlot: HTMLElement } }
 
@@ -24,11 +24,15 @@ export default function App({ home }: Props) {
   const [attachments, setAttachments] = useState<Record<string, AudioClip & { date: number }>>({})
   const [attempts, setAttempts] = useState<Attempt[]>([])
   const [replay, setReplay] = useState<Record<string, Blob>>({})
-  const [error, setError] = useState("")
+  const [error, setError] = useState<RecorderError>("")
+  const [loadedModel, setLoadedModel] = useState<ModelId>()
+  const [preload, setPreload] = useState<{ model: ModelId; progress?: number }>()
+  const [preloadError, setPreloadError] = useState<{ model: ModelId; message: string }>()
   const [helpOpen, setHelpOpen] = useState(false)
   const [toDelete, setToDelete] = useState<VoiceRecord | null>(null)
-  const [client] = useState(() => new TranscriptionClient())
+  const [client] = useState(() => new TranscriptionClient(setLoadedModel))
   const pending = useRef<Attempt | null>(null)
+  const preloadTask = useRef<Promise<void> | null>(null)
   const stream = useRef<HTMLDivElement>(null)
   const launch = useRef<{ bounds?: DOMRect; restoreFocus: boolean } | null>(null)
   const lastSaved = useRef(records)
@@ -58,6 +62,7 @@ export default function App({ home }: Props) {
 
   useEffect(() => () => {
     pending.current = null
+    preloadTask.current = null
     client.close()
   }, [client])
 
@@ -119,6 +124,29 @@ export default function App({ home }: Props) {
     pending.current = null
   }
 
+  async function preloadModel() {
+    if (preloadTask.current || pending.current || navigationDisabled || loadedModel === model) return
+
+    setPreloadError(undefined)
+    setPreload({ model })
+    const task = client.preload(model, (progress) => setPreload({ model, progress }))
+    preloadTask.current = task
+
+    try {
+      await task
+    } catch (failure) {
+      if (preloadTask.current === task) {
+        const message = failure instanceof Error ? failure.message : "Couldn't load the model. Try again."
+        setPreloadError({ model, message })
+      }
+    } finally {
+      if (preloadTask.current === task) {
+        preloadTask.current = null
+        setPreload(undefined)
+      }
+    }
+  }
+
   async function submit(clip: AudioClip, retry?: Attempt) {
     if (pending.current) return
     const job: Attempt = {
@@ -135,6 +163,12 @@ export default function App({ home }: Props) {
     setAttempts((items) => retry ? items.map((item) => item.id === retry.id ? job : item) : [...items, job])
     trackAnalytics("transcription_started")
     try {
+      // Recording and attachments can proceed during preload, but the worker runs one request at a time.
+      if (preloadTask.current) {
+        await preloadTask.current.catch(() => undefined)
+        if (pending.current?.id !== job.id) return
+      }
+      setPreloadError(undefined)
       const result = await client.transcribe(clip.blob, { language, model }, (update) => {
         if (pending.current?.id !== job.id) return
         updateAttempt({
@@ -196,6 +230,8 @@ export default function App({ home }: Props) {
   const composer = (
     <ChatComposer model={model} onModel={setModel} language={language} onLanguage={setLanguage}
       attachment={attachment} onFile={attach} onClear={clearAttachment}
+      modelReady={loadedModel === model} preload={preload} onPreload={() => void preloadModel()}
+      preloadError={preloadError?.model === model && loadedModel !== model ? preloadError.message : undefined}
       onRecord={() => {
         if (recorder.recording) recorder.stop()
         else if (!pending.current) {
@@ -236,7 +272,7 @@ export default function App({ home }: Props) {
             </section>
           ) : (
             <div className="chat-welcome">
-              <span className="welcome-icon"><AudioLines aria-hidden="true" /></span>
+              <span className="welcome-icon" aria-hidden="true"><span className="brand-mark" /></span>
               <h1>Transcribe audio</h1>
               <p>Record your voice or attach an audio file.<br />Your transcript will appear here.</p>
             </div>

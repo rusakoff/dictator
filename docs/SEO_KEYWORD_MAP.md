@@ -7,12 +7,13 @@ Research snapshot from December 3, 2026. Each indexable route has one main reade
 | `/` | speech to text online | browser dictation tool, AI voice dictation | Start recording or attach audio right away. |
 | `/blog/` | Dictator.bot blog | Dictator guides | Browse the project's transcription guides. |
 | `/blog/audio-file-to-text/` | how to convert an audio file to text | how to transcribe MP3, WAV or M4A to TXT | Prepare an existing file, run transcription, and save the result. |
+| `/blog/transcribe-long-audio/` | how to transcribe a long audio recording | transcribe long audio in sections, split audio for transcription, combine transcript parts | Cut a long recording into clips within the file limits, transcribe each one, and join the text while preserving original playback times. |
 | `/blog/transcribe-iphone-voice-memos/` | how to transcribe iPhone Voice Memos | Voice Memos transcript, export a Voice Memo to Files | Find Apple's transcript or export a memo in a form a browser can open. |
 | `/blog/on-device-transcription/` | how on-device transcription works | local audio transcription, browser transcription privacy | Trace what is downloaded, where audio is processed, and what is stored. |
 | `/blog/whisper-tiny-vs-base/` | Whisper Tiny vs Base | Whisper Tiny and Base model size, compare Whisper models | Choose which model to try and compare the results on the same recording. |
 | `/blog/edit-an-audio-transcript/` | how to proofread and edit an audio transcript | check an AI transcript, mark unclear speech in a transcript | Check and edit existing transcript text against the recording. |
 
-The site home serves people who want to run the tool. The general file guide answers how to work with an existing recording. Keep the Voice Memos article focused on Apple's transcript and the transfer from Voice Memos to Files. Keep the model comparison focused on choosing a model, and use the privacy guide for network and storage details. The editing guide begins with a completed draft.
+The site home serves people who want to run the tool. The general file guide answers how to work with an existing recording. The long-recording guide covers selecting export ranges, checking joins, and converting clip times back to the original recording. Keep the Voice Memos article focused on Apple's transcript and the transfer from Voice Memos to Files. Keep the model comparison focused on choosing a model, and use the privacy guide for network and storage details. The editing guide begins with a completed draft.
 
 `/studio/` is the app route. It carries `noindex,follow` and is omitted from the sitemap. Blog posts can link directly to it when the reader is ready to act.
 

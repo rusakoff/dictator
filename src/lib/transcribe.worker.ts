@@ -86,6 +86,7 @@ self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
     send({ type: "error", message: "Couldn't load the model. Check your connection and try again." })
     return
   }
+  if (data.type === "preload") return
 
   try {
     const language = data.language === "auto" ? await detectLanguage(transcribe, data.audio) : data.language

@@ -4,7 +4,7 @@ Play the first few seconds of the file before you open a transcriber. Check that
 
 MP3, WAV, and M4A are good formats to try first. Dictator.bot uses your browser’s audio decoder, so compatibility depends on how the file was encoded. An M4A file from your phone may play while a file with the same extension from another recorder fails. Renaming a file extension leaves the encoding unchanged.
 
-Dictator.bot accepts files up to 64 MB and recordings up to 10 minutes. A small compressed file can still exceed the duration limit. Split a longer recording at a natural break and name the parts in order. Save the original, especially if you need to verify a quote against its original playback time later.
+Dictator.bot accepts files up to 64 MB and recordings up to 10 minutes. A small compressed file can still exceed the duration limit. Split a longer recording at a natural break and name the parts in order. Save the original, especially if you need to verify a quote against its original playback time later. Follow the [guide to transcribing a long recording in sections](/blog/transcribe-long-audio/) to choose the cuts and join the text without losing the original timing.
 
 | What you see | What to try |
 | --- | --- |

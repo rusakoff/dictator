@@ -137,7 +137,7 @@ button:not(:disabled) { cursor: pointer; }
 .chat-stream:focus-visible { outline-offset: -2px; }
 .chat-welcome { display: grid; min-height: 100%; align-content: center; justify-items: center; gap: 12px; padding: 24px 12px; text-align: center; }
 .welcome-icon { display: grid; place-items: center; width: 49px; height: 49px; margin-block-end: 2px; border: 1px solid var(--border); border-radius: 13px; color: var(--signal); background: var(--card); }
-.welcome-icon svg { width: 24px; height: 24px; stroke-width: 1.5; }
+.welcome-icon .brand-mark { width: 30px; height: 30px; }
 .chat-welcome h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 51px); font-weight: 400; line-height: 1.06; letter-spacing: -.042em; }
 .chat-welcome p { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .chat-history { width: min(100%, var(--thread-width)); margin-inline: auto; padding: 18px 21px 31px; display: grid; gap: 33px; }
@@ -150,7 +150,7 @@ button:not(:disabled) { cursor: pointer; }
 .audio-message audio { width: min(100%, 262px); height: 34px; }
 .transcript-message { display: grid; grid-template-columns: 29px minmax(0, 1fr); align-items: start; gap: 10px; }
 .message-mark { display: grid; place-items: center; width: 29px; height: 29px; color: var(--signal); border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
-.message-mark svg { width: 17px; height: 17px; stroke-width: 1.7; }
+.message-mark .brand-mark { width: 21px; height: 21px; }
 .transcript-body { min-width: 0; }
 .message-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 28px; color: var(--muted); font-size: 12px; }
 .message-heading strong { color: var(--foreground); font-size: 13px; font-weight: 550; }
@@ -168,6 +168,10 @@ button:not(:disabled) { cursor: pointer; }
 .chat-composer:focus-within { border-color: var(--input); }
 .chat-composer[data-dragging="true"] { border-color: var(--signal); background: color-mix(in srgb, var(--signal) 11%, var(--card)); }
 .composer-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
+.composer-controls:has(.preload-button) { flex-wrap: wrap; }
+.composer-actions { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.button.preload-button { border-radius: 12px; white-space: nowrap; }
+.preload-progress { font-variant-numeric: tabular-nums; }
 .composer-options { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .composer-select { min-width: 0; }
 .composer-select .select__trigger { display: flex; gap: 6px; align-items: center; width: 100%; min-height: 35px; min-width: 0; padding: 5px 23px 5px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--foreground); box-shadow: none; }
@@ -184,6 +188,23 @@ button:not(:disabled) { cursor: pointer; }
 .model-size { margin-inline-start: auto; padding-inline-start: 7px; color: var(--muted); font-size: 11px; }
 .button.send-button { min-width: 37px; flex: none; border-radius: 12px; }
 .composer-error { margin: 4px 1px 5px; color: var(--danger); font-size: 13px; }
+.composer-permission-help {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  margin-block-end: 8px;
+  padding: 11px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 38%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--danger) 7%, var(--card));
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.composer-permission-help > svg { width: 16px; height: 16px; margin-block-start: 2px; color: var(--danger); }
+.composer-permission-copy { display: grid; gap: 4px; }
+.composer-permission-copy > p:first-child { color: var(--danger); }
+.composer-permission-help .button { margin-block-start: 8px; }
 .composer-attachment, .composer-recording { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 5px 7px 4px; color: var(--sidebar-foreground); font-size: 13px; }
 .composer-attachment > svg { width: 16px; height: 16px; flex: none; color: var(--signal); }
 .composer-attachment span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -230,6 +251,7 @@ button:not(:disabled) { cursor: pointer; }
   .language-select { width: 93px; }
   .button.send-button { padding-inline: 8px; }
   .send-button > span { display: none; }
+  .composer-actions:has(.preload-button) .send-button > span { display: inline; }
   .chat-welcome p { font-size: 13px; }
 }
 

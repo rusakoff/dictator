@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { MAX_SECONDS } from "./audio"
 
-export function useRecorder(onStop: (blob: Blob, seconds: number) => void, onError: (message: string) => void) {
+export type RecorderError = string | { kind: "microphone-permission-denied" }
+
+export function useRecorder(onStop: (blob: Blob, seconds: number) => void, onError: (error: RecorderError) => void) {
   const [recording, setRecording] = useState(false)
   const [requesting, setRequesting] = useState(false)
   const [elapsed, setElapsed] = useState(0)
@@ -101,7 +103,7 @@ export function useRecorder(onStop: (blob: Blob, seconds: number) => void, onErr
       else stream?.getTracks().forEach((track) => track.stop())
       if (!mounted.current) return
       const denied = error instanceof DOMException && error.name === "NotAllowedError"
-      onError(denied ? "Allow microphone access in your browser or upload an audio file." : "The microphone is unavailable. Check your connection or upload an audio file.")
+      onError(denied ? { kind: "microphone-permission-denied" } : "The microphone is unavailable. Check your connection or upload an audio file.")
     } finally {
       if (mounted.current) setRequesting(false)
     }

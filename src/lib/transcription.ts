@@ -1,7 +1,8 @@
 import type { SpeechLanguage } from "./languages"
 import type { ModelId } from "./models"
 
-export type WorkerRequest = { audio: Float32Array; language: SpeechLanguage; model: ModelId }
+export type TranscriptionRequest = { type: "transcribe"; audio: Float32Array; language: SpeechLanguage; model: ModelId }
+export type WorkerRequest = TranscriptionRequest | { type: "preload"; model: ModelId }
 
 export type WorkerResponse =
   | { type: "progress"; progress: number }

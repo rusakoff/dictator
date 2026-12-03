@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Button, Spinner, TextArea } from "@heroui/react"
-import { ArrowDownToLine, AudioLines, Check, Copy, FileAudio, Pencil, RotateCcw, Trash2, X } from "lucide-react"
+import { ArrowDownToLine, Check, Copy, FileAudio, Pencil, RotateCcw, Trash2, X } from "lucide-react"
 import { timecode } from "@/lib/audio"
 import { speechLanguageName } from "@/lib/languages"
 import { models, type ModelId } from "@/lib/models"
@@ -82,7 +82,7 @@ export function ChatTurn({ turn, replay, busy, onRetry, onDismiss, onEdit, onDel
         {url && <audio src={url} controls preload="metadata" aria-label="Play sent audio" />}
       </div>
       <div className="transcript-message">
-        <span className="message-mark"><AudioLines aria-hidden="true" /></span>
+        <span className="message-mark" aria-hidden="true"><span className="brand-mark" /></span>
         <div className="transcript-body">
           <header className="message-heading"><strong>{model}</strong>{language && <span>{language}</span>}</header>
           {record ? (

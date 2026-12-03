@@ -19,6 +19,15 @@ export const posts: readonly Post[] = [
     related: ["edit-an-audio-transcript", "transcribe-iphone-voice-memos"],
   },
   {
+    slug: "transcribe-long-audio",
+    title: "How to Transcribe a Long Audio Recording in Sections",
+    description: "Split a long recording at pauses, transcribe each part, and join the text while keeping timestamps you can use in the original audio.",
+    excerpt: "Export shorter clips at natural pauses and record where each one starts in the original. After transcribing the clips, listen across each cut before you join the text.",
+    category: "Guides",
+    date: "2026-12-03",
+    related: ["audio-file-to-text", "edit-an-audio-transcript"],
+  },
+  {
     slug: "transcribe-iphone-voice-memos",
     title: "How to transcribe iPhone Voice Memos",
     description: "Find the transcript in Apple Voice Memos or export a recording to Files as M4A and transcribe it in your browser.",
