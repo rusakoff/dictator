@@ -1,0 +1,348 @@
+{
+  "started": "2026-12-03T09:11:35.894Z",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 10,
+  "loads": [
+    {
+      "model": "tiny",
+      "type": "ready",
+      "elapsedMs": 30557.5
+    },
+    {
+      "model": "whisper-tiny-en",
+      "type": "ready",
+      "elapsedMs": 4248.0999999940395
+    }
+  ],
+  "runs": [
+    {
+      "model": "tiny",
+      "clip": "names",
+      "round": 1,
+      "type": "result",
+      "text": "Send the draft to Maripetel and Jonah Reed before Friday, do not send the old file.",
+      "language": "en",
+      "processingMs": 1589.8000000044703,
+      "elapsedMs": 1590.1000000014901
+    },
+    {
+      "model": "tiny",
+      "clip": "schedule",
+      "round": 1,
+      "type": "result",
+      "text": "book a call with Elena Brooks at 9.30 on Tuesday, move the budget review to Thursday, not Monday.",
+      "language": "en",
+      "processingMs": 1444.7999999970198,
+      "elapsedMs": 1445.2000000029802
+    },
+    {
+      "model": "tiny",
+      "clip": "instructions",
+      "round": 1,
+      "type": "result",
+      "text": "Ask Priya to email no event at the revised launch notes, keep the final paragraph and remove only the duplicate sentence.",
+      "language": "en",
+      "processingMs": 1464.3999999985099,
+      "elapsedMs": 1464.8999999985099
+    },
+    {
+      "model": "tiny",
+      "clip": "names",
+      "round": 2,
+      "type": "result",
+      "text": "Send the draft to Maripetel and Jonah Reed before Friday, do not send the old file.",
+      "language": "en",
+      "processingMs": 1422.5,
+      "elapsedMs": 1423.6000000014901
+    },
+    {
+      "model": "tiny",
+      "clip": "schedule",
+      "round": 2,
+      "type": "result",
+      "text": "book a call with Elena Brooks at 9.30 on Tuesday, move the budget review to Thursday, not Monday.",
+      "language": "en",
+      "processingMs": 1432.8000000044703,
+      "elapsedMs": 1433.0999999940395
+    },
+    {
+      "model": "tiny",
+      "clip": "instructions",
+      "round": 2,
+      "type": "result",
+      "text": "Ask Priya to email no event at the revised launch notes, keep the final paragraph and remove only the duplicate sentence.",
+      "language": "en",
+      "processingMs": 1440.5,
+      "elapsedMs": 1440.7000000029802
+    },
+    {
+      "model": "tiny",
+      "clip": "names",
+      "round": 3,
+      "type": "result",
+      "text": "Send the draft to Maripetel and Jonah Reed before Friday, do not send the old file.",
+      "language": "en",
+      "processingMs": 1411.4000000059605,
+      "elapsedMs": 1411.5
+    },
+    {
+      "model": "tiny",
+      "clip": "schedule",
+      "round": 3,
+      "type": "result",
+      "text": "book a call with Elena Brooks at 9.30 on Tuesday, move the budget review to Thursday, not Monday.",
+      "language": "en",
+      "processingMs": 1446.7999999970198,
+      "elapsedMs": 1447.2000000029802
+    },
+    {
+      "model": "tiny",
+      "clip": "instructions",
+      "round": 3,
+      "type": "result",
+      "text": "Ask Priya to email no event at the revised launch notes, keep the final paragraph and remove only the duplicate sentence.",
+      "language": "en",
+      "processingMs": 1445.3999999985099,
+      "elapsedMs": 1445.6000000014901
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "names",
+      "round": 1,
+      "type": "result",
+      "text": "Send the draft to Mira Patel and Jonah Reid before Friday. Do not send the old file.",
+      "language": "en",
+      "processingMs": 1430.8999999985099,
+      "elapsedMs": 1431.7000000029802
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "schedule",
+      "round": 1,
+      "type": "result",
+      "text": "Book a call with Elena Brooks at 930 on Tuesday. Move the budget review to Thursday, not Monday.",
+      "language": "en",
+      "processingMs": 1420.1000000014901,
+      "elapsedMs": 1421.7999999970198
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "instructions",
+      "round": 1,
+      "type": "result",
+      "text": "Ask Priya Shah to email no event at the revised launch notes. Keep the final paragraph and remove only the duplicate sentence.",
+      "language": "en",
+      "processingMs": 1434.8999999985099,
+      "elapsedMs": 1435.2000000029802
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "names",
+      "round": 2,
+      "type": "result",
+      "text": "Send the draft to Mira Patel and Jonah Reid before Friday. Do not send the old file.",
+      "language": "en",
+      "processingMs": 1400.2000000029802,
+      "elapsedMs": 1400.5
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "schedule",
+      "round": 2,
+      "type": "result",
+      "text": "Book a call with Elena Brooks at 930 on Tuesday. Move the budget review to Thursday, not Monday.",
+      "language": "en",
+      "processingMs": 1415.7999999970198,
+      "elapsedMs": 1416.2000000029802
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "instructions",
+      "round": 2,
+      "type": "result",
+      "text": "Ask Priya Shah to email no event at the revised launch notes. Keep the final paragraph and remove only the duplicate sentence.",
+      "language": "en",
+      "processingMs": 1439.5,
+      "elapsedMs": 1439.7999999970198
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "names",
+      "round": 3,
+      "type": "result",
+      "text": "Send the draft to Mira Patel and Jonah Reid before Friday. Do not send the old file.",
+      "language": "en",
+      "processingMs": 1404.1999999955297,
+      "elapsedMs": 1404.5
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "schedule",
+      "round": 3,
+      "type": "result",
+      "text": "Book a call with Elena Brooks at 930 on Tuesday. Move the budget review to Thursday, not Monday.",
+      "language": "en",
+      "processingMs": 1422.8000000044703,
+      "elapsedMs": 1423
+    },
+    {
+      "model": "whisper-tiny-en",
+      "clip": "instructions",
+      "round": 3,
+      "type": "result",
+      "text": "Ask Priya Shah to email no event at the revised launch notes. Keep the final paragraph and remove only the duplicate sentence.",
+      "language": "en",
+      "processingMs": 1438.8000000044703,
+      "elapsedMs": 1439
+    }
+  ],
+  "errors": [],
+  "clips": [
+    {
+      "name": "names",
+      "seconds": 5.1576875,
+      "reference": "Send the draft to Mira Patel and Jonah Reed before Friday. Do not send the old file.",
+      "file": "names.wav",
+      "sha256": "26491e0ccb40ba553c61b9df5689787d278c3e1290109a190ae474f65db50d13"
+    },
+    {
+      "name": "schedule",
+      "seconds": 6.087875,
+      "reference": "Book a call with Elena Brooks at nine thirty on Tuesday. Move the budget review to Thursday, not Monday.",
+      "file": "schedule.wav",
+      "sha256": "94780550a86cd7970a46df95d4cc5076a90d630e8c93686ceb71fc4f787d06a4"
+    },
+    {
+      "name": "instructions",
+      "seconds": 7.3341875,
+      "reference": "Ask Priya Shah to email Noah Bennett the revised launch notes. Keep the final paragraph and remove only the duplicate sentence.",
+      "file": "instructions.wav",
+      "sha256": "3196b08c9182dafd856f7b37bd83467394a67628094cfd19d5283e9c3f8b709b"
+    }
+  ],
+  "done": true,
+  "cache": [
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/config.json",
+      "sha": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/tokenizer_config.json",
+      "sha": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/preprocessor_config.json",
+      "sha": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/tokenizer.json",
+      "sha": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/generation_config.json",
+      "sha": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/onnx/encoder_model_quantized.onnx",
+      "sha": null
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+      "sha": null
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+      "sha": null
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+      "sha": null
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+      "sha": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+      "sha": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+      "sha": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+      "sha": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+      "sha": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+      "sha": null
+    },
+    {
+      "cache": "transformers-cache",
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+      "sha": null
+    }
+  ],
+  "method": {
+    "testDate": "2026-12-03",
+    "sourceCommit": "853ebc2954eb1d49d756bfd75b88641902501968",
+    "hardware": "MacBook Pro, Apple M1 Pro, 10 CPU cores, 16 GB RAM",
+    "os": "macOS 27.0.1 (26A434)",
+    "browser": "Ego Lite Chromium 158.0.8127.89",
+    "audio": "macOS say; Samantha; requested rate 165 wpm; afconvert to mono 16000 Hz 16-bit PCM WAV",
+    "transformersJs": "4.3.2",
+    "onnxRuntimeWeb": "1.31.0-dev.20260914-8d85527a0",
+    "device": "wasm",
+    "dtype": "q8",
+    "wasmThreads": 1,
+    "chunkLengthSeconds": 25,
+    "strideLengthSeconds": 4,
+    "tinyOptions": {
+      "language": "en",
+      "task": "transcribe"
+    },
+    "tinyEnOptions": "English-only config; no language/task override",
+    "otherGenerationOptions": "app/model defaults; no name prompt",
+    "loadTiming": "Page performance.now from preload postMessage until worker ready, includes initialization and fetching; one measurement per model",
+    "recognitionTiming": "Unmodified app worker processingMs after model loading, includes feature extraction and decoding; WAV fetch and decode excluded",
+    "order": "Tiny: names, schedule, instructions, repeated 3 times; then Tiny.en: same order and repetitions. Same worker; previous model disposed on switch.",
+    "cacheCaveat": "Browser cache enabled. Cold HTTP cache not verified. Tiny initialized shared runtime first; Tiny.en reused it. Load timings are not a controlled cold-load comparison.",
+    "limitations": [
+      "Three synthetic clips from one voice, no microphone, added noise or overlap",
+      "Fixed model and clip order; three repeats do not add independent audio samples",
+      "No overall WER, correction-time, memory or battery measurement"
+    ]
+  },
+  "models": [
+    {
+      "id": "tiny",
+      "repository": "onnx-community/whisper-tiny",
+      "revisionAtTest": "ff4177021cc41f7db950912b73ea4fdf7d01d8e7"
+    },
+    {
+      "id": "whisper-tiny-en",
+      "repository": "onnx-community/whisper-tiny.en",
+      "revisionAtTest": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+    }
+  ]
+}

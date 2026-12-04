@@ -27,6 +27,8 @@ Tiny and Base are two sizes of OpenAI’s Whisper speech recognition model. Dict
 
 Parameter counts describe the model size. The browser also fetches resources such as the runtime and tokenizer, so the weights alone do not describe the whole first visit. A cached model can remove much of that wait on later runs. [OpenAI’s Whisper model card](https://github.com/openai/whisper/blob/main/model-card.md)
 
+For an English-only alternative within the Tiny size, see our [Whisper Tiny vs Whisper Tiny.en test](/blog/whisper-tiny-vs-tiny-en/), with exact transcripts and separate loading and recognition measurements.
+
 ## Compare the same clip on the same device
 
 1. Pick a 30- to 60-second excerpt that includes material you care about. For a planning call, include a name, a deadline, and a passage with normal room noise rather than taking only the greeting.
