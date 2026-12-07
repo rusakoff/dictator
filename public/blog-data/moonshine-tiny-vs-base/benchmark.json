@@ -1,0 +1,1137 @@
+{
+  "date": "2026-12-07",
+  "appCommit": "99247e7ee4544ea1a8a35dc384e4a372ebf9cbf9",
+  "workerBundle": "transcribe.worker-wqnOybyG.js",
+  "appMode": "Local production build of Dictator Studio served by Vite preview",
+  "device": "MacBookPro18,1, Apple M1 Pro, 16 GB RAM, AC power",
+  "os": "macOS 27.0.1 (26A434)",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "userAgentData": {
+      "brands": [
+        {
+          "brand": "Chromium",
+          "version": "158"
+        },
+        {
+          "brand": "Not.A/Brand",
+          "version": "24"
+        },
+        {
+          "brand": "Google Chrome",
+          "version": "158"
+        }
+      ],
+      "fullVersionList": [
+        {
+          "brand": "Chromium",
+          "version": "158.0.8127.89"
+        },
+        {
+          "brand": "Not.A/Brand",
+          "version": "24.0.0.0"
+        },
+        {
+          "brand": "Google Chrome",
+          "version": "158.0.8127.89"
+        }
+      ],
+      "mobile": false,
+      "platform": "macOS"
+    }
+  },
+  "backend": "CPU WebAssembly, 1 WASM thread",
+  "dtype": "q8",
+  "language": "en",
+  "transformersJs": "4.3.2",
+  "onnxRuntimeWeb": "1.31.0-dev.20260914-8d85527a0",
+  "modelRevisionRequestedByStudio": "main (default)",
+  "audioPreparation": "Four original scripts synthesized separately using macOS say at the listed rate. FFmpeg converted AIFF to 16 kHz mono 16-bit PCM WAV. No added noise or effects.",
+  "referenceConvention": "The source script records the spoken words. The edited reference is a reader-ready rendering of the same words, names, ticket ID, date and amounts.",
+  "preloadMeasurement": "Page performance.now() from the captured Preload model click to arrival of the worker ready message. Includes startup, any fetches and model initialization.",
+  "recognitionMeasurement": "Studio worker processingMs measured after model readiness and audio decode, for chunk handling and recognition through transcript production. Each output was verified against the transcript displayed by Studio.",
+  "cachePolicy": "One fresh document and worker per block in the same tab and origin. Cache Storage was observed before and after each preload. The first preload for each model started without cached entries for that model. The same browser profile and its ordinary HTTP cache and connections were used throughout. No cache clears or network throttling.",
+  "orderPolicy": "Tiny, Base, Base, Tiny. Each block submitted the four files twice, reversing the sequence between passes. Blocks 3 and 4 began in reverse clip order. All timed submissions are included.",
+  "proofreadingTimed": false,
+  "models": {
+    "moonshine-tiny": {
+      "repository": "onnx-community/moonshine-tiny-ONNX",
+      "studioSizeLabelMB": 28,
+      "cachedConfigRevision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95",
+      "firstPreloadMs": 26264.30000001192,
+      "cachedPreloadMs": 11169.700000047684,
+      "resultsByClip": {
+        "desk": {
+          "medianRecognitionMs": 2207.5999999940395,
+          "distinctTranscripts": [
+            "The spare key is in the top drawer, please leave it there until Monday."
+          ]
+        },
+        "handoff": {
+          "medianRecognitionMs": 4994.199999988079,
+          "distinctTranscripts": [
+            "Send the revised estimate to create an airborne room. Use ticket b47 and keep the original deadline of June 18th."
+          ]
+        },
+        "routing": {
+          "medianRecognitionMs": 4847.199999988079,
+          "distinctTranscripts": [
+            "The coreier goes to Galway, then to Bray, leave the second Passo with Mieve Oshie, and ask her to sign for both boxes."
+          ]
+        },
+        "approval": {
+          "medianRecognitionMs": 3789.7999999821186,
+          "distinctTranscripts": [
+            "Do not approve the second invoice, it says $1,500, but the agreed total is $5,000."
+          ]
+        }
+      }
+    },
+    "moonshine-base": {
+      "repository": "onnx-community/moonshine-base-ONNX",
+      "studioSizeLabelMB": 63,
+      "cachedConfigRevision": "b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad",
+      "firstPreloadMs": 34466.5,
+      "cachedPreloadMs": 16564.899999976158,
+      "resultsByClip": {
+        "desk": {
+          "medianRecognitionMs": 6057.0,
+          "distinctTranscripts": [
+            "The spare key is in the top drawer, please leave it there until Monday."
+          ]
+        },
+        "handoff": {
+          "medianRecognitionMs": 6020.1500000059605,
+          "distinctTranscripts": [
+            "Send the revised estimate to Creeon Air before noon, use ticket B47 and keep the original deadline of June 18th."
+          ]
+        },
+        "routing": {
+          "medianRecognitionMs": 5813.049999982119,
+          "distinctTranscripts": [
+            "The courier goes to Galway, then to Bray, leave the second Paso with Mivoshi, and ask her to sign for both boxes."
+          ]
+        },
+        "approval": {
+          "medianRecognitionMs": 5023.8499999940395,
+          "distinctTranscripts": [
+            "Do not approve the second invoice, it says $1500 but the agreed total is $5000."
+          ]
+        }
+      }
+    }
+  },
+  "clips": {
+    "desk": {
+      "scenario": "Simple instruction",
+      "voice": "Samantha",
+      "locale": "en_US",
+      "speechRate": 165,
+      "script": "The spare key is in the top drawer. Please leave it there until Monday.",
+      "reference": "The spare key is in the top drawer. Please leave it there until Monday.",
+      "file": "desk.wav",
+      "audioFrames": 58522,
+      "durationSeconds": 3.657625,
+      "sha256": "d5f0c81c407e7fc967749575a87aad1674d0b81f4205c9cb64e299f95d2a6c7c"
+    },
+    "handoff": {
+      "scenario": "Estimate handoff with name, ticket and deadline",
+      "voice": "Daniel",
+      "locale": "en_GB",
+      "speechRate": 182,
+      "script": "Send the revised estimate to Priya Nair before noon. Use ticket B forty seven and keep the original deadline of June eighteenth.",
+      "reference": "Send the revised estimate to Priya Nair before noon. Use ticket B-47 and keep the original deadline of June 18.",
+      "file": "handoff.wav",
+      "audioFrames": 114624,
+      "durationSeconds": 7.164,
+      "sha256": "b5b2a623f90c307e8d8d9b56f6957737a11cd0719660078f1869808bc3a4109c"
+    },
+    "routing": {
+      "scenario": "Courier route and recipient",
+      "voice": "Moira",
+      "locale": "en_IE",
+      "speechRate": 185,
+      "script": "The courier goes to Galway, then to Bray. Leave the second parcel with Maeve O'Shea, and ask her to sign for both boxes.",
+      "reference": "The courier goes to Galway, then to Bray. Leave the second parcel with Maeve O'Shea, and ask her to sign for both boxes.",
+      "file": "routing.wav",
+      "audioFrames": 118574,
+      "durationSeconds": 7.410875,
+      "sha256": "2d271847ae737615f27ff653af9bc02f93bf3fa2d06d6177448be18637fdf505"
+    },
+    "approval": {
+      "scenario": "Invoice approval, negation and amounts",
+      "voice": "Karen",
+      "locale": "en_AU",
+      "speechRate": 195,
+      "script": "Do not approve the second invoice. It says fifteen hundred dollars, but the agreed total is five thousand dollars.",
+      "reference": "Do not approve the second invoice. It says $1,500, but the agreed total is $5,000.",
+      "file": "approval.wav",
+      "audioFrames": 96071,
+      "durationSeconds": 6.0044375,
+      "sha256": "0382619c689e6a84e19b5bf40e7f4618ee08e89fbd9b2e83c8d191c5f658a18e"
+    }
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "model": "moonshine-tiny",
+      "dateUtc": "2026-12-07T17:54:03.958Z",
+      "browser": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "userAgentData": {
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS"
+        }
+      },
+      "before": [],
+      "after": [
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95",
+          "etag": "\"3b8918edc926194c698c6d3255adac22b50251f6\"",
+          "contentLength": "921"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95",
+          "etag": "\"e519add8190c4ef53802d1d593b7973c12ae68c9\"",
+          "contentLength": "128"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95",
+          "etag": "W/\"a712a75cf20ba1c6e6f1761f2b612c7ecc44ffa0\"",
+          "contentLength": "135735"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95",
+          "etag": "\"b45f5d83177964a069f943e80225213bd724200f\"",
+          "contentLength": "147"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95",
+          "etag": "W/\"3e2e6918436f479b267467608eccc4ade30c251c\"",
+          "contentLength": "3761754"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx",
+          "revision": null,
+          "etag": "\"1689e6e6f1a24bbaabed8ec1c89cc04d3e0d39028d1492ebc0764b6901a144ad\"",
+          "contentLength": "7937661"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "revision": null,
+          "etag": "W/\"40e0-8c4860eee20be085\"",
+          "contentLength": "16608"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "revision": null,
+          "etag": "\"95212792850dd77d8e1c07b8d30973c793b98acaa60f91175a2670e5dc4e7872\"",
+          "contentLength": "20243286"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "revision": null,
+          "etag": "W/\"47c8f4-21e844b24a007c9c\"",
+          "contentLength": "4704500"
+        }
+      ],
+      "preloadMs": 26264.30000001192,
+      "preloadEvents": [
+        {
+          "type": "click",
+          "label": "Preload model Moonshine Tiny",
+          "at": 642.6000000238419
+        },
+        {
+          "type": "worker-created",
+          "url": "http://127.0.0.1:49147/assets/transcribe.worker-wqnOybyG.js",
+          "at": 644.2000000476837
+        },
+        {
+          "type": "request",
+          "requestType": "preload",
+          "model": "moonshine-tiny",
+          "at": 644.3000000119209
+        },
+        {
+          "type": "ready",
+          "at": 26906.900000035763
+        }
+      ],
+      "submissions": [
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 4006.699999988079,
+          "displayedRecognition": "4.01 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 12180.199999988079,
+          "displayedRecognition": "12.18 s processing",
+          "text": "Send the revised estimate to create an airborne room. Use ticket b47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 13693.700000047684,
+          "displayedRecognition": "13.69 s processing",
+          "text": "The coreier goes to Galway, then to Bray, leave the second Passo with Mieve Oshie, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 10132,
+          "displayedRecognition": "10.13 s processing",
+          "text": "Do not approve the second invoice, it says $1,500, but the agreed total is $5,000."
+        },
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 3228.399999976158,
+          "displayedRecognition": "3.23 s processing",
+          "text": "Do not approve the second invoice, it says $1,500, but the agreed total is $5,000."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 7055.599999964237,
+          "displayedRecognition": "7.06 s processing",
+          "text": "The coreier goes to Galway, then to Bray, leave the second Passo with Mieve Oshie, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 7404.300000011921,
+          "displayedRecognition": "7.40 s processing",
+          "text": "Send the revised estimate to create an airborne room. Use ticket b47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 3181.600000023842,
+          "displayedRecognition": "3.18 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "model": "moonshine-base",
+      "dateUtc": "2026-12-07T17:57:42.765Z",
+      "browser": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "userAgentData": {
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS"
+        }
+      },
+      "before": [
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm"
+        }
+      ],
+      "after": [
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/config.json",
+          "revision": "b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        }
+      ],
+      "preloadMs": 34466.5,
+      "preloadEvents": [
+        {
+          "type": "click",
+          "label": "Preload model Moonshine Base",
+          "at": 890.3999999761581
+        },
+        {
+          "type": "worker-created",
+          "url": "http://127.0.0.1:49147/assets/transcribe.worker-wqnOybyG.js",
+          "at": 897.8999999761581
+        },
+        {
+          "type": "request",
+          "requestType": "preload",
+          "model": "moonshine-base",
+          "at": 898
+        },
+        {
+          "type": "ready",
+          "at": 35356.89999997616
+        }
+      ],
+      "submissions": [
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 15741.399999976158,
+          "displayedRecognition": "15.74 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 21091.30000001192,
+          "displayedRecognition": "21.09 s processing",
+          "text": "Send the revised estimate to Creeon Air before noon, use ticket B47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 6392.600000023842,
+          "displayedRecognition": "6.39 s processing",
+          "text": "The courier goes to Galway, then to Bray, leave the second Paso with Mivoshi, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 4738.5,
+          "displayedRecognition": "4.74 s processing",
+          "text": "Do not approve the second invoice, it says $1500 but the agreed total is $5000."
+        },
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 5309.199999988079,
+          "displayedRecognition": "5.31 s processing",
+          "text": "Do not approve the second invoice, it says $1500 but the agreed total is $5000."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 6211.599999964237,
+          "displayedRecognition": "6.21 s processing",
+          "text": "The courier goes to Galway, then to Bray, leave the second Paso with Mivoshi, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 6040.300000011921,
+          "displayedRecognition": "6.04 s processing",
+          "text": "Send the revised estimate to Creeon Air before noon, use ticket B47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 9385,
+          "displayedRecognition": "9.38 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "model": "moonshine-base",
+      "dateUtc": "2026-12-07T17:59:21.163Z",
+      "browser": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "userAgentData": {
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS"
+        }
+      },
+      "before": [
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/config.json",
+          "revision": "b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        }
+      ],
+      "after": [
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/config.json",
+          "revision": "b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        }
+      ],
+      "preloadMs": 16564.899999976158,
+      "preloadEvents": [
+        {
+          "type": "click",
+          "label": "Preload model Moonshine Base",
+          "at": 555.6000000238419
+        },
+        {
+          "type": "worker-created",
+          "url": "http://127.0.0.1:49147/assets/transcribe.worker-wqnOybyG.js",
+          "at": 556.6999999880791
+        },
+        {
+          "type": "request",
+          "requestType": "preload",
+          "model": "moonshine-base",
+          "at": 556.6999999880791
+        },
+        {
+          "type": "ready",
+          "at": 17120.5
+        }
+      ],
+      "submissions": [
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 6599.5,
+          "displayedRecognition": "6.60 s processing",
+          "text": "Do not approve the second invoice, it says $1500 but the agreed total is $5000."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 5414.5,
+          "displayedRecognition": "5.41 s processing",
+          "text": "The courier goes to Galway, then to Bray, leave the second Paso with Mivoshi, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 5607.199999988079,
+          "displayedRecognition": "5.61 s processing",
+          "text": "Send the revised estimate to Creeon Air before noon, use ticket B47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 2729,
+          "displayedRecognition": "2.73 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        },
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 2270.800000011921,
+          "displayedRecognition": "2.27 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 6000,
+          "displayedRecognition": "6.00 s processing",
+          "text": "Send the revised estimate to Creeon Air before noon, use ticket B47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 5080.899999976158,
+          "displayedRecognition": "5.08 s processing",
+          "text": "The courier goes to Galway, then to Bray, leave the second Paso with Mivoshi, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 4283,
+          "displayedRecognition": "4.28 s processing",
+          "text": "Do not approve the second invoice, it says $1500 but the agreed total is $5000."
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "model": "moonshine-tiny",
+      "dateUtc": "2026-12-07T18:00:13.001Z",
+      "browser": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "userAgentData": {
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS"
+        }
+      },
+      "before": [
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/config.json",
+          "revision": "b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        }
+      ],
+      "after": [
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "revision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/config.json",
+          "revision": "b1e9b6aae3c3c7298f10c3798393fdf38e8fbbad"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/preprocessor_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/generation_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer_config.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/tokenizer.json"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/encoder_model_quantized.onnx"
+        },
+        {
+          "name": "transformers-cache",
+          "request": "https://huggingface.co/onnx-community/moonshine-base-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx"
+        }
+      ],
+      "preloadMs": 11169.700000047684,
+      "preloadEvents": [
+        {
+          "type": "click",
+          "label": "Preload model Moonshine Tiny",
+          "at": 764
+        },
+        {
+          "type": "worker-created",
+          "url": "http://127.0.0.1:49147/assets/transcribe.worker-wqnOybyG.js",
+          "at": 765.3000000119209
+        },
+        {
+          "type": "request",
+          "requestType": "preload",
+          "model": "moonshine-tiny",
+          "at": 765.4000000357628
+        },
+        {
+          "type": "ready",
+          "at": 11933.700000047684
+        }
+      ],
+      "submissions": [
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 4351.199999988079,
+          "displayedRecognition": "4.35 s processing",
+          "text": "Do not approve the second invoice, it says $1,500, but the agreed total is $5,000."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 2638.800000011921,
+          "displayedRecognition": "2.64 s processing",
+          "text": "The coreier goes to Galway, then to Bray, leave the second Passo with Mieve Oshie, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 2249.899999976158,
+          "displayedRecognition": "2.25 s processing",
+          "text": "Send the revised estimate to create an airborne room. Use ticket b47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 1135.2000000476837,
+          "displayedRecognition": "1.14 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        },
+        {
+          "clip": "desk",
+          "sampleCount": 58522,
+          "language": "en",
+          "processingMs": 1233.5999999642372,
+          "displayedRecognition": "1.23 s processing",
+          "text": "The spare key is in the top drawer, please leave it there until Monday."
+        },
+        {
+          "clip": "handoff",
+          "sampleCount": 114624,
+          "language": "en",
+          "processingMs": 2584.099999964237,
+          "displayedRecognition": "2.58 s processing",
+          "text": "Send the revised estimate to create an airborne room. Use ticket b47 and keep the original deadline of June 18th."
+        },
+        {
+          "clip": "routing",
+          "sampleCount": 118574,
+          "language": "en",
+          "processingMs": 2590.300000011921,
+          "displayedRecognition": "2.59 s processing",
+          "text": "The coreier goes to Galway, then to Bray, leave the second Passo with Mieve Oshie, and ask her to sign for both boxes."
+        },
+        {
+          "clip": "approval",
+          "sampleCount": 96071,
+          "language": "en",
+          "processingMs": 2244.600000023842,
+          "displayedRecognition": "2.24 s processing",
+          "text": "Do not approve the second invoice, it says $1,500, but the agreed total is $5,000."
+        }
+      ]
+    }
+  ]
+}

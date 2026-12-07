@@ -97,6 +97,8 @@ The [benchmark data](/blog-data/whisper-tiny-en-vs-moonshine-tiny/benchmark.json
 
 Try Moonshine Tiny first when fast text matters and you can quickly check the wording. Try Whisper Tiny.en when the note carries a name or a follow-up that someone will act on. In these clips it took about a second longer once loaded and kept the quiet action that Moonshine lost. Even its door note needed a correction if the specific door mattered.
 
+If you’re already using Moonshine and want to see which edits a larger version can save you, compare the drafts in our [Moonshine Tiny vs Moonshine Base test](/blog/moonshine-tiny-vs-base/).
+
 To compare on your device, attach a representative WAV in [Dictator Studio](/studio/), choose one model, and select **Preload model** before you press **Transcribe**. Load the other model and submit the same file again. Compare Studio’s processing times and listen through the last clause of each draft. If you have an iPhone recording, follow the [Voice Memos export steps](/blog/transcribe-iphone-voice-memos/) to get a file you can attach. Check names and instructions against the audio before copying the text, using the [transcript editing guide](/blog/edit-an-audio-transcript/) if you need a review sequence.
 
 ## Sources
