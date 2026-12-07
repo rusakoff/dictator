@@ -1,6 +1,6 @@
 # Dictator.bot search intent map
 
-Research snapshot from December 3, 2026. Each indexable route has one main reader task. The queries below describe intent. They do not represent measured search volumes or rankings.
+Research snapshot from December 4, 2026. Each indexable route has one main reader task. The queries below describe intent. They do not represent measured search volumes or rankings.
 
 | URL | Primary query | Related wording | Reader task |
 | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ Research snapshot from December 3, 2026. Each indexable route has one main reade
 | `/blog/local-vs-cloud-transcription/` | local vs cloud transcription | offline vs online transcription, on-device vs cloud speech to text, when to use local transcription | Choose a processing route for a specific recording by audio path, device and network requirements, time to usable text, and required features. |
 | `/blog/whisper-tiny-vs-base/` | Whisper Tiny vs Base | Whisper Tiny and Base model size, compare Whisper models | Choose which model to try and compare the results on the same recording. |
 | `/blog/whisper-tiny-vs-tiny-en/` | Whisper Tiny vs Whisper Tiny.en | Whisper Tiny vs Tiny.en English dictation, English-only Whisper Tiny, Tiny.en names and omissions | Compare same-size multilingual and English-only Tiny on three shared English clips, inspect exact name and omission errors, and separate measured recognition from load-to-ready time. |
+| `/blog/whisper-tiny-en-vs-moonshine-tiny/` | Whisper Tiny.en vs Moonshine Tiny | Moonshine Tiny vs Whisper Tiny.en, English voice note transcription latency, missed words in short voice notes | Choose which English model to try for a quick note using time to text after preload, first and cached load times, and transcripts checked for missed instructions. |
 | `/blog/edit-an-audio-transcript/` | how to proofread and edit an audio transcript | check an AI transcript, mark unclear speech in a transcript | Check and edit existing transcript text against the recording. |
 
 The site home serves people who want to run the tool. The general file guide answers how to work with an existing recording. The long-recording guide covers selecting export ranges, checking joins, and converting clip times back to the original recording. Keep the Voice Memos article focused on Apple's transcript and the transfer from Voice Memos to Files. Keep the model comparison focused on choosing a model, and use the privacy guide for network and storage details. The local-versus-cloud guide helps choose a route for one recording; its provider-specific conditions support that choice rather than repeat the Dictator.bot storage guide. The editing guide begins with a completed draft.
@@ -20,5 +21,7 @@ The site home serves people who want to run the tool. The general file guide ans
 `/studio/` is the app route. It carries `noindex,follow` and is omitted from the sitemap. Blog posts can link directly to it when the reader is ready to act.
 
 The Tiny vs Tiny.en article is prepared for December 4, 2026, with a December 3 test. Its query covers English specialization at the Tiny size, with original transcripts, timing data and downloadable test inputs. Tiny vs Base remains the guide to choosing between two multilingual model sizes. The three-clip synthetic sample does not establish a general accuracy or speed ranking.
+
+The December 7 Tiny.en vs Moonshine Tiny comparison asks how quickly a short English note turns into usable text and whether the last instruction survives. The December 4 test pairs four new clips and exact transcripts with browser click-to-text timings and cache records.
 
 The research used public search results to distinguish tutorials, product pages, Apple support queries, model comparisons, and editorial guidance. No Search Console, Wordstat, or account-level keyword data was used. The article sources document technical and product claims.

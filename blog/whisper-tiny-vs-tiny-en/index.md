@@ -109,6 +109,8 @@ For an English-only note, try Tiny.en first and check the names against your int
 
 To make the choice on your own device, attach one representative short recording in [Dictator Studio](/studio/), select Tiny and English, then transcribe it again with Tiny.en using **Try another model**. Compare complete names, negative instructions and missing clauses before comparing the wait. Keep loading separate from recognition, and use the same file for both attempts. The [transcript proofreading guide](/blog/edit-an-audio-transcript/) gives a review sequence for the draft you keep.
 
+If your English notes are only a few seconds long, see the [Tiny.en vs Moonshine Tiny voice note test](/blog/whisper-tiny-en-vs-moonshine-tiny/) for time to text and what each model did with a quiet final instruction.
+
 ## Sources
 
 - [OpenAI Whisper: model sizes, languages and English-only versions](https://github.com/openai/whisper#available-models-and-languages)

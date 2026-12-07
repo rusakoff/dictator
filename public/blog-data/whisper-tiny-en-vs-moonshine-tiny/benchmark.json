@@ -1,0 +1,1487 @@
+{
+  "title": "Whisper Tiny.en vs Moonshine Tiny for Quick Voice Notes",
+  "studioSourceCommit": "1dd9a8dc23c0a6feb7a62cb451bed07790392f30",
+  "build": "npm run build, Vite 7.3.8, TypeScript 7.0.2, Node.js 22.18.0, served by Vite preview on loopback",
+  "device": {
+    "model": "MacBook Pro (MacBookPro18,1)",
+    "chip": "Apple M1 Pro",
+    "memoryGiB": 16,
+    "power": "AC attached",
+    "os": "macOS 27.0.1 (26A434)"
+  },
+  "browser": "ego lite, Chromium 158.0.8127.89 (from UA client hints)",
+  "engine": {
+    "transformersJs": "4.3.2",
+    "onnxRuntimeWeb": "1.31.0-dev.20260914-8d85527a0",
+    "device": "wasm",
+    "dtype": "q8",
+    "wasmThreads": 1
+  },
+  "models": [
+    {
+      "id": "whisper-tiny-en",
+      "repository": "onnx-community/whisper-tiny.en",
+      "requestedRevision": "main",
+      "observedConfigRevision": "794207fec2761281fe63a23a94b7e9f53a4efbc1",
+      "fixedLanguage": "en",
+      "chunkLengthSeconds": 25,
+      "strideSeconds": 4
+    },
+    {
+      "id": "moonshine-tiny",
+      "repository": "onnx-community/moonshine-tiny-ONNX",
+      "requestedRevision": "main",
+      "observedConfigRevision": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95",
+      "fixedLanguage": "en",
+      "maxChunkSeconds": 25,
+      "minimumInputSeconds": 1,
+      "attentionMask": "all ones if required by the ONNX export"
+    }
+  ],
+  "audio": {
+    "source": "Scripted macOS say speech. Each sentence was generated individually and resampled with ffmpeg. Each WAV includes 0.1 s leading and 0.2 s trailing inserted silence, plus the inter-sentence pauses listed per clip. The synthesizer can add its own pauses.",
+    "format": "RIFF WAV, signed PCM 16-bit, 16 kHz, mono",
+    "studioDecode": "Studio decoded the attached files with AudioContext and rendered to mono, 16 kHz with OfflineAudioContext.",
+    "clips": [
+      {
+        "id": "callback",
+        "file": "callback.wav",
+        "voice": "Samantha",
+        "rate": 190,
+        "reference": "Call me back.",
+        "sourceSegments": [
+          {
+            "text": "Call me back.",
+            "pauseSecondsBefore": 0,
+            "gain": 1
+          }
+        ],
+        "sha256": "cf77ddf478c3b0047766e0253410efe4376ed2db74ceb9afd00454a1eb91d750",
+        "durationSeconds": 1.2428125
+      },
+      {
+        "id": "door",
+        "file": "door.wav",
+        "voice": "Daniel",
+        "rate": 185,
+        "reference": "Leave the side door unlocked. Lock the front door.",
+        "sourceSegments": [
+          {
+            "text": "Leave the side door unlocked.",
+            "pauseSecondsBefore": 0,
+            "gain": 1
+          },
+          {
+            "text": "Lock the front door.",
+            "pauseSecondsBefore": 0.85,
+            "gain": 1
+          }
+        ],
+        "sha256": "54d587dcb447009669ea7c0f2d3f2d1dd80eb0d13f1d29ff96bb30ee3754a9f5",
+        "durationSeconds": 4.2443125
+      },
+      {
+        "id": "quote",
+        "file": "quote.wav",
+        "voice": "Karen",
+        "rate": 205,
+        "reference": "Send the quote to Nia Chen by Friday. Add the new tax line.",
+        "sourceSegments": [
+          {
+            "text": "Send the quote to Nia Chen by Friday.",
+            "pauseSecondsBefore": 0,
+            "gain": 1
+          },
+          {
+            "text": "Add the new tax line.",
+            "pauseSecondsBefore": 0.2,
+            "gain": 0.4
+          }
+        ],
+        "sha256": "6fd5ab3006d7608ea4319fafcfb9556a6e1dcd792582a8735de9f058c13dab93",
+        "durationSeconds": 3.9366875
+      },
+      {
+        "id": "printouts",
+        "file": "printouts.wav",
+        "voice": "Samantha",
+        "rate": 215,
+        "reference": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+        "sourceSegments": [
+          {
+            "text": "Pick up the printouts after lunch.",
+            "pauseSecondsBefore": 0,
+            "gain": 1
+          },
+          {
+            "text": "The blue folder is upstairs.",
+            "pauseSecondsBefore": 0.25,
+            "gain": 1
+          },
+          {
+            "text": "Bring both copies.",
+            "pauseSecondsBefore": 0.25,
+            "gain": 1
+          }
+        ],
+        "sha256": "4ac2c5352487bd435ee4c6ceb38cab85737a9f810e184ab6b1935dcf78a734dc",
+        "durationSeconds": 5.1598125
+      }
+    ]
+  },
+  "protocol": {
+    "browser": "Used the real Studio page and its production worker from one tab, with a new page navigation and worker per block.",
+    "cache": "Inspected origin Cache Storage before and after each block. No cache was cleared. Browser HTTP cache, connection reuse and CDN state were not controlled. First-load cache conditions for the two models differed because Whisper populated shared runtime entries before Moonshine.",
+    "sampling": "Four submissions per file per model, two in each block. Every successful timed submission after preload, including the first inference of each block, is included. No failed inference or load after the correct selector was targeted.",
+    "textComparison": "Compare the unedited transcript with the script. Ignore case and punctuation when counting exact word matches. Check missing or changed actions separately.",
+    "timing": {
+      "clickToReadyMs": "From capture-phase click on Preload model to main-thread receipt of the ready message from the real worker.",
+      "postToReadyMs": "From the page calling Worker.postMessage with its preload request to page receipt of ready.",
+      "clickToTextMs": "From capture-phase click on Transcribe attached audio to a MutationObserver finding the completed transcript in the Studio DOM. Does not measure paint or streaming latency.",
+      "processingMs": "Studio’s unrounded worker metric, from before invoking recognition after load through return of the transcript, including model feature extraction and text generation.",
+      "postToResultMs": "From the page calling Worker.postMessage with the already decoded transcription request to receipt of the result.",
+      "clickToResultMs": "From capture-phase click to receipt of the result, before Studio renders the text.",
+      "clock": "performance.now() in the page for UI and message timing. The worker measures its own recognition duration with performance.now()."
+    },
+    "limits": [
+      "Synthetic speech from four short English scripts on one machine. Timing repeats do not add independent transcript examples.",
+      "No background noise, microphone capture, correction-time study, or balanced first download benchmark.",
+      "The same origin and app history were kept while pages were reloaded. Browser or device load was not systematically controlled."
+    ]
+  },
+  "cachedAssetFingerprintsAfterAllBlocks": [
+    {
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+      "bytes": 10124993,
+      "sha256": "e93ec822f16a8fd264e7de972ad17d615ea7334b75a52d54c50c2e18dd503a25"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+      "bytes": 53057,
+      "sha256": "0966b6105cd936744498aa60df7a22cbd47af3374dbc64a9ab561c08a71e3611"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+      "bytes": 26861777,
+      "sha256": "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082"
+    },
+    {
+      "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+      "bytes": 30718858,
+      "sha256": "c0592d0749413c960569e1c7fb806b060d5d18f3ebad4a95cbf9a77dc6e9be52"
+    },
+    {
+      "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx",
+      "bytes": 7937661,
+      "sha256": "c6fc4b7bc5af75c0591fd157a1f3829b533d18e9769a888fd95a62e470dd4f4a"
+    },
+    {
+      "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+      "bytes": 20243286,
+      "sha256": "eed87831c3a6103534aae7d47a5d485025c659a1323901513961c39fe8a1a367"
+    }
+  ],
+  "perClipSummary": [
+    {
+      "clip": "callback.wav",
+      "models": {
+        "whisper-tiny-en": {
+          "medianClickToTextMs": 1315.6500000059605,
+          "medianProcessingMs": 1283.8999999910593,
+          "text": "Call me back."
+        },
+        "moonshine-tiny": {
+          "medianClickToTextMs": 96.20000000298023,
+          "medianProcessingMs": 64.6499999910593,
+          "text": "Call me back."
+        }
+      }
+    },
+    {
+      "clip": "door.wav",
+      "models": {
+        "whisper-tiny-en": {
+          "medianClickToTextMs": 1354.8500000089407,
+          "medianProcessingMs": 1323.75,
+          "text": "Leave a side door unlocked. Lock the front door."
+        },
+        "moonshine-tiny": {
+          "medianClickToTextMs": 222.65000000596046,
+          "medianProcessingMs": 191.34999999403954,
+          "text": "Leave aside door unlocked. Lock the front door."
+        }
+      }
+    },
+    {
+      "clip": "quote.wav",
+      "models": {
+        "whisper-tiny-en": {
+          "medianClickToTextMs": 1394.6499999910593,
+          "medianProcessingMs": 1362.1000000089407,
+          "text": "Send the quote to Nia Chen by Friday. Add the new tax line."
+        },
+        "moonshine-tiny": {
+          "medianClickToTextMs": 237.59999999403954,
+          "medianProcessingMs": 206.20000000298023,
+          "text": "Send the quote to nigh at chin by Friday at the new tax line"
+        }
+      }
+    },
+    {
+      "clip": "printouts.wav",
+      "models": {
+        "whisper-tiny-en": {
+          "medianClickToTextMs": 1411.800000011921,
+          "medianProcessingMs": 1377.199999988079,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies."
+        },
+        "moonshine-tiny": {
+          "medianClickToTextMs": 314.54999999701977,
+          "medianProcessingMs": 280.95000000298023,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies."
+        }
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "serial": 1,
+      "name": "Whisper Tiny.en",
+      "id": "whisper-tiny-en",
+      "phase": "first-local-origin-load",
+      "startedAt": "2026-12-04T09:14:00.131Z",
+      "finishedAt": "2026-12-04T09:14:20.122Z",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 10,
+        "deviceMemory": 16,
+        "clientHints": {
+          "architecture": "arm",
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS",
+          "platformVersion": "27.0.1"
+        }
+      },
+      "cacheBefore": [],
+      "cacheAfter": [
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        }
+      ],
+      "worker": "http://127.0.0.1:5325/assets/transcribe.worker-wqnOybyG.js",
+      "load": {
+        "model": "whisper-tiny-en",
+        "clickToReadyMs": 7957.0999999940395,
+        "postToReadyMs": 7955.5
+      },
+      "runs": [
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 1359.0999999940395,
+          "postToResultMs": 1359.4000000059605,
+          "clickToResultMs": 1400.4000000059605,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "1.36 s processing",
+          "clickToTextMs": 1405.800000011921
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave a side door unlocked. Lock the front door.",
+          "processingMs": 1299.9000000059605,
+          "postToResultMs": 1300.0999999940395,
+          "clickToResultMs": 1322.800000011921,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "1.30 s processing",
+          "clickToTextMs": 1327.800000011921
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to Nia Chen by Friday. Add the new tax line.",
+          "processingMs": 1328.5999999940395,
+          "postToResultMs": 1328.9000000059605,
+          "clickToResultMs": 1351.699999988079,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "1.33 s processing",
+          "clickToTextMs": 1356.5
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 1348.0999999940395,
+          "postToResultMs": 1348.2000000178814,
+          "clickToResultMs": 1371.6000000238419,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "1.35 s processing",
+          "clickToTextMs": 1377.800000011921
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 1346.6000000238419,
+          "postToResultMs": 1346.800000011921,
+          "clickToResultMs": 1370.4000000059605,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "1.35 s processing",
+          "clickToTextMs": 1377.5
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to Nia Chen by Friday. Add the new tax line.",
+          "processingMs": 1343.4000000059605,
+          "postToResultMs": 1343.699999988079,
+          "clickToResultMs": 1366.3999999761581,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "1.34 s processing",
+          "clickToTextMs": 1374.0999999940395
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave a side door unlocked. Lock the front door.",
+          "processingMs": 1283.4000000059605,
+          "postToResultMs": 1283.5999999940395,
+          "clickToResultMs": 1306.199999988079,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "1.28 s processing",
+          "clickToTextMs": 1313.9000000059605
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 1223.8999999761581,
+          "postToResultMs": 1224.1000000238419,
+          "clickToResultMs": 1244.6000000238419,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "1.22 s processing",
+          "clickToTextMs": 1252.800000011921
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "name": "Moonshine Tiny",
+      "id": "moonshine-tiny",
+      "phase": "first-local-origin-load",
+      "startedAt": "2026-12-04T09:14:50.947Z",
+      "finishedAt": "2026-12-04T09:15:11.848Z",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 10,
+        "deviceMemory": 16,
+        "clientHints": {
+          "architecture": "arm",
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS",
+          "platformVersion": "27.0.1"
+        }
+      },
+      "cacheBefore": [
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        }
+      ],
+      "cacheAfter": [
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        }
+      ],
+      "worker": "http://127.0.0.1:5325/assets/transcribe.worker-wqnOybyG.js",
+      "load": {
+        "model": "moonshine-tiny",
+        "clickToReadyMs": 18141.79999998212,
+        "postToReadyMs": 18141.399999976158
+      },
+      "runs": [
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 82.2999999821186,
+          "postToResultMs": 82.60000002384186,
+          "clickToResultMs": 101.30000001192093,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "0.08 s processing",
+          "clickToTextMs": 106.90000000596046
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave aside door unlocked. Lock the front door.",
+          "processingMs": 193.19999998807907,
+          "postToResultMs": 193.39999997615814,
+          "clickToResultMs": 215.2999999821186,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "0.19 s processing",
+          "clickToTextMs": 221.19999998807907
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to nigh at chin by Friday at the new tax line",
+          "processingMs": 207.2000000178814,
+          "postToResultMs": 207.40000000596046,
+          "clickToResultMs": 230.2000000178814,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "0.21 s processing",
+          "clickToTextMs": 236.5
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 282.2000000178814,
+          "postToResultMs": 282.30000001192093,
+          "clickToResultMs": 306.2000000178814,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "0.28 s processing",
+          "clickToTextMs": 314.2000000178814
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 273.7000000178814,
+          "postToResultMs": 273.7000000178814,
+          "clickToResultMs": 295.40000000596046,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "0.27 s processing",
+          "clickToTextMs": 304.30000001192093
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to nigh at chin by Friday at the new tax line",
+          "processingMs": 205.19999998807907,
+          "postToResultMs": 205.40000000596046,
+          "clickToResultMs": 225.90000000596046,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "0.21 s processing",
+          "clickToTextMs": 234.60000002384186
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave aside door unlocked. Lock the front door.",
+          "processingMs": 186.7999999821186,
+          "postToResultMs": 187,
+          "clickToResultMs": 209.7999999821186,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "0.19 s processing",
+          "clickToTextMs": 218.7999999821186
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 61.79999998211861,
+          "postToResultMs": 61.89999997615814,
+          "clickToResultMs": 81.89999997615814,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "0.06 s processing",
+          "clickToTextMs": 91.19999998807907
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "name": "Moonshine Tiny",
+      "id": "moonshine-tiny",
+      "phase": "cached-reload",
+      "startedAt": "2026-12-04T09:15:12.573Z",
+      "finishedAt": "2026-12-04T09:15:16.299Z",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 10,
+        "deviceMemory": 16,
+        "clientHints": {
+          "architecture": "arm",
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS",
+          "platformVersion": "27.0.1"
+        }
+      },
+      "cacheBefore": [
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        }
+      ],
+      "cacheAfter": [
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        }
+      ],
+      "worker": "http://127.0.0.1:5325/assets/transcribe.worker-wqnOybyG.js",
+      "load": {
+        "model": "moonshine-tiny",
+        "clickToReadyMs": 745,
+        "postToReadyMs": 744.6999999880791
+      },
+      "runs": [
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 302.09999999403954,
+          "postToResultMs": 302.5,
+          "clickToResultMs": 325.90000000596046,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "0.30 s processing",
+          "clickToTextMs": 334.59999999403954
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to nigh at chin by Friday at the new tax line",
+          "processingMs": 212.30000001192093,
+          "postToResultMs": 212.5,
+          "clickToResultMs": 236.7999999821186,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "0.21 s processing",
+          "clickToTextMs": 245.39999997615814
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave aside door unlocked. Lock the front door.",
+          "processingMs": 207.59999999403954,
+          "postToResultMs": 207.7999999821186,
+          "clickToResultMs": 231.40000000596046,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "0.21 s processing",
+          "clickToTextMs": 241.10000002384186
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 64.69999998807907,
+          "postToResultMs": 64.89999997615814,
+          "clickToResultMs": 87.89999997615814,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "0.06 s processing",
+          "clickToTextMs": 98.09999999403954
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 64.59999999403954,
+          "postToResultMs": 64.80000001192093,
+          "clickToResultMs": 84.80000001192093,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "0.06 s processing",
+          "clickToTextMs": 94.30000001192093
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave aside door unlocked. Lock the front door.",
+          "processingMs": 189.5,
+          "postToResultMs": 189.69999998807907,
+          "clickToResultMs": 212.5,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "0.19 s processing",
+          "clickToTextMs": 224.10000002384186
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to nigh at chin by Friday at the new tax line",
+          "processingMs": 204.09999999403954,
+          "postToResultMs": 204.30000001192093,
+          "clickToResultMs": 227.69999998807907,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "0.20 s processing",
+          "clickToTextMs": 238.69999998807907
+        },
+        {
+          "model": "moonshine-tiny",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 279.69999998807907,
+          "postToResultMs": 279.90000000596046,
+          "clickToResultMs": 303.2999999821186,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "0.28 s processing",
+          "clickToTextMs": 314.89999997615814
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "name": "Whisper Tiny.en",
+      "id": "whisper-tiny-en",
+      "phase": "cached-reload",
+      "startedAt": "2026-12-04T09:15:16.930Z",
+      "finishedAt": "2026-12-04T09:15:29.867Z",
+      "environment": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "hardwareConcurrency": 10,
+        "deviceMemory": 16,
+        "clientHints": {
+          "architecture": "arm",
+          "brands": [
+            {
+              "brand": "Chromium",
+              "version": "158"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158"
+            }
+          ],
+          "fullVersionList": [
+            {
+              "brand": "Chromium",
+              "version": "158.0.8127.89"
+            },
+            {
+              "brand": "Not.A/Brand",
+              "version": "24.0.0.0"
+            },
+            {
+              "brand": "Google Chrome",
+              "version": "158.0.8127.89"
+            }
+          ],
+          "mobile": false,
+          "platform": "macOS",
+          "platformVersion": "27.0.1"
+        }
+      },
+      "cacheBefore": [
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        }
+      ],
+      "cacheAfter": [
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "794207fec2761281fe63a23a94b7e9f53a4efbc1"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "responseUrl": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/whisper-tiny.en/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/generation_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/preprocessor_config.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/tokenizer.json",
+          "responseUrl": "",
+          "commit": "a6da1241cd305dcd64eab1edbd615f2bb9aabb95"
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/encoder_model_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        },
+        {
+          "name": "transformers-cache",
+          "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX/resolve/main/onnx/decoder_model_merged_quantized.onnx",
+          "responseUrl": "",
+          "commit": null
+        }
+      ],
+      "worker": "http://127.0.0.1:5325/assets/transcribe.worker-wqnOybyG.js",
+      "load": {
+        "model": "whisper-tiny-en",
+        "clickToReadyMs": 611.5999999940395,
+        "postToReadyMs": 611.1999999880791
+      },
+      "runs": [
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 1534.0999999940395,
+          "postToResultMs": 1534.2999999821186,
+          "clickToResultMs": 1557.699999988079,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "1.53 s processing",
+          "clickToTextMs": 1568.2999999821186
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to Nia Chen by Friday. Add the new tax line.",
+          "processingMs": 1403.5999999940395,
+          "postToResultMs": 1403.800000011921,
+          "clickToResultMs": 1426.4000000059605,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "1.40 s processing",
+          "clickToTextMs": 1440.300000011921
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave a side door unlocked. Lock the front door.",
+          "processingMs": 1360.2000000178814,
+          "postToResultMs": 1360.300000011921,
+          "clickToResultMs": 1383.5,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "1.36 s processing",
+          "clickToTextMs": 1394.5
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 1288.7999999821186,
+          "postToResultMs": 1289,
+          "clickToResultMs": 1309.9000000059605,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "1.29 s processing",
+          "clickToTextMs": 1321
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 19885,
+          "text": "Call me back.",
+          "processingMs": 1279,
+          "postToResultMs": 1279.2000000178814,
+          "clickToResultMs": 1299.9000000059605,
+          "clip": "callback.wav",
+          "uiProcessingDisplay": "1.28 s processing",
+          "clickToTextMs": 1310.300000011921
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 67909,
+          "text": "Leave a side door unlocked. Lock the front door.",
+          "processingMs": 1347.5999999940395,
+          "postToResultMs": 1347.699999988079,
+          "clickToResultMs": 1370.5999999940395,
+          "clip": "door.wav",
+          "uiProcessingDisplay": "1.35 s processing",
+          "clickToTextMs": 1381.9000000059605
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 62987,
+          "text": "Send the quote to Nia Chen by Friday. Add the new tax line.",
+          "processingMs": 1380.800000011921,
+          "postToResultMs": 1381,
+          "clickToResultMs": 1403.2999999821186,
+          "clip": "quote.wav",
+          "uiProcessingDisplay": "1.38 s processing",
+          "clickToTextMs": 1415.199999988079
+        },
+        {
+          "model": "whisper-tiny-en",
+          "workerLanguageRequest": "auto",
+          "returnedLanguage": "en",
+          "sampleCount": 82557,
+          "text": "Pick up the printouts after lunch. The blue folder is upstairs. Bring both copies.",
+          "processingMs": 1406.2999999821186,
+          "postToResultMs": 1406.5,
+          "clickToResultMs": 1431.300000011921,
+          "clip": "printouts.wav",
+          "uiProcessingDisplay": "1.41 s processing",
+          "clickToTextMs": 1445.800000011921
+        }
+      ]
+    }
+  ]
+}
