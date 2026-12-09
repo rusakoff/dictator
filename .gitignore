@@ -3,4 +3,5 @@ dist/
 *.local
 
 .blog-dev/
+.blog-queue/
 .worktrees/

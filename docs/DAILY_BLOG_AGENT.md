@@ -2,11 +2,16 @@
 
 In Orca, Dictator handles the site owner's requests for new Dictator.bot blog articles. Dictator uses its `daily-blog` skill alongside this guide.
 
-For each scheduled run or direct request to write a new article, write exactly one original English-language article for Dictator.bot and integrate it into the blog. Deliver the article in the repository with one original cover illustration, its metadata, internal links, and search intent mapping. Carry the work through a successful local build. If you are retrying a run that already added its article, resume or verify that article and reuse its cover if it meets the requirements.
+For each scheduled release, publish exactly one English-language article for Dictator.bot. Check the local publication queue first. When no ready article remains, write one using the editorial workflow below. For direct writing requests, follow the requested scope. Each article needs one original cover, metadata, internal links, a search intent entry, and a successful build.
 
 Work in the Dictator Bot checkout. Preserve existing work and follow the repository and environment instructions. An article run authorizes local editorial changes. Commit, push, deploy, or submit URLs for indexing only when the task expressly includes that action.
 
-For a scheduled release, use the exact Moscow date and scheduled time in the `Dictator-Blog-Slot: YYYY-MM-DD HH:MM Europe/Moscow` Git trailer. A release only fills that slot when its commit on `origin/main` introduces the article and contains the matching trailer. A date in article metadata, a release for another slot, and a previously published article do not fill the slot. Before pushing, fetch `origin/main` again and check for the same trailer and slug to avoid duplicating a retried run.
+## Scheduled publication queue
+
+1. Fetch `origin/main` and check for the exact `Dictator-Blog-Slot: YYYY-MM-DD HH:MM Europe/Moscow` Git trailer. A slot is complete when its matching commit on `origin/main` introduced an article and the article is live. If the commit exists but the deployment is pending, verify or resume that release. A date in article metadata or a release from another slot cannot fill this slot.
+2. Read `.blog-queue/QUEUE.md` in the primary project checkout. The queue is local to the scheduler’s machine and excluded from Git. Read it from the primary checkout even if the build uses a worktree. In table order, choose the first entry that has both `<slug>/index.md` and `<slug>/cover.webp` and has no published article for that slug on `origin/main`. Treat a previously published slug as consumed. Report incomplete entries. If no ready entry is available, follow the editorial workflow below.
+3. Copy the queued files to `blog/<slug>/index.md` and `public/blog-images/<slug>/cover.webp`. Set `date` to the Moscow publication date and `published: true` in the public copy. Keep the queue originals. Add that entry’s intent to the public SEO map and check that all linked articles are available. Follow the build and verification steps below.
+4. Fetch again before pushing. If this slot was already committed, verify that release. If another slot published the same slug, discard the unpushed release copy and choose the next ready entry from the updated branch. Do the same on a non-fast-forward push after refreshing the remote state. Use an ordinary push with the matching slot trailer and verify the live article and sitemap. Include the slug and whether it came from the queue in the release report.
 
 ## 1. Pick a question worth answering
 
