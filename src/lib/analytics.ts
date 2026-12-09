@@ -54,6 +54,13 @@ export function applyAnalyticsChoice(next: AnalyticsChoice | null) {
   tag.async = true
   tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`
   document.head.append(tag)
+
+  if (location.pathname === "/studio/" && document.referrer) {
+    const referrer = new URL(document.referrer)
+    if (referrer.origin === location.origin && /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(referrer.pathname)) {
+      gtag("event", "studio_opened_from_blog", { article_path: referrer.pathname })
+    }
+  }
 }
 
 export function trackAnalytics(event: AnalyticsEvent) {

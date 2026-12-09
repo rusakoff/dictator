@@ -6,6 +6,8 @@ For each scheduled run or direct request to write a new article, write exactly o
 
 Work in the Dictator Bot checkout. Preserve existing work and follow the repository and environment instructions. An article run authorizes local editorial changes. Commit, push, deploy, or submit URLs for indexing only when the task expressly includes that action.
 
+For a scheduled release, use the exact Moscow date and scheduled time in the `Dictator-Blog-Slot: YYYY-MM-DD HH:MM Europe/Moscow` Git trailer. A release only fills that slot when its commit on `origin/main` introduces the article and contains the matching trailer. A date in article metadata, a release for another slot, and a previously published article do not fill the slot. Before pushing, fetch `origin/main` again and check for the same trailer and slug to avoid duplicating a retried run.
+
 ## 1. Pick a question worth answering
 
 - Read [the search intent map](SEO_KEYWORD_MAP.md), [the publishing contract](BLOG_ELEVENTY.md), and the closest existing articles with their Markdown front matter. Use the local [SEO](../.agents/skills/seo/SKILL.md) and [content quality](../.agents/skills/seo-content/SKILL.md) skills. Follow Dictator Bot's file structure.

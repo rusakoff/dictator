@@ -1,8 +1,8 @@
 ---
 slug: "transcribe-iphone-voice-memos"
 title: "How to transcribe iPhone Voice Memos"
-description: "Find the transcript in Apple Voice Memos or export a recording to Files as M4A and transcribe it in your browser."
-excerpt: "If Voice Memos shows a transcript, you can copy it straight from the recording. You can also save the memo to Files as an M4A and transcribe that copy in your browser."
+description: "View or copy an iPhone Voice Memos transcript. If View Transcript is missing, save the recording as an M4A and transcribe it in Safari."
+excerpt: "Open the memo and tap More. Choose View Transcript to read it, or Copy Transcript to copy the whole thing. If those options are missing, save the memo to Files and transcribe it in Safari."
 coverAlt: "A sheet of text emerges from a phone displaying an audio waveform."
 category: "Guides"
 date: "2026-12-03"
@@ -13,13 +13,16 @@ order: 40
 cover: "/blog-images/transcribe-iphone-voice-memos/cover.webp"
 ---
 
-Open the memo and listen to a few seconds first. A text copy is easier to skim later, but details such as a person's name or an address are easiest to check while you still have the original recording on the phone.
+- [Use the transcript already in Voice Memos](#check-for-a-transcript-inside-voice-memos) if you see **View Transcript** or **Copy Transcript** in the **More** menu.
+- [Save the audio to Files](#export-the-memo-to-files-as-m4a) if neither action appears. You can then [transcribe the saved memo in Safari](#transcribe-the-saved-memo-in-safari).
 
 ## Check for a transcript inside Voice Memos
 
-Open **Voice Memos**, select the recording, and look for the transcript control. Apple documents built-in transcription for supported iPhone models and languages. If the control is available, open the transcript and copy the full text or select the passage you need. Paste it into Notes or another editor before making changes.
+1. In **Voice Memos**, tap the recording to expand it, then tap **More** (the three dots).
+2. Choose **View Transcript** to read the text. Select a passage and tap **Copy** if you only need part of it. To copy everything at once, choose **Copy Transcript** from the **More** menu.
+3. Paste the text into Notes or another editor. Replay the recording before relying on names, numbers, or addresses.
 
-If the transcript is missing, check Apple’s instructions for your iOS version and device. An older or imported memo may still be usable as an audio file. You can listen to it and export a copy even if Voice Memos offers no transcript for that recording. [Apple’s Voice Memos transcription guide](https://support.apple.com/en-ie/guide/iphone/iph00953a982/26/ios/26)
+Apple lists built-in transcription for iPhone 12 and later, with language and regional limits. Older recordings with speech can also be transcribed when opened on a supported iPhone. If the options still do not appear, use the audio export below. [Apple’s Voice Memos transcription guide](https://support.apple.com/en-asia/guide/iphone/iph00953a982/27/ios/27)
 
 ## Export the memo to Files as M4A
 
@@ -44,5 +47,5 @@ Use **Edit transcript** and **Save** in Studio. Copy the text into your destinat
 
 ## Sources
 
-- [Apple’s instructions for viewing a transcript in Voice Memos](https://support.apple.com/en-ie/guide/iphone/iph00953a982/26/ios/26)
-- [Apple’s instructions for exporting a Voice Memos recording to Files](https://support.apple.com/en-ie/guide/iphone/iph831c37815/26/ios/26)
+- [Apple’s instructions for viewing a transcript in Voice Memos](https://support.apple.com/en-asia/guide/iphone/iph00953a982/27/ios/27)
+- [Apple’s instructions for exporting a Voice Memos recording to Files](https://support.apple.com/en-ae/guide/iphone/iph831c37815/ios)

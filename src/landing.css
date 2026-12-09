@@ -101,6 +101,7 @@
 .step-icon svg { width: 16px; height: 16px; }
 .steps-list h3 { margin: 11px 0 0; font-size: 15px; font-weight: 620; }
 .steps-list p { margin-block-start: 4px; color: var(--site-muted); font-size: 13px; }
+.steps-list a { color: var(--site-ink); text-decoration: underline; text-underline-offset: .17em; }
 .project-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(32px, 6vw, 76px); padding-block: 36px 62px; border-top: 1px solid var(--site-line); }
 .project-info, #on-device { scroll-margin-block-start: 24px; }
 .project-info p { max-width: 54ch; margin-block-start: 12px; color: var(--site-body-ink); line-height: 1.65; }
