@@ -135,6 +135,7 @@
 .blog-prose p, .blog-prose ul, .blog-prose ol { margin-block: 0 16px; }
 .blog-prose ul, .blog-prose ol { padding-inline-start: 1.45em; }
 .blog-prose li + li { margin-block-start: 7px; }
+.blog-prose pre { overflow-x: auto; }
 .blog-prose h2, .blog-related h2 {
   margin: 38px 0 12px;
   color: var(--site-ink);
@@ -162,10 +163,10 @@
 .blog-footer nav { display: flex; gap: 14px; font-size: 12px; }
 
 @media (max-width: 700px) {
-  .blog-index-heading, .blog-card--featured, .blog-article-layout { grid-template-columns: 1fr; }
+  .blog-index-heading, .blog-card--featured { grid-template-columns: 1fr; }
   .blog-card--featured .blog-card-cover, .blog-card--featured .blog-card-content { grid-area: auto; }
   .blog-toc { position: static; }
-  .blog-article-layout { grid-template-areas: "cover" "toc" "prose"; gap: 26px; }
+  .blog-article-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cover" "toc" "prose"; gap: 26px; }
 }
 
 @media (max-width: 520px) {
