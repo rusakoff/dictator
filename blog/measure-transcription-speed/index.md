@@ -39,6 +39,8 @@ Repeat ready-model runs a few times using the same recording, then report a medi
 
 Replay the same sentence in each result. A fast transcript that drops a deadline may take longer to make usable. Log the kinds of changes a reader will need, such as a recurring name or a missing instruction, and keep the sample. See how the published [Whisper and Moonshine comparison](/blog/whisper-tiny-en-vs-moonshine-tiny/) and [Moonshine size comparison](/blog/moonshine-tiny-vs-base/) document their inputs and timing boundaries.
 
+To put a number on word-level differences, [calculate word error rate for each draft](/blog/calculate-word-error-rate/) using one verified transcript as the reference.
+
 ## Sources
 
 - [Dictator.bot worker timing and recognition boundaries](https://github.com/rusakoff/dictator/blob/main/src/lib/transcribe.worker.ts)
