@@ -27,7 +27,7 @@ Replay the passage once or twice. If you still cannot make it out, add a marker 
 
 > Maya: Send it to [name unclear, 02:14] after the design review.
 
-Use the same notation throughout. When two people speak at once, identify only the parts you can attribute with confidence. For a long recording you split before [converting the audio to text](/blog/audio-file-to-text/), add the clip’s start time to its local timestamp or label the marker with the part number. Either lets a second reviewer find the passage.
+Use the same notation throughout. When two people speak at once, identify only the parts you can attribute with confidence. For a long recording you split before [converting the audio to text](/blog/audio-file-to-text/), add the clip’s start time to its local timestamp or label the marker with the part number. Either lets a second reviewer find the passage. If the reviewer needs to navigate the whole interview, [add playback timestamps at speaker turns](/blog/add-timestamps-to-a-transcript/).
 
 ## Prepare a transcript or a separate set of notes
 
