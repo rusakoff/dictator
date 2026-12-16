@@ -63,7 +63,7 @@ export default function (config) {
   config.addFilter("schema", (posts, path, title, description, slug) => {
     const url = origin + path
     if (!slug) return {
-      "@context": "https://schema.org", "@type": "CollectionPage", name: "Dictator Blog", url, description,
+      "@context": "https://schema.org", "@type": "CollectionPage", name: title, url, description,
       mainEntity: { "@type": "ItemList", itemListElement: posts.map((post, index) => ({
         "@type": "ListItem", position: index + 1, name: post.data.title, url: origin + post.url,
       })) },

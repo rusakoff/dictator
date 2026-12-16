@@ -10,7 +10,7 @@ date: "2026-12-09"
 published: true
 featured: false
 related:
-  - transcribe-long-audio
+  - fix-transcript-in-wrong-language
   - whisper-tiny-vs-tiny-en
 ---
 

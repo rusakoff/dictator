@@ -10,8 +10,8 @@ date: "2026-12-15"
 published: true
 featured: false
 related:
-  - edit-an-audio-transcript
-  - transcribe-long-audio
+  - verify-a-quote-against-a-recording
+  - turn-transcript-into-captions
 ---
 
 Open the final audio edit before starting the notes. When an introduction or an ad break moves, the transcript can remain useful for locating a topic while its draft timestamps become wrong. Keep the final cut beside the document until you have checked all chapters.

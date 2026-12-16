@@ -13,12 +13,20 @@ Work in the Dictator Bot checkout. Preserve existing work and follow the reposit
 3. Copy the queued files to `blog/<slug>/index.md` and `public/blog-images/<slug>/cover.webp`. Set `date` to the Moscow publication date and `published: true` in the public copy. Keep the queue originals. Add that entry’s intent to the public SEO map and check that all linked articles are available. Follow the build and verification steps below.
 4. Fetch again before pushing. If this slot was already committed, verify that release. If another slot published the same slug, discard the unpushed release copy and choose the next ready entry from the updated branch. Do the same on a non-fast-forward push after refreshing the remote state. Use an ordinary push with the matching slot trailer and verify the live article and sitemap. Include the slug and whether it came from the queue in the release report.
 
+## Search checks for both queued and newly written posts
+
+- Check the current published intent map and the nearest live articles even for a queued draft. Flag any overlap under another slug and make the distinct task clear in the public copy. Keep the queue order and originals intact.
+- Identify one fact, example or result a reader could cite and verify. Keep the answer, conditions and limits together in visible HTML. For a test, name the model, runtime, device when relevant, sample and metric. Distinguish Dictator.bot browser runs from tests in other software. Never generalize from one synthetic clip.
+- Find an existing page whose readers would benefit from this new guide. Link the relevant phrase or update a redundant `related` choice there. Check the older article still points to a useful next step. Avoid repeating both body links in the two related cards. The index card alone is easy to miss as the blog grows.
+- Review the build's “Articles requiring the blog index” warning. Check the actual referring page in the built HTML and include its path in the release report. If no useful link fits, record the gap and skip the forced link.
+
 ## 1. Pick a question worth answering
 
 - Read [the search intent map](SEO_KEYWORD_MAP.md), [the publishing contract](BLOG_ELEVENTY.md), and the closest existing articles with their Markdown front matter. Use the local [SEO](../.agents/skills/seo/SKILL.md) and [content quality](../.agents/skills/seo-content/SKILL.md) skills. Follow Dictator Bot's file structure.
 - Consider a few questions from people who record, transcribe, or review audio. Look for an identifiable reader, a specific task, and a result the reader can check. Favor topics where an example, a set of steps, or a decision rule adds something readers can use.
 - Check current search results for the proposed query and a close variant. Compare the reader's task with the closest URL in the map. A different wording, device, or file extension earns its own article only when the steps or decision genuinely differ. Choose another topic if the existing page already answers the question.
 - Choose one primary query and a few natural variants. Use public search results to understand intent when measured data is unavailable. Report search volumes, rankings, or performance only when you have measured data and can identify its source.
+- When available, also check Yandex Webmaster queries, the Alice AI visibility report and consented landing-page conversions. Separate search impressions, AI citations, referrals and completed transcriptions. See the [search review checklist](SEARCH_VISIBILITY.md). When the best fix is an update to an existing page, record it separately from the scheduled new article.
 
 ## 2. Research and write
 

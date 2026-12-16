@@ -10,8 +10,8 @@ date: "2026-12-14"
 published: true
 featured: false
 related:
-  - audio-file-to-text
-  - transcribe-long-audio
+  - browser-microphone-not-working
+  - clean-noisy-audio-for-transcription
 ---
 
 Plan where the original recording will live before the interview. A convenient microphone is only half of the setup. You also need enough recording time, a file you can open afterwards, and a handoff that respects any agreed limits on who can hear it.

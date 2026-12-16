@@ -10,8 +10,8 @@ date: "2026-12-12"
 published: true
 featured: false
 related:
-  - audio-file-to-text
-  - transcribe-long-audio
+  - transcribe-zoom-recording
+  - turn-transcript-into-captions
 ---
 
 Start by playing the video in a player that can switch audio tracks. A screen recording might contain the presenter on one track and computer audio on another. An interview file might have a camera microphone alongside a cleaner external recording. Find where the speech you need is audible before you export.

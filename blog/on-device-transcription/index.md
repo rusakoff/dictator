@@ -2,11 +2,11 @@
 slug: "on-device-transcription"
 title: "How on-device transcription works in the browser"
 description: "See what Dictator.bot downloads, where it processes audio, and what happens to playback, browser history, and exported transcripts."
-excerpt: "Dictator.bot downloads Whisper and runs it in your browser. The recording stays on your device during transcription, and the text can remain in your browser’s history until you delete it."
+excerpt: "Dictator.bot downloads a speech model and runs it in your browser. Your audio stays on your device during transcription. Saved text lives in that browser profile and can disappear if you clear site data."
 coverAlt: "A waveform and three lines of text sit side by side inside a laptop screen."
 category: "Privacy"
 date: "2026-12-03"
-related: ["whisper-tiny-vs-base", "audio-file-to-text"]
+related: ["troubleshoot-transcription-model-loading", "save-browser-transcripts"]
 published: true
 featured: false
 order: 50

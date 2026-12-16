@@ -5,3 +5,4 @@ dist/
 .blog-dev/
 .blog-queue/
 .worktrees/
+.seo-cache/

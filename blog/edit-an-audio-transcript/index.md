@@ -6,7 +6,7 @@ excerpt: "Listen for names, figures, negations, and any line you plan to quote. 
 coverAlt: "A pencil circles a line on a transcript beneath an audio waveform."
 category: "Guides"
 date: "2026-12-03"
-related: ["audio-file-to-text", "whisper-tiny-vs-base"]
+related: ["redact-a-transcript-before-sharing", "make-podcast-show-notes-from-transcript"]
 published: true
 featured: false
 order: 70
@@ -33,9 +33,9 @@ Use the same notation throughout. When two people speak at once, identify only t
 
 | Use | Editing choice |
 | --- | --- |
-| Quote for publication | Keep the words and check the quote against the recording. Follow the publication’s rules on omissions and punctuation. |
-| Interview transcript for review | Identify speakers, use consistent paragraphs, and mark unclear audio. |
-| Meeting decisions or action items | Write these separately and keep the transcript available. Confirm the owner and deadline against the recording or with the participants. |
+| Quote for publication | Keep the words and [check the quote against the recording](/blog/verify-a-quote-against-a-recording/). Follow the publication’s rules on omissions and punctuation. |
+| Interview transcript for review | [Identify speakers](/blog/label-speakers-in-a-transcript/), use consistent paragraphs, and mark unclear audio. |
+| [Meeting decisions or action items](/blog/turn-transcript-into-meeting-minutes/) | Write these separately and keep the transcript available. Confirm the owner and deadline against the recording or with the participants. |
 | Personal voice note | Break up long passages and remove verbal fillers where that leaves the meaning intact. |
 
 Keep a copy of the draft if you will need to explain changes or restore a passage. If the same audio produces errors throughout, run a short excerpt through a different model before spending time editing line by line. [How to compare Whisper Tiny and Base](/blog/whisper-tiny-vs-base/)

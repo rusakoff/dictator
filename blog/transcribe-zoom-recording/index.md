@@ -11,7 +11,7 @@ published: true
 featured: false
 related:
   - audio-file-to-text
-  - transcribe-long-audio
+  - turn-transcript-into-meeting-minutes
 ---
 
 Start on the computer that recorded the meeting. Keep the original Zoom folder intact until you have checked the transcript. Work on a copy if you need to trim or split the audio.
@@ -26,7 +26,7 @@ Play the first few seconds of the M4A to confirm the meeting before attaching or
 | --- | --- |
 | Mixed audio, such as `audio98796876.m4a` | Transcribe the full conversation in order |
 | Individual audio, such as `audioJohnSmith98796876.m4a` | If Zoom saved separate tracks, check a line that is hard to hear in the mix |
-| Video, such as `video98796876.mp4` | Review visual context or export its audio if there is no separate M4A |
+| Video, such as `video98796876.mp4` | Review visual context or [export its audio](/blog/extract-audio-from-video-for-transcription/) if there is no separate M4A |
 
 A participant track can have a recognizable name. Play it before attributing speech to that person. Two people may have shared a room or a microphone, and the label identifies the track.
 

@@ -6,7 +6,7 @@ excerpt: "Export shorter clips at natural pauses and record where each one start
 coverAlt: "A waveform is split into three strips with a lime marker at one cut."
 category: "Guides"
 date: "2026-12-03"
-related: ["audio-file-to-text", "edit-an-audio-transcript"]
+related: ["transcribe-zoom-recording", "transcribe-bilingual-audio"]
 published: true
 featured: false
 order: 30
@@ -32,7 +32,7 @@ If speech runs through a cut, export a few seconds of overlap so at least one cl
 ## Export the sections as separate files
 
 1. Open a copy of the recording in an audio editor. In Audacity, select the first time range on the waveform.
-2. Choose **File → Export Audio** and set the export range to **Current Selection**. The Audacity 4 manual calls this option **Export selected audio**. Use an audio format your transcriber accepts, such as MP3 or PCM WAV for Dictator.bot.
+2. Choose **File → Export Audio** and set the export range to **Current Selection**. The Audacity 4 manual calls this option **Export selected audio**. Use an audio format your transcriber accepts, such as [MP3 or PCM WAV](/blog/wav-vs-mp3-for-transcription/) for Dictator.bot.
 3. Give the file a part number and repeat for each range. Check that every export is within both the duration and file-size limits, then listen to the first and last few seconds of each one. In your list of ranges, check that each clip starts at or before the previous clip ends and that the last clip reaches the end of the recording.
 
 Keep the original timing within each export. If you remove a stretch of silence midway through a clip, adding the clip start time to a later timestamp will point to the wrong place. [Audacity’s audio export manual](https://manual.audacityteam.org/man/file_export_dialog.html)
@@ -41,7 +41,7 @@ Keep the original timing within each export. If you remove a stretch of silence 
 
 Open Dictator Studio, choose **Attach audio**, and select `interview-01`. Choose the spoken language if you know it and select **Transcribe**. Save the result with **Download transcript** or use **Copy transcript** to paste it into your working document. Keep the matching part number on each text file or heading as you repeat the process. [Open Dictator Studio](/studio/)
 
-Check the first result before running the rest. If the language is wrong or whole phrases are missing, resolve that on the first clip. Review unfamiliar names and technical terms with the recording or any notes you have.
+Check the first result before running the rest. If the [language is wrong](/blog/fix-transcript-in-wrong-language/) or whole phrases are missing, resolve that on the first clip. Review unfamiliar names and technical terms with the recording or any notes you have.
 
 ## Join the drafts and check the cuts
 

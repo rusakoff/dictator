@@ -6,7 +6,7 @@ excerpt: "Start with Tiny for a smaller download. Try Base on the same excerpt w
 coverAlt: "Two round speakers of different sizes sit on the same lime line."
 category: "Whisper"
 date: "2026-12-03"
-related: ["on-device-transcription", "edit-an-audio-transcript"]
+related: ["measure-transcription-speed", "calculate-word-error-rate"]
 published: true
 featured: false
 order: 60

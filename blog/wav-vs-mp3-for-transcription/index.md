@@ -10,8 +10,8 @@ date: "2026-12-11"
 published: true
 featured: false
 related:
-  - audio-file-to-text
-  - transcribe-long-audio
+  - clean-noisy-audio-for-transcription
+  - extract-audio-from-video-for-transcription
 ---
 
 Put the files you have in order of how close they are to the recording. A small MP3 copied directly from a recorder is a better starting point than a WAV made by decoding that same MP3 and saving it again. The new WAV may help if a browser has trouble opening the source. It cannot retrieve details discarded by the MP3 encode.

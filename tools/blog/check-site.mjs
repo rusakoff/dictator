@@ -32,6 +32,9 @@ assert.equal(await readFile(`${root}/robots.txt`, "utf8"), "User-agent: *\nAllow
 
 let links = 0
 const images = new Set()
+const titles = new Set()
+const descriptions = new Set()
+const articleLinks = new Map()
 async function checkUrl(value, path, checkFragment = true) {
   if (!value || /^(mailto:|tel:|data:|blob:)/.test(value)) return
   const url = new URL(value, origin + path)
@@ -65,12 +68,43 @@ for (const [path, { nodes }] of pages) {
       images.add(url)
     }
   }
-  if (!path.startsWith("/blog/")) continue
+  if (path === "/studio/") continue
+  const title = text(select("title")[0]).trim()
+  const description = select("meta", "name", "description")[0].attrs.content.trim()
+  assert(title && !titles.has(title), `Missing or duplicate title on ${path}`)
+  assert(description && !descriptions.has(description), `Missing or duplicate description on ${path}`)
+  titles.add(title)
+  descriptions.add(description)
+  assert.equal(select("h1").length, 1, `One static H1 on ${path}`)
+  for (const tag of select("meta")) {
+    if (/^(robots|googlebot|yandex)$/i.test(tag.attrs?.name)) {
+      assert.doesNotMatch(tag.attrs.content, /\b(noindex|none|nosnippet)\b/i, `Restricted search visibility on ${path}`)
+    }
+  }
+  const targets = new Set()
+  for (const link of select("a")) {
+    if (!link.attrs?.href) continue
+    const target = new URL(link.attrs.href, origin + path)
+    if (target.origin === origin && target.pathname.startsWith("/blog/") && target.pathname !== "/blog/" && target.pathname !== path) {
+      targets.add(target.pathname)
+    }
+  }
+  articleLinks.set(path, targets)
   assert.equal(meta("og:url"), origin + path)
   assert(meta("og:title") && meta("og:description"), `Open Graph on ${path}`)
   const schemaNodes = select("script", "type", "application/ld+json")
   assert.equal(schemaNodes.length, 1)
   const schema = JSON.parse(text(schemaNodes[0]))
+  if (path === "/") {
+    const website = schema["@graph"].find((item) => item["@type"] === "WebSite")
+    const app = schema["@graph"].find((item) => item["@type"] === "WebApplication")
+    assert.equal(website.url, origin + path)
+    assert.equal(website.name, meta("og:site_name"))
+    assert.equal(app.url, website.url)
+    assert.equal(app.isPartOf["@id"], website["@id"])
+    await checkUrl(app.license, path)
+    continue
+  }
   if (path === "/blog/") {
     assert.equal(schema["@type"], "CollectionPage")
     const cards = nodes.filter((node) => node.tag === "article" && node.attrs?.class?.split(" ").includes("blog-card"))
@@ -95,4 +129,14 @@ for (const [path, { nodes }] of pages) {
   assert(cover?.attrs.alt && cover.attrs.srcset && cover.attrs.sizes, `Responsive accessible cover on ${path}`)
   assert(cover.attrs.srcset.split(",").length >= 3, `Cover widths on ${path}`)
 }
+// A pair of articles can point to each other but still rely on the index for discovery.
+const depth = new Map([["/", 0]])
+for (const [path, distance] of depth) {
+  for (const target of articleLinks.get(path) || []) {
+    if (!depth.has(target)) depth.set(target, distance + 1)
+  }
+}
+const viaIndex = routes.filter((route) => route !== "/blog/" && !depth.has(route))
+if (viaIndex.length) console.warn("Articles requiring the blog index:", viaIndex.join(", "))
 console.log(`Checked ${pages.size} HTML routes (${routes.length - 1} published articles), ${locations.length} sitemap URLs, ${images.size} image variants and ${links} local links/assets/anchors.`)
+console.log(`Article paths from home excluding the blog index: ${viaIndex.length} unreachable, maximum reachable depth ${Math.max(...depth.values())}.`)

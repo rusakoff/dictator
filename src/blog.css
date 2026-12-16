@@ -32,6 +32,7 @@
   font: 400 clamp(56px, 9vw, 118px)/.95 var(--site-serif);
   letter-spacing: -.065em;
 }
+.blog-index h1 { font-size: clamp(42px, 8vw, 108px); }
 .blog-index-heading p {
   max-width: 33ch;
   margin: 0 0 4px;

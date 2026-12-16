@@ -44,10 +44,13 @@ export function applyAnalyticsChoice(next: AnalyticsChoice | null) {
   })
   gtag("consent", "update", { analytics_storage: "granted" })
   gtag("js", new Date())
+  // Recognize tagged ChatGPT visits without forwarding free-form URL parameters.
+  const fromChatGPT = new URLSearchParams(location.search).get("utm_source") === "chatgpt.com"
   gtag("config", measurementId, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: location.origin + location.pathname,
+    ...(fromChatGPT ? { campaign_source: "chatgpt.com", campaign_medium: "referral" } : {}),
   })
 
   const tag = document.createElement("script")

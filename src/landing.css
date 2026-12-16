@@ -74,6 +74,7 @@
 .hero h1 { margin: 0; font: 400 clamp(54px, 9.1vw, 124px)/.97 var(--site-serif); letter-spacing: -.064em; }
 .hero h1 > span { display: block; }
 .hero h1 > span:last-child { color: var(--site-secondary-ink); }
+.hero-summary { margin: 20px auto 0; max-width: 62ch; color: var(--site-body-ink); text-wrap: balance; }
 .hero-dictation { --thread-width: 56rem; width: min(100%, var(--thread-width)); }
 .home-composer { min-height: 64px; }
 .home-composer .composer-wrap { padding: 0; text-align: start; }

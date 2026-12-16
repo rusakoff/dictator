@@ -10,8 +10,8 @@ date: "2026-12-10"
 published: true
 featured: false
 related:
-  - edit-an-audio-transcript
-  - transcribe-long-audio
+  - split-stereo-interview-audio
+  - record-an-interview-for-transcription
 ---
 
 Listen for a section where the interviewer and the guest introduce themselves. Use that section as your reference before applying names to later lines. If you did not record introductions, work from a role you can establish, such as **Interviewer**, and use a neutral numbered label for the rest.

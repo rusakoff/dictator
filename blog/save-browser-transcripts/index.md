@@ -10,8 +10,8 @@ date: "2026-12-12"
 published: true
 featured: false
 related:
-  - on-device-transcription
-  - edit-an-audio-transcript
+  - fix-garbled-characters-in-transcript
+  - redact-a-transcript-before-sharing
 ---
 
 Open the browser profile where you made the recording. Dictator.bot keeps saved text in local site storage for that browser. Reopening the URL in another profile or on another computer can show a different history. Find the specific chat and verify that the transcript you see is the version you want to keep.
