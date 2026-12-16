@@ -60,6 +60,8 @@ Load it as a caption track and watch the opening, a quick exchange, and the last
 
 Read the captions once with the sound off. You should still know who is speaking when it matters and have enough time to read each cue. Fix the cue breaks and times before sharing the file.
 
+If viewers need a text version they can read without the player, [add the visual details to a descriptive transcript](/blog/descriptive-transcript-for-video/).
+
 ## Sources
 
 - [Library of Congress description of SubRip](https://www.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml)
