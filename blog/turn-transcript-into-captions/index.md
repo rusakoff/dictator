@@ -60,7 +60,7 @@ Load it as a caption track and watch the opening, a quick exchange, and the last
 
 Read the captions once with the sound off. You should still know who is speaking when it matters and have enough time to read each cue. Fix the cue breaks and times before sharing the file.
 
-If viewers need a text version they can read without the player, [add the visual details to a descriptive transcript](/blog/descriptive-transcript-for-video/).
+Keep a readable copy beside the timed captions. If all you have is the final subtitle file, [convert the SRT to TXT](/blog/convert-srt-to-txt/). When viewers need information shown on screen, [add those details to a descriptive transcript](/blog/descriptive-transcript-for-video/).
 
 ## Sources
 
