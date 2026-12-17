@@ -38,6 +38,8 @@ Use the same notation throughout. When two people speak at once, identify only t
 | [Meeting decisions or action items](/blog/turn-transcript-into-meeting-minutes/) | Write these separately and keep the transcript available. Confirm the owner and deadline against the recording or with the participants. |
 | Personal voice note | Break up long passages and remove verbal fillers where that leaves the meaning intact. |
 
+For a shareable interview that keeps the speaker's wording, [use clean verbatim editing rules](/blog/clean-verbatim-transcript/) to decide which fillers and false starts to remove.
+
 Keep a copy of the draft if you will need to explain changes or restore a passage. If the same audio produces errors throughout, run a short excerpt through a different model before spending time editing line by line. [How to compare Whisper Tiny and Base](/blog/whisper-tiny-vs-base/)
 
 ## Export the checked version
