@@ -56,7 +56,7 @@ Save as plain UTF-8 text with the extension your target player expects. Check th
 
 ## Test the file with the final video
 
-Load it as a caption track and watch the opening, a quick exchange, and the last cue. Check that the first and last captions line up. If the delay is constant, compare the video’s opening with the file you timed. If only later cues drift, check whether you timed a different edit or copied timestamps from separate sections with no offset. [Keep original times when working across clips](/blog/transcribe-long-audio/).
+Load it as a caption track and watch the opening, a quick exchange, and the last cue. Check that the first and last captions line up. If the delay is constant, compare the video’s opening with the file you timed. You can [shift the SRT timestamps with FFmpeg](/blog/shift-srt-timestamps-with-ffmpeg/) once you have measured the delay. If only later cues drift, check whether you timed a different edit or copied timestamps from separate sections with no offset. [Keep original times when working across clips](/blog/transcribe-long-audio/).
 
 Read the captions once with the sound off. You should still know who is speaking when it matters and have enough time to read each cue. Fix the cue breaks and times before sharing the file.
 
