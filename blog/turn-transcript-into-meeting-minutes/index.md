@@ -16,6 +16,8 @@ related:
 
 Start from the point where a decision was confirmed. A meeting can spend twenty minutes considering a date and change it in the final minute. A chronological transcript helps you find the discussion. For the minutes, the final wording is what people will act on.
 
+If your meeting was in Teams, [download the transcript from Recap](/blog/download-microsoft-teams-transcript/). The Word export gives you a copy to annotate as you draft the minutes.
+
 ## Read the discussion in three passes
 
 1. **Decisions.** Find explicit approvals or a clear confirmation of what the group agreed. Record the decision at the level of detail people need to act on it.
