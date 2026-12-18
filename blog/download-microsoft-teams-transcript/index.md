@@ -34,7 +34,7 @@ Choose `.vtt` if you need the timing for each cue or plan to reuse the text with
 I'll send the revised agenda on Thursday.
 ```
 
-With a matching recording, the sentence should begin at about 4:12. Check a cue near the end as well. If the timing is off, confirm you have the right recording and check whether it was trimmed.
+With a matching recording, the sentence should begin at about 4:12. Check a cue near the end as well. If the timing is off, confirm you have the right recording and check whether it was trimmed. If your video editor requires SubRip captions, [convert the WebVTT export to SRT](/blog/convert-vtt-to-srt/).
 
 ## When Download is missing
 
