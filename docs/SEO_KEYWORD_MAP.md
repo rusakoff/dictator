@@ -49,6 +49,8 @@ Research snapshot from December 7, 2026. Each indexable route has one main reade
 
 | `/blog/transcribe-overlapping-speech/` | how to transcribe overlapping speech | transcript simultaneous speakers, mark crosstalk in transcript | Preserve simultaneous speech and uncertainty in a readable interview transcript. |
 
+| `/blog/transcribe-audio-with-background-music/` | how to transcribe audio with background music | speech over music transcript, voice track for transcription, music cues in transcript | Find an aligned voice track, check masked speech against the finished mix, and record meaningful music cues. |
+
 The site home serves people who want to run the tool. The general file guide answers how to work with an existing recording. The long-recording guide covers selecting export ranges, checking joins, and converting clip times back to the original recording. Keep the Voice Memos article focused on Apple's transcript and the transfer from Voice Memos to Files. Keep the model comparison focused on choosing a model, and use the privacy guide for network and storage details. The local-versus-cloud guide helps choose a route for one recording; its provider-specific conditions support that choice rather than repeat the Dictator.bot storage guide. The editing guide begins with a completed draft.
 
 `/studio/` is the app route. It carries `noindex,follow` and is omitted from the sitemap. Blog posts can link directly to it when the reader is ready to act.

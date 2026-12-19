@@ -20,6 +20,8 @@ Start with ten or twenty seconds that contain the problem you care about. Pick a
 
 Steady fan noise or low electrical hum gives you something repeatable to work with. Another voice, music, or a door slam changes over time. One noise profile is unlikely to remove those sounds cleanly. If the waveform clips at the loud peaks, reducing its volume can make playback more comfortable, but it does not restore detail lost in the clipped recording.
 
+For a soundtrack with music, see how to [transcribe speech over background music](/blog/transcribe-audio-with-background-music/) using a separate voice track when available.
+
 If you can record another take, move closer to the microphone, stop the source of the noise, and check a short playback sample. If the recording cannot be repeated, save a working copy and keep the original.
 
 ## Try noise reduction on a copy
