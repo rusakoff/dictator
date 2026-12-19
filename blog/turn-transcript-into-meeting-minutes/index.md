@@ -16,7 +16,7 @@ related:
 
 Start from the point where a decision was confirmed. A meeting can spend twenty minutes considering a date and change it in the final minute. A chronological transcript helps you find the discussion. For the minutes, the final wording is what people will act on.
 
-If your meeting was in Teams, [download the transcript from Recap](/blog/download-microsoft-teams-transcript/). The Word export gives you a copy to annotate as you draft the minutes.
+If your meeting was in Teams, [download the transcript from Recap](/blog/download-microsoft-teams-transcript/). The Word export gives you a copy to annotate as you draft the minutes. In Google Meet, [find the transcript for the right date and download it from Google Docs](/blog/download-google-meet-transcript/).
 
 ## Read the discussion in three passes
 
