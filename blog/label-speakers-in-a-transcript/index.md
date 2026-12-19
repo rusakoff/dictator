@@ -42,6 +42,8 @@ Once the text reads smoothly, go back through the high-stakes attributions. An a
 
 Save the labeling convention with the file if the transcript will be reviewed by someone else. If there are multiple clips, [keep timestamps tied to the original recording](/blog/transcribe-long-audio/). Give any unresolved label a clear timestamp so another listener can check the same spot. [Review the wording separately](/blog/edit-an-audio-transcript/).
 
+When voices speak at the same time, see [how to transcribe overlapping speech](/blog/transcribe-overlapping-speech/) for a way to mark both lines and keep unclear words visible.
+
 ## Sources
 
 - [U.S. National Park Service interview transcription guide](https://www.nps.gov/articles/000/oral-history-resources-interview-transcribing.htm)
