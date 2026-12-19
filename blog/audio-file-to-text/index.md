@@ -37,6 +37,8 @@ Dictator.bot accepts files up to 64 MB and recordings up to 10 minutes. A small 
 
 On a mixed-language recording, split at a language change when there is a clear boundary and transcribe each part with its own setting. For an iPhone recording still inside Apple’s recorder, follow the steps for [saving a Voice Memo to Files](/blog/transcribe-iphone-voice-memos/).
 
+Attaching an existing file uses the file picker. If you switch to **Record** and get a permission error or silence, [check the browser microphone](/blog/browser-microphone-not-working/) before making another recording.
+
 ## Sort out a rough first pass
 
 If the text consistently looks like a different language, replay the opening and confirm the language setting. Start again with the correct language selected. When only a few terms are wrong, replay those sentences and check the spellings against a calendar invitation, meeting agenda, or the document discussed in the recording.

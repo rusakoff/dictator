@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ title }} | {{ site.name }}</title>
-    <meta name="description" content="{{ description }}" />
+    <title>{{ title }}{% if pagination.pageNumber %} — Page {{ pagination.pageNumber + 1 }}{% endif %} | {{ site.name }}</title>
+    <meta name="description" content="{{ description }}{% if pagination.pageNumber %} Page {{ pagination.pageNumber + 1 }}.{% endif %}" />
     <link rel="canonical" href="{{ site.origin }}{{ page.url }}" />
     <meta property="og:type" content="{{ 'article' if slug else 'website' }}" />
     <meta property="og:site_name" content="{{ site.name }}" />
     <meta property="og:title" content="{{ title }}" />
-    <meta property="og:description" content="{{ description }}" />
+    <meta property="og:description" content="{{ description }}{% if pagination.pageNumber %} Page {{ pagination.pageNumber + 1 }}.{% endif %}" />
     <meta property="og:url" content="{{ site.origin }}{{ page.url }}" />
     {% if slug %}<meta property="article:published_time" content="{{ date | isoDate }}" />
     <meta property="og:image" content="{{ site.origin }}{{ cover }}" />
@@ -17,7 +17,7 @@
     <meta name="theme-color" content="#141414" />
     {{ themeScript | safe }}
     {{ blogAssets | safe }}
-    <script type="application/ld+json">{{ collections.posts | schema(page.url, title, description, slug) | json | safe }}</script>
+    <script type="application/ld+json">{{ (posts or collections.posts) | schema(page.url, title, description, slug) | json | safe }}</script>
   </head>
   <body class="blog-page">
     <div class="site-home">

@@ -5,5 +5,6 @@ permalink: /sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ site.origin }}/</loc></url>
   <url><loc>{{ site.origin }}/blog/</loc></url>
-{% for post in collections.posts %}  <url><loc>{{ site.origin }}{{ post.url }}</loc></url>
+{% for number in range(2, (collections.posts.length / 9) | round(0, "ceil") + 1) %}  <url><loc>{{ site.origin }}/blog/page/{{ number }}/</loc></url>
+{% endfor %}{% for post in collections.posts %}  <url><loc>{{ site.origin }}{{ post.url }}</loc></url>
 {% endfor %}</urlset>

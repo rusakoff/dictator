@@ -13,8 +13,7 @@ order: 40
 cover: "/blog-images/transcribe-iphone-voice-memos/cover.webp"
 ---
 
-- [Use the transcript already in Voice Memos](#check-for-a-transcript-inside-voice-memos) if you see **View Transcript** or **Copy Transcript** in the **More** menu.
-- [Save the audio to Files](#export-the-memo-to-files-as-m4a) if neither action appears. You can then [transcribe the saved memo in Safari](#transcribe-the-saved-memo-in-safari).
+Keep the original memo until you have checked the names, numbers, and anything you will quote. The recording gives you a place to verify those details later.
 
 ## Check for a transcript inside Voice Memos
 
@@ -22,7 +21,13 @@ cover: "/blog-images/transcribe-iphone-voice-memos/cover.webp"
 2. Choose **View Transcript** to read the text. Select a passage and tap **Copy** if you only need part of it. To copy everything at once, choose **Copy Transcript** from the **More** menu.
 3. Paste the text into Notes or another editor. Replay the recording before relying on names, numbers, or addresses.
 
-Apple lists built-in transcription for iPhone 12 and later, with language and regional limits. Older recordings with speech can also be transcribed when opened on a supported iPhone. If the options still do not appear, use the audio export below. [Apple’s Voice Memos transcription guide](https://support.apple.com/en-asia/guide/iphone/iph00953a982/27/ios/27)
+### Why View Transcript might be missing
+
+Voice Memos transcription requires iPhone 12 or later and iOS 18 or later. Open the memo itself. On a supported iPhone, Voice Memos can also transcribe a recording made on iOS 17 or earlier if it contains speech.
+
+Apple lists English, Spanish, Portuguese, Italian, French, German, Japanese, Korean, and Simplified and Traditional Chinese. Availability varies by country or region.
+
+If **View Transcript** and **Copy Transcript** are still missing, [save the recording as an M4A](#export-the-memo-to-files-as-m4a) and [transcribe it in Safari](#transcribe-the-saved-memo-in-safari).
 
 ## Export the memo to Files as M4A
 
@@ -47,5 +52,6 @@ Use **Edit transcript** and **Save** in Studio. Copy the text into your destinat
 
 ## Sources
 
-- [Apple’s instructions for viewing a transcript in Voice Memos](https://support.apple.com/en-asia/guide/iphone/iph00953a982/27/ios/27)
+- [Apple’s instructions for viewing a transcript in Voice Memos](https://support.apple.com/en-ie/guide/iphone/iph00953a982/26/ios/26)
+- [Apple’s Voice Memos app requirements](https://apps.apple.com/us/app/voice-memos/id1069512134)
 - [Apple’s instructions for exporting a Voice Memos recording to Files](https://support.apple.com/en-ae/guide/iphone/iph831c37815/ios)

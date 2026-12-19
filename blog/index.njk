@@ -1,6 +1,10 @@
 ---
 layout: base.njk
-permalink: /blog/index.html
+pagination:
+  data: collections.posts
+  size: 9
+  alias: posts
+permalink: "{% if pagination.pageNumber == 0 %}/blog/index.html{% else %}/blog/page/{{ pagination.pageNumber + 1 }}/index.html{% endif %}"
 title: Audio Transcription Guides and Model Comparisons
 description: Learn how to transcribe recordings, fix audio problems and check a transcript. Compare Whisper and Moonshine with sample clips and unedited results.
 ---
@@ -9,7 +13,7 @@ description: Learn how to transcribe recordings, fix audio problems and check a 
     <h1>Transcription guides</h1>
     <p>{{ description }}</p>
   </div>
-  {% asyncEach post in collections.posts %}
+  {% asyncEach post in posts %}
     {% ifAsync loop.first %}
       {% set isFeatured = true %}{% include "card.njk" %}
       <div class="blog-grid">
@@ -18,4 +22,13 @@ description: Learn how to transcribe recordings, fix audio problems and check a 
     {% endif %}
     {% if loop.last %}</div>{% endif %}
   {% endeach %}
+  {% if pagination.pages.length > 1 %}
+  <nav class="blog-pagination" aria-label="Blog pages">
+    {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}" rel="prev">Previous</a>{% endif %}
+    {% for href in pagination.hrefs %}
+      <a href="{{ href }}"{% if loop.index0 == pagination.pageNumber %} aria-current="page"{% endif %} aria-label="Page {{ loop.index }}">{{ loop.index }}</a>
+    {% endfor %}
+    {% if pagination.href.next %}<a href="{{ pagination.href.next }}" rel="next">Next</a>{% endif %}
+  </nav>
+  {% endif %}
 </main>

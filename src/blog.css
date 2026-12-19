@@ -175,3 +175,7 @@
   .blog-card { padding-block: 20px; }
   .blog-prose { font-size: 16px; }
 }
+
+.blog-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 48px; }
+.blog-pagination a { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid currentColor; border-radius: 4px; text-decoration: none; }
+.blog-pagination a:hover, .blog-pagination a[aria-current="page"] { color: var(--signal); }

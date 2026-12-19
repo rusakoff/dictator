@@ -23,6 +23,8 @@ for (const file of all.filter((file) => file.endsWith(".html"))) {
 const routes = [...pages.keys()].filter((path) => path.startsWith("/blog/"))
 assert(routes.length > 1, "Blog index and articles must be built")
 assert(pages.has("/") && pages.has("/studio/"), "Vite pages must survive the blog build")
+const indexRoutes = routes.filter((path) => path === "/blog/" || /^\/blog\/page\/\d+\/$/.test(path))
+const articleRoutes = routes.filter((path) => !indexRoutes.includes(path))
 const sitemaps = all.filter((file) => file.endsWith("sitemap.xml"))
 assert.deepEqual(sitemaps, [`${root}/sitemap.xml`], "Exactly one sitemap")
 const sitemap = await readFile(sitemaps[0], "utf8")
@@ -105,14 +107,14 @@ for (const [path, { nodes }] of pages) {
     await checkUrl(app.license, path)
     continue
   }
-  if (path === "/blog/") {
+  if (indexRoutes.includes(path)) {
     assert.equal(schema["@type"], "CollectionPage")
     const cards = nodes.filter((node) => node.tag === "article" && node.attrs?.class?.split(" ").includes("blog-card"))
-    assert.equal(cards.length, routes.length - 1, "Every published article must have a visible index card")
+    assert(cards.length > 0 && cards.length <= 9, "Each index page must contain up to nine cards")
     assert.equal(cards.filter((node) => node.attrs.class.includes("blog-card--featured")).length, 1)
     assert.equal(select("img").length, cards.length, "Every card has a cover")
     const listed = schema.mainEntity.itemListElement.map((item) => item.url)
-    assert.deepEqual([...listed].sort(), routes.filter((route) => route !== path).map((route) => origin + route).sort())
+    assert.equal(listed.length, cards.length)
     continue
   }
   const posting = schema["@graph"].find((item) => item["@type"] === "BlogPosting")
@@ -136,7 +138,7 @@ for (const [path, distance] of depth) {
     if (!depth.has(target)) depth.set(target, distance + 1)
   }
 }
-const viaIndex = routes.filter((route) => route !== "/blog/" && !depth.has(route))
+const viaIndex = articleRoutes.filter((route) => !depth.has(route))
 if (viaIndex.length) console.warn("Articles requiring the blog index:", viaIndex.join(", "))
-console.log(`Checked ${pages.size} HTML routes (${routes.length - 1} published articles), ${locations.length} sitemap URLs, ${images.size} image variants and ${links} local links/assets/anchors.`)
+console.log(`Checked ${pages.size} HTML routes (${articleRoutes.length} published articles), ${locations.length} sitemap URLs, ${images.size} image variants and ${links} local links/assets/anchors.`)
 console.log(`Article paths from home excluding the blog index: ${viaIndex.length} unreachable, maximum reachable depth ${Math.max(...depth.values())}.`)
