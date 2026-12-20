@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState, type CSSProperties } from "react"
 import { Button, ListBox, Select, Spinner } from "@heroui/react"
-import { ArrowDownToLine, ArrowUp, FileAudio, Languages, LockKeyhole, Mic, MicOff, Paperclip, Square, X } from "lucide-react"
+import { ArrowUp, Cpu, FileAudio, Languages, LockKeyhole, Mic, MicOff, Paperclip, Square, X } from "lucide-react"
 import { ModelPicker } from "@/components/model-picker"
-import { timecode } from "@/lib/audio"
-import { isSpeechLanguage, speechLanguages, type SpeechLanguage } from "@/lib/languages"
+import { MAX_BYTES, MAX_SECONDS, timecode } from "@/lib/audio"
+import { format, t } from "@/lib/i18n"
+import { isSpeechLanguage, speechLanguageLabel, speechLanguages, type SpeechLanguage } from "@/lib/languages"
 import { modelLanguageLabel, models, type ModelId } from "@/lib/models"
 import type { RecorderError } from "@/lib/use-recorder"
 
@@ -19,6 +20,8 @@ type Props = {
   onClear: () => void
   onRecord: () => void
   onSend: () => void
+  onSample: () => void
+  sampleLoading: boolean
   modelReady: boolean
   preload?: { model: ModelId; progress?: number }
   preloadError?: string
@@ -32,18 +35,24 @@ type Props = {
 }
 
 const levels = [4, 6, 11, 6, 15, 21, 12, 27, 38, 17, 26, 36, 16, 26, 39, 27, 12, 21, 16, 10, 5]
+const languageCodes = Object.keys(speechLanguages) as SpeechLanguage[]
+
+function rich(text: string) {
+  return text.split("*").map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)
+}
 
 export function ChatComposer({
-  model, onModel, language, onLanguage, attachment, onFile, onClear, onRecord, onSend,
+  model, onModel, language, onLanguage, attachment, onFile, onClear, onRecord, onSend, onSample, sampleLoading,
   modelReady, preload, preloadError, onPreload, recording, requesting, elapsed, level, busy, error,
 }: Props) {
   const fileInput = useRef<HTMLInputElement>(null)
   const primaryAction = useRef<HTMLButtonElement>(null)
   const [dragging, setDragging] = useState(false)
-  const controlsDisabled = recording || requesting || busy
+  const controlsDisabled = recording || requesting || busy || sampleLoading
+  const recordLabel = recording ? t.composer.stopAndTranscribe : requesting ? t.composer.openingMicrophone : t.composer.record
   const fixedLanguages = modelLanguageLabel(models[model])
   const chooseAudio = () => fileInput.current?.click()
-  const preloadButtonRef = useCallback((button: HTMLButtonElement | null) => {
+  const downloadActionRef = useCallback((button: HTMLButtonElement | null) => {
     if (!button) return
     return () => {
       if (document.activeElement === button) primaryAction.current?.focus({ preventScroll: true })
@@ -55,24 +64,20 @@ export function ChatComposer({
       {typeof error === "string" && error && <p className="composer-error" role="alert">{error}</p>}
       {preloadError && <p className="composer-error" role="alert">{preloadError}</p>}
       <span className="sr-only" role="status">
-        {preload ? `Preloading ${models[preload.model].label}.` : modelReady ? `${models[model].label} is ready.` : ""}
+        {preload ? format(t.composer.preloadingModel, { model: models[preload.model].label })
+          : modelReady ? format(t.composer.modelReady, { model: models[model].label }) : ""}
       </span>
       {typeof error !== "string" && (
         <div className="composer-permission-help">
           <MicOff aria-hidden="true" />
           <div>
             <div className="composer-permission-copy" role="alert">
-              <p><strong>Microphone access was denied</strong></p>
-              <p>
-                Open the site settings next to the address bar. Set <strong>Microphone</strong> to <strong>Allow</strong>,
-                or choose <strong>Ask</strong> to see the prompt again. Reload this page and press <strong>Record</strong>.
-              </p>
-              <p>
-                If access is already allowed on a Mac, open <strong>System Settings → Privacy &amp; Security → Microphone</strong> and allow your browser.
-              </p>
+              <p><strong>{t.composer.permissionTitle}</strong></p>
+              <p>{rich(t.composer.permissionStep1)}</p>
+              <p>{rich(t.composer.permissionStep2)}</p>
             </div>
             <Button size="sm" variant="outline" onPress={chooseAudio} isDisabled={controlsDisabled}>
-              <Paperclip aria-hidden="true" /> Attach audio
+              <Paperclip aria-hidden="true" /> {t.composer.permissionAttach}
             </Button>
           </div>
         </div>
@@ -92,7 +97,7 @@ export function ChatComposer({
           const file = event.dataTransfer.files[0]
           if (!controlsDisabled && file) onFile(file)
         }}>
-        <input ref={fileInput} type="file" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg,.flac,.aac" hidden aria-label="Choose audio file"
+        <input ref={fileInput} type="file" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg,.flac,.aac" hidden aria-label={t.composer.chooseAudioFile}
           onChange={(event) => {
             const file = event.currentTarget.files?.[0]
             if (file) onFile(file)
@@ -100,57 +105,50 @@ export function ChatComposer({
           }} />
         {recording ? (
           <div className="composer-recording">
-            <span className="recording-label" role="status"><i /> Recording</span>
+            <span className="recording-label" role="status"><i /> {t.composer.recording}</span>
             <span className="recording-wave" aria-hidden="true">
               {levels.map((peak, index) => <i key={index} style={{ "--peak": `${3 + peak * Math.max(.17, level)}px` } as CSSProperties} />)}
             </span>
-            <span className="recording-time" aria-label="Recording duration">{timecode(elapsed)}</span>
+            <span className="recording-time"><span className="sr-only">{t.composer.recordingDuration}: </span>{timecode(elapsed)}</span>
           </div>
         ) : attachment ? (
           <div className="composer-attachment">
             <FileAudio aria-hidden="true" />
             <span>{attachment.name}</span>
-            <Button isIconOnly size="sm" variant="ghost" aria-label="Remove attachment" onPress={onClear} isDisabled={busy}><X /></Button>
+            <Button isIconOnly size="sm" variant="ghost" aria-label={t.composer.removeAttachment} onPress={onClear} isDisabled={busy}><X /></Button>
           </div>
         ) : null}
         <div className="composer-controls">
           <div className="composer-options">
-            <Button isIconOnly variant="ghost" aria-label="Attach audio" onPress={chooseAudio} isDisabled={controlsDisabled}><Paperclip /></Button>
+            <Button isIconOnly variant="ghost" aria-label={t.composer.attachAudio} onPress={chooseAudio} isDisabled={controlsDisabled}><Paperclip /></Button>
             <ModelPicker model={model} onModel={onModel} disabled={controlsDisabled} />
             {fixedLanguages ? (
               <span className="composer-model-language"><Languages aria-hidden="true" />{fixedLanguages}</span>
             ) : (
-              <Select className="composer-select language-select" aria-label="Spoken language" value={language}
+              <Select className="composer-select language-select" aria-label={t.composer.spokenLanguage} value={language}
                 onChange={(value) => { if (isSpeechLanguage(value)) onLanguage(value) }} isDisabled={controlsDisabled}>
                 <Select.Trigger><Languages aria-hidden="true" /><Select.Value /><Select.Indicator /></Select.Trigger>
                 <Select.Popover className="composer-menu">
                   <ListBox>
-                    {Object.entries(speechLanguages).map(([code, label]) => (
-                      <ListBox.Item id={code} key={code} textValue={label}>{label}<ListBox.ItemIndicator /></ListBox.Item>
-                    ))}
+                    {languageCodes.map((code) => {
+                      const label = speechLanguageLabel(code)
+                      return <ListBox.Item id={code} key={code} textValue={label}>{label}<ListBox.ItemIndicator /></ListBox.Item>
+                    })}
                   </ListBox>
                 </Select.Popover>
               </Select>
             )}
           </div>
           <div className="composer-actions">
-            {!controlsDisabled && (preload || !modelReady) && (
-              <Button ref={preloadButtonRef} className="preload-button" variant="outline" onPress={onPreload} isPending={Boolean(preload)}
-                aria-label={preload ? `Preloading ${models[preload.model].label}` : `Preload model ${models[model].label}`}>
-                {preload ? <Spinner size="sm" color="current" /> : <ArrowDownToLine aria-hidden="true" />}
-                <span>{preload ? models[preload.model].label : "Preload model"}</span>
-                {preload?.progress !== undefined && <span className="preload-progress">{preload.progress}%</span>}
-              </Button>
-            )}
             {attachment && !recording ? (
-              <Button ref={primaryAction} className="send-button" onPress={onSend} isDisabled={busy} aria-label="Transcribe attached audio">
-                <ArrowUp /><span>Transcribe</span>
+              <Button ref={primaryAction} className="send-button" onPress={onSend} isDisabled={controlsDisabled} aria-label={t.composer.transcribe}>
+                <ArrowUp aria-hidden="true" /><span>{t.composer.transcribe}</span>
               </Button>
             ) : (
               <Button ref={primaryAction} className="send-button" variant={recording ? "danger" : "primary"} onPress={onRecord}
-                aria-label={recording ? "Stop and transcribe" : "Start recording"} isPending={requesting} isDisabled={busy}>
-                {recording ? <Square fill="currentColor" /> : requesting ? <Spinner size="sm" color="current" /> : <Mic />}
-                <span>{recording ? "Stop and transcribe" : requesting ? "Opening microphone…" : "Record"}</span>
+                aria-label={recordLabel} isPending={requesting} isDisabled={busy || sampleLoading || requesting}>
+                {recording ? <Square fill="currentColor" aria-hidden="true" /> : requesting ? <Spinner size="sm" color="current" /> : <Mic aria-hidden="true" />}
+                <span>{recordLabel}</span>
               </Button>
             )}
           </div>
@@ -158,7 +156,34 @@ export function ChatComposer({
       </div>
       <p className="composer-local-note">
         <LockKeyhole aria-hidden="true" />
-        <span><strong>Models run locally in your browser.</strong> Your audio stays on this device.</span>
+        <span>{rich(t.composer.localNote)}</span>
+      </p>
+      {!modelReady && (preload || !controlsDisabled) && (
+        <p className="composer-model-note">
+          <Cpu aria-hidden="true" />
+          {preload ? (
+            <span>{format(t.composer.modelDownloading, { model: models[preload.model].label })}
+              {preload.progress !== undefined && <span className="preload-progress"> {preload.progress}%</span>}
+            </span>
+          ) : (
+            <>
+              <span>{format(t.composer.modelWillDownload, { model: models[model].label, size: models[model].weight })}</span>
+              {!controlsDisabled && (
+                <button ref={downloadActionRef} type="button" className="composer-text-action" onClick={onPreload}>
+                  {t.composer.downloadNow}
+                </button>
+              )}
+            </>
+          )}
+        </p>
+      )}
+      <p className="composer-meta">
+        <span>{t.composer.formats}</span>
+        <span>{format(t.composer.limits, { minutes: MAX_SECONDS / 60, mb: MAX_BYTES / 1024 / 1024 })}</span>
+        <span className="composer-drag-hint">{t.composer.dragHint}</span>
+        <button type="button" className="composer-text-action composer-sample" onClick={onSample} disabled={controlsDisabled || sampleLoading || Boolean(attachment)}>
+          {sampleLoading ? t.composer.loadingSample : t.composer.trySample}
+        </button>
       </p>
     </footer>
   )

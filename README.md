@@ -2,7 +2,7 @@
 
 # Dictator Dot Bot
 
-Dictator Dot Bot is a free, independent, open-source project for on-device audio transcription. The home page at `/` opens the transcription chat in place when you record or send an audio file. The same chat studio is available directly at `/studio/`. It keeps a history of transcripts and offers several local models. The English-language interface uses React, Vite, and [HeroUI](https://heroui.com/).
+Dictator Dot Bot is a free, independent, open-source project for on-device audio transcription. The home page at `/` opens the transcription chat in place when you record or send an audio file. A Russian-language home page with the same working form is served at `/ru/`. The same chat studio is available directly at `/studio/` and is in English. It keeps a history of transcripts and offers several local models. The English-language interface uses React, Vite, and [HeroUI](https://heroui.com/).
 
 Dark mode is the default, with a light mode toggle in the navigation rail. Saved chats are available from the collapsible sidebar. Transcripts created before the chat update appear in **Previous transcripts**.
 
@@ -17,9 +17,9 @@ Use Node 22.12 or newer (CI uses Node 22). `npm run dev` serves Vite and the Ele
 
 Use localhost for microphone access during development and HTTPS when deploying. Run `npm run build` to check types and build the site into `dist/`. Serve `studio/index.html` at `/studio/` and the blog's directory indexes under `/blog/`.
 
-Choose a model in the composer. Multilingual Whisper supports English, Russian, Ukrainian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Its Auto-detect option compares those languages using up to the first 30 seconds. The model picker shows the languages of specialized models. Transcripts stay in the spoken language.
+Choose a model in the composer. Multilingual Whisper supports English, Russian, Ukrainian, Spanish, French, German, Portuguese, Italian, Chinese, Japanese, Arabic, and Hindi. Its Auto-detect option compares those languages using up to the first 30 seconds. The model picker shows the languages of specialized models, each model's download size, and the languages it covers. Transcripts stay in the spoken language. The composer also shows the supported formats and the 10-minute / 64 MB limits before a file is chosen, and offers a short sample recording (`public/sample-note.wav`) to try the flow without uploading a file.
 
-The browser downloads the selected model from Hugging Face on first use or when you press **Preload model**. It caches the files when browser storage is available. A Web Worker processes audio locally.
+The browser downloads the selected model from Hugging Face on first use or when you choose **Download now** under the composer. It caches the files when browser storage is available. A Web Worker processes audio locally.
 
 | Model | Languages | Approximate weights |
 | --- | --- | ---: |

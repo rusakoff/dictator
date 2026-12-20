@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { MAX_SECONDS } from "./audio"
+import { t } from "./i18n"
 
 export type RecorderError = string | { kind: "microphone-permission-denied" }
 
@@ -26,7 +27,7 @@ export function useRecorder(onStop: (blob: Blob, seconds: number) => void, onErr
 
   async function start() {
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      onError("The microphone is unavailable. Open the site over HTTPS or upload an audio file.")
+      onError(t.errors.micUnavailableHttps)
       return
     }
 
@@ -83,13 +84,13 @@ export function useRecorder(onStop: (blob: Blob, seconds: number) => void, onErr
         setRecording(false)
         setLevel(0)
         if (blob.size) onStop(blob, seconds)
-        else onError("The recording wasn't saved. Please try again.")
+        else onError(t.errors.recordingNotSaved)
       }
       recorder.onerror = () => {
         discarded = true
         cleanup()
         setRecording(false)
-        onError("The microphone was disconnected. Start a new recording to try again.")
+        onError(t.errors.micDisconnected)
       }
       recorder.start()
       startedAt = performance.now()
@@ -103,7 +104,7 @@ export function useRecorder(onStop: (blob: Blob, seconds: number) => void, onErr
       else stream?.getTracks().forEach((track) => track.stop())
       if (!mounted.current) return
       const denied = error instanceof DOMException && error.name === "NotAllowedError"
-      onError(denied ? { kind: "microphone-permission-denied" } : "The microphone is unavailable. Check your connection or upload an audio file.")
+      onError(denied ? { kind: "microphone-permission-denied" } : t.errors.micUnavailable)
     } finally {
       if (mounted.current) setRequesting(false)
     }

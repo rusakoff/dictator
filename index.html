@@ -6,11 +6,25 @@
     <title>Free Speech to Text Online in Your Browser | Dictator.bot</title>
     <meta name="description" content="Transcribe speech in 12 languages for free. Record or open an MP3, WAV or M4A file, edit the text and save a TXT file. Your audio stays on your device." />
     <link rel="canonical" href="https://dictator.bot/" />
+    <link rel="alternate" hreflang="en" href="https://dictator.bot/" />
+    <link rel="alternate" hreflang="ru" href="https://dictator.bot/ru/" />
+    <link rel="alternate" hreflang="x-default" href="https://dictator.bot/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dictator.bot" />
     <meta property="og:title" content="Free Speech to Text Online in Your Browser | Dictator.bot" />
     <meta property="og:description" content="Record or open an audio file, compare local speech models and save an editable transcript. Your audio stays on your device." />
     <meta property="og:url" content="https://dictator.bot/" />
+    <meta property="og:image" content="https://dictator.bot/og-home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dictator.bot — You Speak. Dictator Writes." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Speech to Text Online in Your Browser | Dictator.bot" />
+    <meta name="twitter:description" content="Record or open an audio file, compare local speech models and save an editable transcript. Your audio stays on your device." />
+    <meta name="twitter:image" content="https://dictator.bot/og-home.png" />
+    <meta name="twitter:image:alt" content="Dictator.bot — You Speak. Dictator Writes." />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -21,7 +35,7 @@
             "url": "https://dictator.bot/",
             "name": "Dictator.bot",
             "alternateName": "Dictator",
-            "inLanguage": "en"
+            "inLanguage": ["en", "ru"]
           },
           {
             "@type": "WebApplication",
@@ -32,7 +46,50 @@
             "applicationCategory": "ProductivityApplication",
             "browserRequirements": "Requires JavaScript and WebAssembly",
             "isAccessibleForFree": true,
-            "license": "https://dictator.bot/LICENSE.txt"
+            "license": "https://dictator.bot/LICENSE.txt",
+            "inLanguage": "en",
+            "sameAs": ["https://github.com/rusakoff/dictator"],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "featureList": [
+              "Record audio in the browser",
+              "Open MP3, WAV, M4A, OGG, WebM, FLAC and AAC files (browser codec support required)",
+              "On-device transcription with local speech models",
+              "Compare multiple models on the same recording",
+              "Edit, copy and export transcripts as TXT"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://dictator.bot/#faq",
+            "isPartOf": { "@id": "https://dictator.bot/#website" },
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Dictator.bot free?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every feature is free to use, there is no account, and the MIT-licensed source code is on GitHub." }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my audio processed?",
+                "acceptedAnswer": { "@type": "Answer", "text": "In your browser. On first use the browser downloads the selected model and the WebAssembly runtime it needs; your audio and transcript text are not uploaded. If you allow analytics, Google Analytics receives page visits and feature events, not recordings or transcript text. Transcripts are saved in browser storage; audio for replay is kept only in this tab." }
+              },
+              {
+                "@type": "Question",
+                "name": "What files and limits are supported?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Record up to 10 minutes at a time or open an audio file up to 10 minutes long and 64 MB in size. You can choose MP3, WAV, M4A, OGG, WebM, FLAC and AAC files; whether a file opens depends on your browser's audio codecs." }
+              },
+              {
+                "@type": "Question",
+                "name": "Which languages and models are available?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Whisper Tiny and Base support 12 spoken languages with automatic detection. There are separate models for English, French and Ukrainian, and GigaAM v4 covers Russian and English. The model picker shows each model's languages and download size." }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it work offline?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Transcription runs locally once the model and runtime files are available. The browser can reuse cached files on later visits when storage is available, but loading the website itself still needs a connection." }
+              }
+            ]
           }
         ]
       }
@@ -54,7 +111,12 @@
           </a>
           <nav class="site-nav" aria-label="Main navigation">
             <a class="how-link" href="#how-it-works">How it works</a>
-            <a href="/blog/">Blog</a>
+            <a class="language-link" href="/ru/" hreflang="ru" lang="ru">RU</a>
+            <a class="nav-blog" href="/blog/">Blog</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+              <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+              <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            </button>
             <a class="studio-link" href="/studio/">
               Open Studio
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
@@ -87,6 +149,7 @@
           <p class="instructions-summary">Dictator.bot turns speech into editable text on your phone or computer. Record up to 10 minutes at a time or open an audio file up to 10 minutes long and 64 MB in size.</p>
           <ul class="dictation-facts" aria-label="Dictation features">
             <li>No installation</li>
+            <li>9 local models</li>
             <li>12 spoken languages</li>
             <li>No account needed</li>
           </ul>
@@ -122,6 +185,79 @@
           </ol>
         </section>
 
+        <section class="site-container use-cases" id="use-cases" aria-labelledby="use-cases-title">
+          <h2 id="use-cases-title">What you can transcribe</h2>
+          <p class="use-cases-summary">Start with a quick voice note or an interview. These guides show how to prepare a recording (split a recording longer than 10 minutes first) and what to do with the finished transcript.</p>
+          <ul class="use-case-list">
+            <li>
+              <a href="/blog/transcribe-iphone-voice-memos/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
+                </span>
+                <h3>Voice notes and memos</h3>
+                <p>Export a memo from iPhone Voice Memos and turn it into editable text.</p>
+                <span class="use-case-link">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="/blog/label-speakers-in-a-transcript/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 11h8M8 15h5"/></svg>
+                </span>
+                <h3>Interviews and research</h3>
+                <p>Check a transcript against the recording and label speakers before you quote or publish.</p>
+                <span class="use-case-link">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="/blog/turn-transcript-into-meeting-minutes/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3M13 15h3"/></svg>
+                </span>
+                <h3>Meetings and calls</h3>
+                <p>Turn an exported Zoom or Teams transcript into a concise record of decisions, owners and dates.</p>
+                <span class="use-case-link">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="/blog/turn-transcript-into-captions/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M14 15h3M7 11h2M11 11h6"/></svg>
+                </span>
+                <h3>Captions and subtitles</h3>
+                <p>Convert a finished transcript into SRT or WebVTT captions for your video.</p>
+                <span class="use-case-link">Read the guide <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="site-container faq" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Is Dictator.bot free?</summary>
+              <p>Yes. Every feature is free to use, there is no account, and the MIT-licensed source code is on GitHub.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where is my audio processed?</summary>
+              <p>In your browser. On first use the browser downloads the selected model and the WebAssembly runtime it needs; your audio and transcript text are not uploaded. If you allow analytics, Google Analytics receives page visits and feature events, not recordings or transcript text. Transcripts are saved in browser storage; audio for replay is kept only in this tab.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What files and limits are supported?</summary>
+              <p>Record up to 10 minutes at a time or open an audio file up to 10 minutes long and 64 MB in size. You can choose MP3, WAV, M4A, OGG, WebM, FLAC and AAC files; whether a file opens depends on your browser's audio codecs.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Which languages and models are available?</summary>
+              <p>Whisper Tiny and Base support 12 spoken languages with automatic detection. There are separate models for English, French and Ukrainian, and GigaAM v4 covers Russian and English. The model picker shows each model's languages and download size.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does it work offline?</summary>
+              <p>Transcription runs locally once the model and runtime files are available. The browser can reuse cached files on later visits when storage is available, but loading the website itself still needs a connection.</p>
+            </details>
+          </div>
+        </section>
+
         <section class="site-container project-info" id="open-source" aria-labelledby="open-source-title">
           <div>
             <h2 id="open-source-title">Free &amp; open source</h2>
@@ -140,7 +276,8 @@
           </div>
           <div id="on-device">
             <h2>Runs on your device</h2>
-            <p>On first use, your browser downloads the selected model from Hugging Face and caches it for reuse when browser storage is available. Transcription runs in your browser, and your audio and transcripts stay on your device.</p>
+            <p>On first use, your browser downloads the selected model from Hugging Face and the WebAssembly runtime it needs (model files are cached when browser storage is available). Transcription runs in a browser worker; your audio and transcript text stay on this device and are not uploaded.</p>
+            <p>If you allow analytics, Google Analytics receives page visits and feature events, not recordings or transcript text. Transcripts and edits are saved in browser storage; replay audio is kept only in this tab, where you can also copy the text or download a TXT file.</p>
             <nav class="project-links" aria-label="Transcription guides">
               <a href="/blog/on-device-transcription/">Where your audio and text are stored</a>
               <a href="/blog/transcribe-long-audio/">How to split a longer recording</a>

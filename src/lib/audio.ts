@@ -1,13 +1,41 @@
+import { t } from "./i18n"
+
 export const MAX_SECONDS = 600
 export const MAX_BYTES = 64 * 1024 * 1024
 export const SAMPLE_RATE = 16_000
 
 export function audioFileError(file: File) {
   if ((!file.type.startsWith("audio/") && !/\.(mp3|wav|m4a|webm|ogg|flac|aac)$/i.test(file.name)) || !file.size) {
-    return "Choose a non-empty audio file."
+    return t.errors.invalidFile
   }
-  if (file.size > MAX_BYTES) return "The file is larger than 64 MB."
+  if (file.size > MAX_BYTES) return t.errors.fileTooLarge
   return ""
+}
+
+export function audioDurationError(seconds: number | undefined) {
+  return seconds !== undefined && seconds > MAX_SECONDS + 0.2 ? t.errors.fileTooLong : ""
+}
+
+/** Read the duration from container metadata before attaching a file. Unknown durations return undefined. */
+export function audioDuration(blob: Blob): Promise<number | undefined> {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(blob)
+    const audio = new Audio()
+    let settled = false
+    const finish = (seconds: number | undefined) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      audio.removeAttribute("src")
+      URL.revokeObjectURL(url)
+      resolve(seconds)
+    }
+    const timer = setTimeout(() => finish(undefined), 4000)
+    audio.preload = "metadata"
+    audio.onloadedmetadata = () => finish(Number.isFinite(audio.duration) ? audio.duration : undefined)
+    audio.onerror = () => finish(undefined)
+    audio.src = url
+  })
 }
 
 export async function decodeAudio(blob: Blob) {
@@ -16,12 +44,12 @@ export async function decodeAudio(blob: Blob) {
   try {
     audio = await context.decodeAudioData(await blob.arrayBuffer())
   } catch {
-    throw new Error("Your browser couldn't open this audio file. Try MP3, WAV, or M4A.")
+    throw new Error(t.errors.openAudio)
   } finally {
     await context.close()
   }
   if (audio.duration > MAX_SECONDS + 0.2) {
-    throw new Error("Choose an audio file that's 10 minutes or shorter.")
+    throw new Error(t.errors.fileTooLong)
   }
 
   const length = Math.max(1, Math.ceil(audio.duration * SAMPLE_RATE))

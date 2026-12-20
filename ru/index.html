@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Бесплатная расшифровка речи в браузере без регистрации | Dictator.bot</title>
+    <meta name="description" content="Переведите аудио в текст бесплатно: запишите голос или откройте MP3, WAV или M4A, отредактируйте текст и сохраните TXT. Аудио остаётся на вашем устройстве." />
+    <link rel="canonical" href="https://dictator.bot/ru/" />
+    <link rel="alternate" hreflang="ru" href="https://dictator.bot/ru/" />
+    <link rel="alternate" hreflang="en" href="https://dictator.bot/" />
+    <link rel="alternate" hreflang="x-default" href="https://dictator.bot/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dictator.bot" />
+    <meta property="og:title" content="Бесплатная расшифровка речи в браузере без регистрации | Dictator.bot" />
+    <meta property="og:description" content="Переведите аудио в текст бесплатно: запишите голос или откройте MP3, WAV или M4A, отредактируйте текст и сохраните TXT. Аудио остаётся на вашем устройстве." />
+    <meta property="og:url" content="https://dictator.bot/ru/" />
+    <meta property="og:image" content="https://dictator.bot/og-home-ru.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dictator.bot — Вы говорите. Dictator пишет." />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Бесплатная расшифровка речи в браузере без регистрации | Dictator.bot" />
+    <meta name="twitter:description" content="Переведите аудио в текст бесплатно: запишите голос или откройте MP3, WAV или M4A, отредактируйте текст и сохраните TXT. Аудио остаётся на вашем устройстве." />
+    <meta name="twitter:image" content="https://dictator.bot/og-home-ru.png" />
+    <meta name="twitter:image:alt" content="Dictator.bot — Вы говорите. Dictator пишет." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://dictator.bot/#website",
+            "url": "https://dictator.bot/",
+            "name": "Dictator.bot",
+            "alternateName": "Dictator",
+            "inLanguage": ["en", "ru"]
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Dictator.bot",
+            "url": "https://dictator.bot/ru/",
+            "isPartOf": { "@id": "https://dictator.bot/#website" },
+            "description": "Бесплатный сервис с открытым исходным кодом для расшифровки речи в браузере. Запишите голос или откройте аудиофайл, сравните модели и сохраните текст в формате TXT.",
+            "applicationCategory": "ProductivityApplication",
+            "browserRequirements": "Requires JavaScript and WebAssembly",
+            "isAccessibleForFree": true,
+            "license": "https://dictator.bot/LICENSE.txt",
+            "inLanguage": "ru",
+            "sameAs": ["https://github.com/rusakoff/dictator"],
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "featureList": [
+              "Запись аудио в браузере",
+              "Открытие файлов MP3, WAV, M4A, OGG, WebM, FLAC и AAC (если браузер поддерживает кодек)",
+              "Распознавание речи на устройстве с помощью локальных моделей",
+              "Сравнение нескольких моделей на одной записи",
+              "Редактирование, копирование и экспорт расшифровок в формате TXT"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://dictator.bot/ru/#faq",
+            "isPartOf": { "@id": "https://dictator.bot/#website" },
+            "inLanguage": "ru",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Dictator.bot бесплатный?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Да. Все функции бесплатны, регистрация не нужна, а исходный код под лицензией MIT опубликован на GitHub." }
+              },
+              {
+                "@type": "Question",
+                "name": "Где обрабатывается моё аудио?",
+                "acceptedAnswer": { "@type": "Answer", "text": "В вашем браузере. При первом использовании браузер скачивает выбранную модель и необходимую среду WebAssembly; аудио и текст расшифровки никуда не загружаются. Если вы разрешите аналитику, Google Analytics получает посещения страниц и события функций, но не записи и не текст расшифровок. Расшифровки сохраняются в хранилище браузера, а аудио для прослушивания хранится только в этой вкладке." }
+              },
+              {
+                "@type": "Question",
+                "name": "Какие форматы поддерживаются и какие есть ограничения?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Можно записать до 10 минут или открыть аудиофайл длительностью до 10 минут и размером до 64 МБ. Можно выбрать файлы MP3, WAV, M4A, OGG, WebM, FLAC и AAC; откроется ли файл, зависит от поддержки аудиокодеков браузером." }
+              },
+              {
+                "@type": "Question",
+                "name": "Какие языки и модели доступны?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Whisper Tiny и Base поддерживают 12 языков с автоматическим определением. Есть отдельные модели для английского, французского и украинского, а GigaAM v4 работает с русским и английским. В выборе модели указаны её языки и размер загрузки." }
+              },
+              {
+                "@type": "Question",
+                "name": "Работает ли сервис офлайн?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Расшифровка выполняется локально, когда файлы модели и среды выполнения доступны. Браузер может использовать сохранённые файлы при следующих визитах, если доступно хранилище, но для загрузки самого сайта всё равно нужен интернет." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <meta name="theme-color" content="#141414" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <link rel="stylesheet" href="/src/theme.css" />
+    <link rel="stylesheet" href="/src/brand.css" />
+    <link rel="stylesheet" href="/src/landing.css" />
+  </head>
+  <body>
+    <div id="site-home" class="site-home">
+      <a class="skip-link" href="#main">Перейти к содержанию</a>
+      <header class="site-header">
+        <div class="site-container header-inner">
+          <a class="brand site-brand" href="/ru/" aria-label="Главная страница Dictator">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>dictator</span>
+          </a>
+          <nav class="site-nav" aria-label="Основная навигация">
+            <a class="how-link" href="#how-it-works">Как это работает</a>
+            <a class="language-link" href="/" hreflang="en" lang="en">EN</a>
+            <a class="nav-blog" href="/blog/">Блог</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить на светлую тему">
+              <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+              <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+            </button>
+            <a class="studio-link" href="/studio/" hreflang="en">
+              Студия (EN)
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="site-container hero" aria-labelledby="hero-title">
+          <div>
+            <h1 id="hero-title">
+              <span>Вы говорите.</span>
+              <span>Dictator пишет.</span>
+            </h1>
+            <p class="hero-summary">Бесплатная расшифровка речи в вашем браузере. Аудио остаётся на вашем устройстве.</p>
+          </div>
+          <div class="hero-dictation">
+            <div id="home-composer" class="home-composer"></div>
+            <ul class="hero-facts" aria-label="О сервисе Dictator">
+              <li><a href="#open-source">Бесплатный сервис с открытым кодом</a></li>
+              <li><a href="#on-device">Как скачиваются модели</a></li>
+            </ul>
+          </div>
+          <noscript><p class="javascript-note">Чтобы начать диктовку, включите JavaScript.</p></noscript>
+        </section>
+
+        <section class="site-container instructions" id="how-it-works" aria-labelledby="instructions-title">
+          <h2 id="instructions-title">Как это работает</h2>
+          <p class="instructions-summary">Dictator.bot превращает речь в редактируемый текст на телефоне или компьютере. Запишите до 10 минут или откройте аудиофайл до 10 минут и 64 МБ.</p>
+          <ul class="dictation-facts" aria-label="Возможности диктовки">
+            <li>Без установки</li>
+            <li>9 локальных моделей</li>
+            <li>12 языков</li>
+            <li>Без аккаунта</li>
+          </ul>
+          <ol class="steps-list">
+            <li>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/>
+                </svg>
+              </div>
+              <h3>Запишите голос или откройте аудиофайл</h3>
+              <p>Запишите голос через микрофон или <a href="/blog/audio-file-to-text/">переведите в текст MP3, WAV или M4A</a>.</p>
+              <p>Для записи подойдёт <a href="/blog/transcribe-iphone-voice-memos/">диктофон iPhone</a> или <a href="/blog/transcribe-pixel-recorder-audio/">Google Pixel Recorder</a>.</p>
+            </li>
+            <li>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 10v4m4-7v10m5-15v20m5-15v10m4-7v4"/>
+                </svg>
+              </div>
+              <h3>Получите редактируемый текст</h3>
+              <p>Выберите язык записи. Можно <a href="/blog/whisper-tiny-vs-base/">сравнить Whisper Tiny и Base</a> на одной и той же записи.</p>
+            </li>
+            <li>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>
+                </svg>
+              </div>
+              <h3>Скопируйте или экспортируйте</h3>
+              <p><a href="/blog/edit-an-audio-transcript/">Проверьте текст по записи</a>, внесите правки и скопируйте текст или скачайте файл TXT.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="site-container use-cases" id="use-cases" aria-labelledby="use-cases-title">
+          <h2 id="use-cases-title">Что можно расшифровать</h2>
+          <p class="use-cases-summary">Начните с короткой голосовой заметки или интервью. В руководствах рассказано, как подготовить запись (если она длиннее 10 минут, сначала разделите её) и что делать с готовым текстом. Руководства пока доступны на английском языке.</p>
+          <ul class="use-case-list">
+            <li>
+              <a href="/blog/transcribe-iphone-voice-memos/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg>
+                </span>
+                <h3>Голосовые заметки</h3>
+                <p>Экспортируйте запись из iPhone Voice Memos и превратите её в редактируемый текст.</p>
+                <span class="use-case-link">Читать руководство <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="/blog/label-speakers-in-a-transcript/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/><path d="M8 11h8M8 15h5"/></svg>
+                </span>
+                <h3>Интервью и исследования</h3>
+                <p>Проверьте текст по записи и отметьте говорящих, прежде чем цитировать или публиковать.</p>
+                <span class="use-case-link">Читать руководство <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="/blog/turn-transcript-into-meeting-minutes/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h3M13 15h3"/></svg>
+                </span>
+                <h3>Встречи и звонки</h3>
+                <p>Превратите готовый текст записи Zoom или Teams в короткую сводку решений, ответственных и сроков.</p>
+                <span class="use-case-link">Читать руководство <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a href="/blog/turn-transcript-into-captions/">
+                <span class="use-case-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 15h4M14 15h3M7 11h2M11 11h6"/></svg>
+                </span>
+                <h3>Субтитры для видео</h3>
+                <p>Сделайте из готового текста субтитры SRT или WebVTT для видео.</p>
+                <span class="use-case-link">Читать руководство <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="site-container faq" id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Вопросы</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Dictator.bot бесплатный?</summary>
+              <p>Да. Все функции бесплатны, регистрация не нужна, а исходный код под лицензией MIT опубликован на GitHub.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Где обрабатывается моё аудио?</summary>
+              <p>В вашем браузере. При первом использовании браузер скачивает выбранную модель и необходимую среду WebAssembly; аудио и текст расшифровки никуда не загружаются. Если вы разрешите аналитику, Google Analytics получает посещения страниц и события функций, но не записи и не текст расшифровок. Расшифровки сохраняются в хранилище браузера, а аудио для прослушивания хранится только в этой вкладке.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Какие форматы поддерживаются и какие есть ограничения?</summary>
+              <p>Можно записать до 10 минут или открыть аудиофайл длительностью до 10 минут и размером до 64 МБ. Можно выбрать файлы MP3, WAV, M4A, OGG, WebM, FLAC и AAC; откроется ли файл, зависит от поддержки аудиокодеков браузером.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Какие языки и модели доступны?</summary>
+              <p>Whisper Tiny и Base поддерживают 12 языков с автоматическим определением. Есть отдельные модели для английского, французского и украинского, а GigaAM v4 работает с русским и английским. В выборе модели указаны её языки и размер загрузки.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Работает ли сервис офлайн?</summary>
+              <p>Расшифровка выполняется локально, когда файлы модели и среды выполнения доступны. Браузер может использовать сохранённые файлы при следующих визитах, если доступно хранилище, но для загрузки самого сайта всё равно нужен интернет.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="site-container project-info" id="open-source" aria-labelledby="open-source-title">
+          <div>
+            <h2 id="open-source-title">Бесплатный сервис с открытым кодом</h2>
+            <p>Каждая функция бесплатна. Исходный код под лицензией MIT доступен на GitHub — его можно изучить, доработать или запустить Dictator самостоятельно.</p>
+            <nav class="project-links" aria-label="Ссылки на проект">
+              <a class="github-link" href="https://github.com/rusakoff/dictator">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+                </svg>
+                GitHub
+              </a>
+              <a href="/LICENSE.txt" rel="license">Лицензия MIT</a>
+              <a href="https://github.com/rusakoff/dictator#run-locally">Запуск локально</a>
+              <a href="https://github.com/rusakoff/dictator/issues">Сообщить о проблеме</a>
+            </nav>
+          </div>
+          <div id="on-device">
+            <h2>Работает на вашем устройстве</h2>
+            <p>При первом использовании браузер скачивает выбранную модель с Hugging Face и необходимую среду WebAssembly (файлы модели кешируются, если доступно хранилище). Расшифровка идёт в браузере: аудио и текст остаются на вашем устройстве и никуда не загружаются.</p>
+            <p>Если вы разрешите аналитику, Google Analytics получает посещения страниц и события функций, но не записи и не текст расшифровок. Расшифровки и правки сохраняются в хранилище браузера, а аудио для прослушивания хранится только в этой вкладке; текст можно скопировать или скачать как файл TXT.</p>
+            <nav class="project-links" aria-label="Руководства по расшифровке">
+              <a href="/blog/on-device-transcription/">Где хранятся аудио и текст</a>
+              <a href="/blog/transcribe-long-audio/">Как разделить длинную запись</a>
+            </nav>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-container">
+          <small>© 2026 Dictator.bot. Независимый сервис диктовки и расшифровки речи на базе ИИ. Не связан с Telegram Messenger Inc. или другими сторонними платформами.</small>
+          <small><button type="button" data-analytics-settings>Настройки аналитики</button></small>
+        </div>
+      </footer>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/analytics.ts"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

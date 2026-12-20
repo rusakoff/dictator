@@ -1,12 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { Button, Modal } from "@heroui/react"
-import { AudioLines, Cpu, Mic } from "lucide-react"
 import { ChatComposer, type AudioClip } from "@/components/chat-composer"
-import { ChatTurn, type Attempt, type Turn } from "@/components/chat-turn"
-import { DeskShell } from "@/components/desk-shell"
+import type { Attempt, Turn } from "@/components/chat-turn"
 import { trackAnalytics } from "@/lib/analytics"
-import { audioFileError, MAX_BYTES } from "@/lib/audio"
+import { audioDuration, audioDurationError, audioFileError, MAX_BYTES } from "@/lib/audio"
+import { t } from "@/lib/i18n"
 import type { SpeechLanguage } from "@/lib/languages"
 import type { ModelId } from "@/lib/models"
 import { chatFor, persistRecords, readRecords, summarizeChats, type VoiceRecord } from "@/lib/records"
@@ -14,6 +12,19 @@ import { TranscriptionClient } from "@/lib/transcription-client"
 import { useRecorder, type RecorderError } from "@/lib/use-recorder"
 
 type Props = { home?: { site: HTMLElement; composerSlot: HTMLElement } }
+type StudioComponent = (typeof import("@/components/studio-chat"))["default"]
+
+function failureReason(message: string) {
+  if (message === t.errors.fileTooLong) return "file_too_long"
+  if (message === t.errors.fileTooLarge) return "file_too_large"
+  if (message === t.errors.openAudio || message === t.errors.couldNotOpenAudio) return "file_open"
+  if (message === t.errors.noSpeech) return "no_speech"
+  if (message === t.errors.unavailable) return "browser_unsupported"
+  if (message === t.errors.engineBusy) return "engine_busy"
+  if (message === t.errors.workerModelLoad) return "model_load"
+  if (message === t.errors.workerTranscribe || message === t.errors.workerTranscribeAuto) return "processing"
+  return "other"
+}
 
 export default function App({ home }: Props) {
   const [records, setRecords] = useState(readRecords)
@@ -28,28 +39,29 @@ export default function App({ home }: Props) {
   const [loadedModel, setLoadedModel] = useState<ModelId>()
   const [preload, setPreload] = useState<{ model: ModelId; progress?: number }>()
   const [preloadError, setPreloadError] = useState<{ model: ModelId; message: string }>()
-  const [helpOpen, setHelpOpen] = useState(false)
-  const [toDelete, setToDelete] = useState<VoiceRecord | null>(null)
+  const [sampleLoading, setSampleLoading] = useState(false)
+  const [arming, setArming] = useState(false)
+  const [StudioChat, setStudioChat] = useState<StudioComponent | null>(null)
+  const [studioFailed, setStudioFailed] = useState(false)
   const [client] = useState(() => new TranscriptionClient(setLoadedModel))
   const pending = useRef<Attempt | null>(null)
   const preloadTask = useRef<Promise<void> | null>(null)
-  const stream = useRef<HTMLDivElement>(null)
   const launch = useRef<{ bounds?: DOMRect; restoreFocus: boolean } | null>(null)
   const lastSaved = useRef(records)
+  const probe = useRef(0)
+  const studioRef = useRef<StudioComponent | null>(null)
+  const studioTask = useRef<Promise<boolean> | null>(null)
 
   const busy = attempts.some((attempt) => attempt.status !== "failed")
   const recorder = useRecorder((blob, seconds) => {
-    void submit({ blob, seconds, name: "Voice recording" })
+    void submit({ blob, seconds, name: t.app.voiceRecordingName })
   }, setError)
-  const navigationDisabled = recorder.recording || recorder.requesting
+  const navigationDisabled = recorder.recording || recorder.requesting || arming
   const attachment = attachments[chatId]
   const allTurns: Turn[] = [...records, ...attempts]
   const draftChats = Object.entries(attachments).map(([id, clip]) => ({ chatId: id, date: clip.date, title: clip.name }))
   const chats = summarizeChats([...allTurns, ...draftChats])
   const turns = allTurns.filter((turn) => chatFor(turn) === chatId).sort((a, b) => a.date - b.date)
-  const lastTurn = turns.at(-1)
-  const lastStatus = lastTurn && "status" in lastTurn ? lastTurn.status : "done"
-  const previousView = useRef<{ id: string; last?: string } | null>(null)
 
   useEffect(() => {
     if (lastSaved.current === records) return
@@ -57,58 +69,66 @@ export default function App({ home }: Props) {
       persistRecords(records)
       lastSaved.current = records
     }
-    catch { setError("Your browser couldn't save your chats. Download any transcripts you want to keep.") }
+    catch { setError(t.errors.saveChats) }
   }, [records])
 
   useEffect(() => () => {
+    probe.current += 1
     pending.current = null
     preloadTask.current = null
     client.close()
   }, [client])
 
+  const ensureStudio = useCallback(() => {
+    if (studioRef.current) return Promise.resolve(true)
+    setStudioFailed(false)
+    if (!studioTask.current) {
+      studioTask.current = import("@/components/studio-chat")
+        .then((module) => {
+          studioRef.current = module.default
+          setStudioChat(() => module.default)
+          return true
+        })
+        .catch(() => {
+          launch.current = null
+          setStudioFailed(true)
+          return false
+        })
+        .finally(() => { studioTask.current = null })
+    }
+    return studioTask.current
+  }, [])
+
   useLayoutEffect(() => {
     if (!home || !chatOpen) return
     home.site.hidden = true
     window.scrollTo({ top: 0, behavior: "instant" })
-    const composer = document.querySelector<HTMLElement>(".chat-surface .chat-composer")
-    const transition = launch.current
-    launch.current = null
-    let animation: Animation | undefined
-    if (transition?.bounds && composer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const target = composer.getBoundingClientRect()
-      const dx = transition.bounds.left - target.left
-      const dy = transition.bounds.top - target.top
-      animation = composer.animate?.(
-        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
-        { duration: 230, easing: "cubic-bezier(.2,.8,.2,1)" },
-      )
-    }
-    if (transition?.restoreFocus) {
-      const action = composer?.querySelector<HTMLButtonElement>(".send-button")
-      const target = action && !action.disabled ? action : stream.current
-      target?.focus({ preventScroll: true })
-    }
-    return () => {
-      animation?.cancel()
-      home.site.hidden = false
-    }
+    return () => { home.site.hidden = false }
   }, [chatOpen, home])
 
-  useLayoutEffect(() => {
-    const pane = stream.current
-    if (!pane) return
-    const changed = previousView.current?.id !== chatId || previousView.current?.last !== lastTurn?.id
-    const nearEnd = pane.scrollHeight - pane.scrollTop - pane.clientHeight < 120
-    if (changed || nearEnd) pane.scrollTop = pane.scrollHeight
-    previousView.current = { id: chatId, last: lastTurn?.id }
-  }, [chatOpen, chatId, lastTurn?.id, lastStatus])
+  useEffect(() => {
+    if (!home || chatOpen) return
+    const prefetch = () => { void ensureStudio() }
+    const slot = home.composerSlot
+    slot.addEventListener("pointerenter", prefetch, { once: true })
+    slot.addEventListener("focusin", prefetch, { once: true })
+    return () => {
+      slot.removeEventListener("pointerenter", prefetch)
+      slot.removeEventListener("focusin", prefetch)
+    }
+  }, [chatOpen, ensureStudio, home])
 
-  function enterChat() {
+  useEffect(() => {
+    if ((!home || chatOpen) && !StudioChat) void ensureStudio()
+  }, [chatOpen, ensureStudio, home, StudioChat])
+
+  function enterChat(restoreFocus = home ? home.composerSlot.contains(document.activeElement) : false) {
     if (!home || chatOpen) return
     launch.current = {
       bounds: home.composerSlot.querySelector(".chat-composer")?.getBoundingClientRect(),
-      restoreFocus: home.composerSlot.contains(document.activeElement),
+      restoreFocus,
     }
+    void ensureStudio()
     setChatOpen(true)
   }
 
@@ -120,8 +140,10 @@ export default function App({ home }: Props) {
   }
 
   function failAttempt(message: string) {
+    const job = pending.current
     updateAttempt({ status: "failed", error: message })
     pending.current = null
+    trackAnalytics("transcription_failed", { reason: failureReason(message), model: job?.model ?? "unknown" })
   }
 
   async function preloadModel() {
@@ -136,7 +158,7 @@ export default function App({ home }: Props) {
       await task
     } catch (failure) {
       if (preloadTask.current === task) {
-        const message = failure instanceof Error ? failure.message : "Couldn't load the model. Try again."
+        const message = failure instanceof Error ? failure.message : t.errors.modelStart
         setPreloadError({ model, message })
       }
     } finally {
@@ -145,6 +167,23 @@ export default function App({ home }: Props) {
         setPreload(undefined)
       }
     }
+  }
+
+  async function startRecording() {
+    if (pending.current || sampleLoading || arming || recorder.recording || recorder.requesting) return
+    const restoreFocus = home ? home.composerSlot.contains(document.activeElement) : false
+    probe.current += 1
+    setError("")
+    setArming(true)
+    const ready = await ensureStudio()
+    setArming(false)
+    if (!ready) {
+      setError(t.app.workspaceLoadError)
+      return
+    }
+    enterChat(restoreFocus)
+    const started = await recorder.start()
+    if (started) trackAnalytics("recording_started")
   }
 
   async function submit(clip: AudioClip, options: { retry?: Attempt; model?: ModelId; language?: SpeechLanguage } = {}) {
@@ -162,7 +201,7 @@ export default function App({ home }: Props) {
     setError("")
     pending.current = job
     setAttempts((items) => retry ? items.map((item) => item.id === retry.id ? job : item) : [...items, job])
-    trackAnalytics("transcription_started")
+    trackAnalytics("transcription_started", { model: jobModel })
     try {
       // Recording and attachments can proceed during preload, but the worker runs one request at a time.
       if (preloadTask.current) {
@@ -185,26 +224,38 @@ export default function App({ home }: Props) {
       setReplay((items) => retainAudio(items, id, clip.blob))
       setRecords((items) => [record, ...items])
       setAttempts((items) => items.filter((item) => item.id !== id))
-      trackAnalytics("transcription_completed")
+      trackAnalytics("transcription_completed", { model: jobModel })
     } catch (failure) {
       if (pending.current?.id !== job.id) return
-      failAttempt(failure instanceof Error && failure.name === "Error" ? failure.message : "Couldn't open this audio file.")
+      failAttempt(failure instanceof Error && failure.name === "Error" ? failure.message : t.errors.couldNotOpenAudio)
     }
   }
 
-  function attach(file: File) {
-    if (pending.current || navigationDisabled) return
+  async function attach(file: File) {
+    if (pending.current || navigationDisabled || sampleLoading) return
+    const token = ++probe.current
     const error = audioFileError(file)
     if (error) {
       setError(error)
       return
     }
     setError("")
-    setAttachments((items) => ({ ...items, [chatId]: { name: file.name, blob: file, date: Date.now() } }))
+    const seconds = await audioDuration(file)
+    if (token !== probe.current || pending.current) return
+    const durationError = audioDurationError(seconds)
+    if (durationError) {
+      setError(durationError)
+      return
+    }
+    setAttachments((items) => ({
+      ...items,
+      [chatId]: { name: file.name, blob: file, date: Date.now(), ...(seconds !== undefined ? { seconds } : {}) },
+    }))
     trackAnalytics("audio_file_added")
   }
 
   function clearAttachment() {
+    probe.current += 1
     setAttachments((items) => {
       const next = { ...items }
       delete next[chatId]
@@ -212,106 +263,90 @@ export default function App({ home }: Props) {
     })
   }
 
+  async function useSample() {
+    if (sampleLoading || pending.current || navigationDisabled || attachment) return
+    const restoreFocus = home ? home.composerSlot.contains(document.activeElement) : false
+    probe.current += 1
+    setSampleLoading(true)
+    setError("")
+    trackAnalytics("sample_clicked")
+    try {
+      const response = await fetch("/sample-note.wav")
+      if (!response.ok) throw new Error("sample")
+      const blob = await response.blob()
+      enterChat(restoreFocus)
+      setSampleLoading(false)
+      void submit({ blob, name: t.app.sampleName })
+    } catch {
+      setSampleLoading(false)
+      setError(t.errors.sampleLoad)
+    }
+  }
+
   function openChat(id: string) {
+    probe.current += 1
     setChatId(id)
     setError("")
   }
 
-  function removeRecord() {
-    if (!toDelete) return
-    setRecords((items) => items.filter((item) => item.id !== toDelete.id))
+  function deleteRecord(id: string) {
+    setRecords((items) => items.filter((item) => item.id !== id))
     setReplay((items) => {
       const next = { ...items }
-      delete next[toDelete.id]
+      delete next[id]
       return next
     })
-    setToDelete(null)
   }
 
   const composer = (
-    <ChatComposer model={model} onModel={setModel} language={language} onLanguage={setLanguage}
-      attachment={attachment} onFile={attach} onClear={clearAttachment}
-      modelReady={loadedModel === model} preload={preload} onPreload={() => void preloadModel()}
+    <ChatComposer model={model}
+      onModel={(next) => {
+        setModel(next)
+        if (next !== model) trackAnalytics("model_selected", { model: next })
+      }}
+      language={language} onLanguage={setLanguage}
+      attachment={attachment} onFile={(file) => void attach(file)} onClear={clearAttachment}
+      modelReady={loadedModel === model} preload={preload}
+      onPreload={() => { trackAnalytics("preload_clicked", { model }); void preloadModel() }}
       preloadError={preloadError?.model === model && loadedModel !== model ? preloadError.message : undefined}
+      onSample={() => void useSample()} sampleLoading={sampleLoading}
       onRecord={() => {
         if (recorder.recording) recorder.stop()
-        else if (!pending.current) {
-          setError("")
-          enterChat()
-          void recorder.start().then((started) => {
-            if (started) trackAnalytics("recording_started")
-          })
-        }
+        else void startRecording()
       }}
       onSend={() => {
-        if (!attachment || pending.current) return
+        if (!attachment || pending.current || sampleLoading || arming) return
         enterChat()
         clearAttachment()
         void submit(attachment)
       }}
-      recording={recorder.recording} requesting={recorder.requesting} elapsed={recorder.elapsed} level={recorder.level} busy={busy} error={error} />
+      recording={recorder.recording} requesting={recorder.requesting || arming} elapsed={recorder.elapsed} level={recorder.level} busy={busy} error={error} />
   )
 
   if (!chatOpen && home) return createPortal(composer, home.composerSlot)
 
-  return (
-    <>
-      <DeskShell chats={chats} activeId={chatId} navigationDisabled={navigationDisabled}
-        onNewChat={() => openChat(crypto.randomUUID())} onOpenChat={openChat} onHelp={() => setHelpOpen(true)}>
-        <header className="conversation-bar">
-          <div className="conversation-title" dir="auto">{chats.find((chat) => chat.id === chatId)?.title ?? "New chat"}</div>
-        </header>
-        <div className="chat-stream" ref={stream} tabIndex={0} aria-label="Conversation">
-          {turns.length ? (
-            <section className="chat-history" aria-label="Messages">
-              {turns.map((turn) => <ChatTurn key={turn.id} turn={turn} replay={replay[turn.id]} busy={busy || navigationDisabled}
-                onCompare={(clip, target) => void submit(clip, { model: target, language: "auto" })}
-                onRetry={(attempt) => void submit(attempt.clip, { retry: attempt })}
-                onDismiss={(id) => setAttempts((items) => items.filter((item) => item.id !== id))}
-                onEdit={(id, text) => setRecords((items) => items.map((item) => item.id === id ? { ...item, text } : item))}
-                onDelete={setToDelete} onNotice={setError} />)}
-            </section>
-          ) : (
-            <div className="chat-welcome">
-              <span className="welcome-icon" aria-hidden="true"><span className="brand-mark" /></span>
-              <h1>Transcribe audio</h1>
-              <p>Record your voice or attach an audio file.<br />Try different models on the same recording and compare the results.</p>
-            </div>
-          )}
-        </div>
-        {composer}
-      </DeskShell>
+  if (!StudioChat) {
+    return (
+      <div className="studio-loading" role="status">
+        {studioFailed ? (
+          <div className="studio-loading-error">
+            <p role="alert">{t.app.workspaceLoadError}</p>
+            <button type="button" className="studio-retry" onClick={() => { void ensureStudio() }}>{t.app.retry}</button>
+          </div>
+        ) : <span>{t.app.loadingWorkspace}</span>}
+      </div>
+    )
+  }
 
-      <Modal>
-        <Modal.Backdrop isOpen={helpOpen} onOpenChange={setHelpOpen}>
-          <Modal.Container size="sm" placement="center">
-            <Modal.Dialog>
-              <Modal.CloseTrigger aria-label="Close" />
-              <Modal.Header><Modal.Heading>How it works</Modal.Heading></Modal.Header>
-              <Modal.Body>
-                <ol className="help-steps">
-                  <li><Cpu />Choose a model and spoken language. The first use of each model downloads its weights.</li>
-                  <li><Mic />Record for up to 10 minutes or attach an audio file. Stopping a recording sends it for transcription.</li>
-                  <li><AudioLines />Read, edit, or export each transcript. Audio stays on your device.</li>
-                </ol>
-              </Modal.Body>
-              <Modal.Footer><Button slot="close">Got it</Button></Modal.Footer>
-            </Modal.Dialog>
-          </Modal.Container>
-        </Modal.Backdrop>
-      </Modal>
-      <Modal>
-        <Modal.Backdrop isOpen={toDelete !== null} onOpenChange={(open) => { if (!open) setToDelete(null) }}>
-          <Modal.Container size="sm" placement="center">
-            <Modal.Dialog>
-              <Modal.Header><Modal.Heading>Delete transcript?</Modal.Heading></Modal.Header>
-              <Modal.Body><p>This audio message and transcript will be removed from the chat.</p></Modal.Body>
-              <Modal.Footer><Button variant="outline" slot="close">Cancel</Button><Button variant="danger" onPress={removeRecord}>Delete</Button></Modal.Footer>
-            </Modal.Dialog>
-          </Modal.Container>
-        </Modal.Backdrop>
-      </Modal>
-    </>
+  return (
+    <StudioChat chats={chats} chatId={chatId} turns={turns} replay={replay} busy={busy}
+      navigationDisabled={navigationDisabled} composer={composer} launch={launch}
+      onNewChat={() => openChat(crypto.randomUUID())} onOpenChat={openChat}
+      onCompare={(clip, target) => void submit(clip, { model: target, language: "auto" })}
+      onRetry={(attempt) => void submit(attempt.clip, { retry: attempt })}
+      onDismiss={(id) => setAttempts((items) => items.filter((item) => item.id !== id))}
+      onEdit={(id, text) => setRecords((items) => items.map((item) => item.id === id ? { ...item, text } : item))}
+      onDelete={deleteRecord} onNotice={setError} />
   )
 }
 

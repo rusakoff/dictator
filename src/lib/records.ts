@@ -1,4 +1,5 @@
 import type { ModelId } from "./models"
+import { t } from "./i18n"
 
 export type VoiceRecord = {
   id: string
@@ -31,7 +32,7 @@ export function summarizeChats(items: ChatItem[]): ChatSummary[] {
     if (chat) {
       chat.updated = item.date
     } else {
-      const label = id === LEGACY_CHAT ? "Previous transcripts" : item.text?.trim().replace(/\s+/g, " ") || item.title
+      const label = id === LEGACY_CHAT ? t.records.previousTranscripts : item.text?.trim().replace(/\s+/g, " ") || item.title
       const title = Array.from(label).length > 46 ? Array.from(label).slice(0, 45).join("").trimEnd() + "…" : label
       chats.set(id, { id, title, updated: item.date })
     }

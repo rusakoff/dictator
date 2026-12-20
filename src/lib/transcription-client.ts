@@ -1,4 +1,5 @@
 import { decodeAudio, SAMPLE_RATE } from "./audio"
+import { getLocale, t } from "./i18n"
 import type { ModelId } from "./models"
 import type { TranscriptionRequest, WorkerRequest, WorkerResponse } from "./transcription"
 
@@ -31,20 +32,20 @@ export class TranscriptionClient {
 
   preload(model: ModelId, onProgress: PreloadJob["onProgress"]) {
     if (this.loadedModel === model) return Promise.resolve()
-    if (this.active) return Promise.reject(new Error("The transcription engine is already in use."))
+    if (this.active) return Promise.reject(new Error(t.errors.engineBusy))
 
     return new Promise<void>((resolve, reject) => {
       this.active = { type: "preload", model, onProgress, resolve, reject }
       try {
-        this.post({ type: "preload", model })
+        this.post({ type: "preload", model, locale: getLocale() })
       } catch {
-        this.fail(new Error("Couldn't start the model. Try again."))
+        this.fail(new Error(t.errors.modelStart))
       }
     })
   }
 
   transcribe(blob: Blob, options: Omit<TranscriptionRequest, "type" | "audio">, onProgress: TranscriptionJob["onProgress"]) {
-    if (this.active) return Promise.reject(new Error("The transcription engine is already in use."))
+    if (this.active) return Promise.reject(new Error(t.errors.engineBusy))
 
     return new Promise<TranscriptionResult>((resolve, reject) => {
       const job: TranscriptionJob = { type: "transcribe", model: options.model, seconds: 0, onProgress, resolve, reject }
@@ -57,7 +58,7 @@ export class TranscriptionClient {
     this.worker?.terminate()
     this.worker = undefined
     this.setLoadedModel(undefined)
-    this.fail(new DOMException("Transcription canceled.", "AbortError"))
+    this.fail(new DOMException(t.errors.transcriptionCanceled, "AbortError"))
   }
 
   private async send(job: TranscriptionJob, blob: Blob, options: Omit<TranscriptionRequest, "type" | "audio">) {
@@ -66,10 +67,10 @@ export class TranscriptionClient {
       if (this.active !== job) return
       job.seconds = audio.length / SAMPLE_RATE
       job.onProgress({ phase: "loading", seconds: job.seconds })
-      this.post({ type: "transcribe", ...options, audio }, [audio.buffer])
+      this.post({ type: "transcribe", ...options, audio, locale: getLocale() }, [audio.buffer])
     } catch (error) {
       if (this.active !== job) return
-      this.fail(error instanceof Error && error.name === "Error" ? error : new Error("Couldn't open this audio file."))
+      this.fail(error instanceof Error && error.name === "Error" ? error : new Error(t.errors.couldNotOpenAudio))
     }
   }
 
@@ -81,7 +82,7 @@ export class TranscriptionClient {
         this.worker?.terminate()
         this.worker = undefined
         this.setLoadedModel(undefined)
-        this.fail(new Error("Local transcription is unavailable in this browser."))
+        this.fail(new Error(t.errors.unavailable))
       }
     }
     this.worker.postMessage(request, transfer)
@@ -108,7 +109,7 @@ export class TranscriptionClient {
       case "result":
         if (job.type !== "transcribe") break
         if (!data.text) {
-          this.fail(new Error("No speech was recognized. Try a recording with clearer speech."))
+          this.fail(new Error(t.errors.noSpeech))
           break
         }
         this.active = undefined

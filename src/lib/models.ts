@@ -1,4 +1,5 @@
-import { speechLanguages, type SpeechLanguage } from "./languages"
+import { speechLanguageLabel, type SpeechLanguage } from "./languages"
+import { t } from "./i18n"
 
 type ModelDetails = { label: string; repository: string; weight: number; dtype?: "q4" }
 export type ModelDefinition = ModelDetails & (
@@ -69,6 +70,6 @@ export function isModelId(value: unknown): value is ModelId {
 }
 
 export function modelLanguageLabel(model: ModelDefinition) {
-  if (model.engine === "gigaam") return "Russian & English"
-  return model.language && speechLanguages[model.language]
+  if (model.engine === "gigaam") return t.languages.russianEnglish
+  return model.language && speechLanguageLabel(model.language)
 }

@@ -13,8 +13,14 @@ function flatten(tree) {
   return tree.flatMap((node) => typeof node === "string" ? [] : [node, ...flatten(node.content || [])])
 }
 const text = (node) => (node?.content || []).map((part) => typeof part === "string" ? part : text(part)).join("")
+async function pngSize(file) {
+  const buffer = await readFile(file)
+  assert.equal(buffer.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", `PNG signature in ${file}`)
+  return [buffer.readUInt32BE(16), buffer.readUInt32BE(20)]
+}
 const all = await files(root)
 const pages = new Map()
+const homeAlternates = new Map()
 for (const file of all.filter((file) => file.endsWith(".html"))) {
   const path = file.slice(root.length).replace(/index\.html$/, "")
   const nodes = flatten(parser(await readFile(file, "utf8")))
@@ -22,14 +28,14 @@ for (const file of all.filter((file) => file.endsWith(".html"))) {
 }
 const routes = [...pages.keys()].filter((path) => path.startsWith("/blog/"))
 assert(routes.length > 1, "Blog index and articles must be built")
-assert(pages.has("/") && pages.has("/studio/"), "Vite pages must survive the blog build")
+assert(pages.has("/") && pages.has("/ru/") && pages.has("/studio/"), "Vite pages must survive the blog build")
 const indexRoutes = routes.filter((path) => path === "/blog/" || /^\/blog\/page\/\d+\/$/.test(path))
 const articleRoutes = routes.filter((path) => !indexRoutes.includes(path))
 const sitemaps = all.filter((file) => file.endsWith("sitemap.xml"))
 assert.deepEqual(sitemaps, [`${root}/sitemap.xml`], "Exactly one sitemap")
 const sitemap = await readFile(sitemaps[0], "utf8")
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
-assert.deepEqual([...locations].sort(), ["/", ...routes].map((path) => origin + path).sort(), "Sitemap must contain every published route once and omit Studio")
+assert.deepEqual([...locations].sort(), ["/", "/ru/", ...routes].map((path) => origin + path).sort(), "Sitemap must contain every published route once and omit Studio")
 assert.equal(await readFile(`${root}/robots.txt`, "utf8"), "User-agent: *\nAllow: /\nSitemap: https://dictator.bot/sitemap.xml\n")
 
 let links = 0
@@ -97,14 +103,39 @@ for (const [path, { nodes }] of pages) {
   const schemaNodes = select("script", "type", "application/ld+json")
   assert.equal(schemaNodes.length, 1)
   const schema = JSON.parse(text(schemaNodes[0]))
-  if (path === "/") {
+  if (path === "/" || path === "/ru/") {
     const website = schema["@graph"].find((item) => item["@type"] === "WebSite")
     const app = schema["@graph"].find((item) => item["@type"] === "WebApplication")
-    assert.equal(website.url, origin + path)
+    const faq = schema["@graph"].find((item) => item["@type"] === "FAQPage")
+    assert(website && app && faq, `WebSite, WebApplication and FAQPage schema on ${path}`)
+    assert.equal(website["@id"], origin + "/#website")
+    assert.equal(website.url, origin + "/")
     assert.equal(website.name, meta("og:site_name"))
-    assert.equal(app.url, website.url)
+    assert.equal(app.url, origin + path)
     assert.equal(app.isPartOf["@id"], website["@id"])
+    assert.equal(meta("og:image"), origin + (path === "/" ? "/og-home.png" : "/og-home-ru.png"))
+    assert.equal(meta("og:image:width"), "1200")
+    assert.equal(meta("og:image:height"), "630")
+    const twitterImage = select("meta", "name", "twitter:image")[0]?.attrs?.content
+    assert(twitterImage, `twitter:image on ${path}`)
+    await checkUrl(meta("og:image"), path)
+    await checkUrl(twitterImage, path)
+    assert.deepEqual(await pngSize(resolve(root, `.${new URL(meta("og:image")).pathname}`)), [1200, 630], `OG image dimensions on ${path}`)
     await checkUrl(app.license, path)
+    const visibleFaq = nodes.filter((node) => node.tag === "details").map((item) => {
+      const children = flatten(item.content || [])
+      const summary = children.find((child) => child.tag === "summary")
+      const answer = children.find((child) => child.tag === "p")
+      return { name: text(summary).trim(), text: text(answer).trim() }
+    })
+    const schemaFaq = faq.mainEntity.map((item) => ({ name: item.name, text: item.acceptedAnswer?.text }))
+    assert(visibleFaq.length > 0, `Visible FAQ on ${path}`)
+    assert.deepEqual(visibleFaq, schemaFaq, `FAQ schema must match visible questions and answers on ${path}`)
+    const alternate = Object.fromEntries(select("link", "rel", "alternate").map((node) => [node.attrs.hreflang, node.attrs.href]))
+    assert.deepEqual(Object.keys(alternate).sort(), ["en", "ru", "x-default"], `hreflang set on ${path}`)
+    assert.equal(alternate[path === "/" ? "en" : "ru"], origin + path, `Self hreflang on ${path}`)
+    assert.equal(alternate["x-default"], origin + "/")
+    homeAlternates.set(path, alternate)
     continue
   }
   if (indexRoutes.includes(path)) {
@@ -131,6 +162,10 @@ for (const [path, { nodes }] of pages) {
   assert(cover?.attrs.alt && cover.attrs.srcset && cover.attrs.sizes, `Responsive accessible cover on ${path}`)
   assert(cover.attrs.srcset.split(",").length >= 3, `Cover widths on ${path}`)
 }
+assert.equal(homeAlternates.get("/").ru, origin + "/ru/", "Home page must reference the Russian hreflang")
+assert.equal(homeAlternates.get("/ru/").en, origin + "/", "Russian page must reference the English hreflang")
+await checkUrl("/sample-note.wav", "/")
+
 // A pair of articles can point to each other but still rely on the index for discovery.
 const depth = new Map([["/", 0]])
 for (const [path, distance] of depth) {

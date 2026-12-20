@@ -1,5 +1,6 @@
 import { ListBox, Select } from "@heroui/react"
 import { Cpu } from "lucide-react"
+import { format, t } from "@/lib/i18n"
 import { isModelId, modelLanguageLabel, models, type ModelId } from "@/lib/models"
 
 type Props = {
@@ -13,8 +14,8 @@ export function ModelPicker({ model, exclude, onModel, disabled }: Props) {
   const comparing = model === undefined
   return (
     <Select className={comparing ? "composer-select compare-select" : "composer-select model-select"}
-      aria-label={comparing ? "Try another model" : "Transcription model"}
-      value={model ?? null} placeholder="Try another model" isDisabled={disabled}
+      aria-label={comparing ? t.models.compareLabel : t.models.pickerLabel}
+      value={model ?? null} placeholder={t.models.compareLabel} isDisabled={disabled}
       onChange={(value) => { if (isModelId(value)) onModel(value) }}>
       <Select.Trigger><Cpu aria-hidden="true" /><Select.Value /><Select.Indicator /></Select.Trigger>
       <Select.Popover className="composer-menu">
@@ -23,9 +24,9 @@ export function ModelPicker({ model, exclude, onModel, disabled }: Props) {
             <ListBox.Item id={id} key={id} textValue={option.label}>
               <span>
                 {option.label}
-                <small className="model-language-note">{modelLanguageLabel(option) ?? "Multilingual"}</small>
+                <small className="model-language-note">{modelLanguageLabel(option) ?? t.languages.multilingual}</small>
               </span>
-              <span className="model-size">{option.weight} MB</span><ListBox.ItemIndicator />
+              <span className="model-size">{format(t.models.size, { size: option.weight })}</span><ListBox.ItemIndicator />
             </ListBox.Item>
           ))}
         </ListBox>

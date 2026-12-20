@@ -1,4 +1,5 @@
 import "./analytics.css"
+import { t } from "./lib/i18n"
 import {
   analyticsAvailable,
   analyticsPreferenceKey,
@@ -10,14 +11,14 @@ import {
 if (analyticsAvailable) {
   const panel = document.createElement("section")
   panel.className = "analytics-panel"
-  panel.setAttribute("aria-label", "Analytics settings")
+  panel.setAttribute("aria-label", t.analytics.label)
   panel.innerHTML = `
-    <h2>Privacy &amp; analytics</h2>
-    <p>With your permission, Google Analytics uses cookies to count visits and see which features people use. Audio and transcripts stay on your device.</p>
-    <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a>
+    <h2>${t.analytics.title}</h2>
+    <p>${t.analytics.body}</p>
+    <a href="https://policies.google.com/technologies/partner-sites">${t.analytics.more}</a>
     <div class="analytics-actions">
-      <button type="button" value="declined">Decline</button>
-      <button type="button" value="allowed">Allow analytics</button>
+      <button type="button" value="declined">${t.analytics.decline}</button>
+      <button type="button" value="allowed">${t.analytics.allow}</button>
     </div>
   `
 

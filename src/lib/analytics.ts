@@ -4,7 +4,16 @@ export const analyticsAvailable = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(m
 
 export const analyticsPreferenceKey = "dictator-bot-analytics"
 export type AnalyticsChoice = "allowed" | "declined"
-type AnalyticsEvent = "recording_started" | "audio_file_added" | "transcription_started" | "transcription_completed"
+type AnalyticsEvent =
+  | "recording_started"
+  | "audio_file_added"
+  | "transcription_started"
+  | "transcription_completed"
+  | "transcription_failed"
+  | "model_selected"
+  | "preload_clicked"
+  | "sample_clicked"
+export type AnalyticsParams = Record<string, string | number | boolean>
 declare global {
   interface Window {
     dataLayer?: IArguments[]
@@ -66,6 +75,6 @@ export function applyAnalyticsChoice(next: AnalyticsChoice | null) {
   }
 }
 
-export function trackAnalytics(event: AnalyticsEvent) {
-  if (choice === "allowed" && tagQueued) gtag("event", event)
+export function trackAnalytics(event: AnalyticsEvent, params?: AnalyticsParams) {
+  if (choice === "allowed" && tagQueued) gtag("event", event, params)
 }

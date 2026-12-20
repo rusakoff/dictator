@@ -1,6 +1,7 @@
 import { env, ones, pipeline, Tensor, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers"
 import { SAMPLE_RATE } from "./audio"
 import { loadGigaAm } from "./gigaam"
+import { translate } from "./i18n"
 import { speechLanguages, type SpeechLanguage } from "./languages"
 import { modelLanguageLabel, models, type ModelDefinition, type ModelId } from "./models"
 import { transcribeChunks } from "./speech-chunks"
@@ -138,12 +139,13 @@ async function detectLanguage({ model, processor }: AutomaticSpeechRecognitionPi
 }
 
 self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
+  const tx = translate(data.locale ?? "en")
   let recognizer: Recognizer
   try {
     recognizer = await load(data.model)
     send({ type: "ready" })
   } catch {
-    send({ type: "error", message: "Couldn't load the model. Check your connection and try again." })
+    send({ type: "error", message: tx.errors.workerModelLoad })
     return
   }
   if (data.type === "preload") return
@@ -153,9 +155,9 @@ self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
     const result = await recognizer.transcribe(data.audio, data.language)
     send({ type: "result", ...result, processingMs: performance.now() - started })
   } catch {
-    const hint = data.language === "auto" && !modelLanguageLabel(models[data.model])
-      ? "Select the spoken language or try a shorter file."
-      : "Try a shorter audio file."
-    send({ type: "error", message: `Couldn't transcribe this audio. ${hint}` })
+    const message = data.language === "auto" && !modelLanguageLabel(models[data.model])
+      ? tx.errors.workerTranscribeAuto
+      : tx.errors.workerTranscribe
+    send({ type: "error", message })
   }
 }

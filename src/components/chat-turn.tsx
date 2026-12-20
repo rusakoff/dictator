@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Button, Spinner, TextArea } from "@heroui/react"
 import { ArrowDownToLine, Check, Copy, FileAudio, Pencil, RotateCcw, Trash2, X } from "lucide-react"
 import { ModelPicker } from "@/components/model-picker"
+import { format, getLocale, t } from "@/lib/i18n"
 import { timecode } from "@/lib/audio"
 import { speechLanguageName } from "@/lib/languages"
 import { models, type ModelId } from "@/lib/models"
@@ -39,8 +40,11 @@ export function ChatTurn({ turn, replay, busy, onCompare, onRetry, onDismiss, on
   const [url, setUrl] = useState("")
   const [draft, setDraft] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
-  const model = turn.model ? models[turn.model]?.label ?? "Transcript" : "Transcript"
+  const model = turn.model ? models[turn.model]?.label ?? t.turn.transcript : t.turn.transcript
   const language = speechLanguageName(record?.language)
+  const processingSeconds = record?.processingMs !== undefined
+    ? new Intl.NumberFormat(getLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(record.processingMs / 1000)
+    : ""
 
   useEffect(() => {
     const objectUrl = audio ? URL.createObjectURL(audio) : ""
@@ -59,7 +63,7 @@ export function ChatTurn({ turn, replay, busy, onCompare, onRetry, onDismiss, on
       await navigator.clipboard.writeText(record.text)
       setCopied(true)
     } catch {
-      onNotice("Couldn't copy the transcript. You can download it as a TXT file.")
+      onNotice(t.errors.copyFailed)
     }
   }
 
@@ -68,20 +72,20 @@ export function ChatTurn({ turn, replay, busy, onCompare, onRetry, onDismiss, on
     const anchor = document.createElement("a")
     anchor.href = objectUrl
     const name = record.title.replace(/\.(mp3|wav|m4a|webm|ogg|flac|aac)$/i, "").replace(/[\\/:*?"<>|]/g, "-")
-    anchor.download = `${name || "Transcript"}.txt`
+    anchor.download = `${name || t.app.transcriptFileName}.txt`
     anchor.click()
     window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
   }
 
   return (
-    <article className="chat-turn" aria-label={`Transcription of ${turn.title}`}>
+    <article className="chat-turn" aria-label={format(t.turn.transcriptionOf, { title: turn.title })}>
       <div className="audio-message">
         <div className="audio-message-title">
           <FileAudio aria-hidden="true" />
           <span dir="auto">{turn.title}</span>
           {seconds !== undefined && <time>{timecode(seconds)}</time>}
         </div>
-        {url && <audio src={url} controls preload="metadata" aria-label="Play sent audio" />}
+        {url && <audio src={url} controls preload="metadata" aria-label={t.turn.playSentAudio} />}
       </div>
       <div className="transcript-message">
         <span className="message-mark" aria-hidden="true"><span className="brand-mark" /></span>
@@ -90,28 +94,28 @@ export function ChatTurn({ turn, replay, busy, onCompare, onRetry, onDismiss, on
             <strong>{model}</strong>
             {language && <span>{language}</span>}
             {record?.processingMs !== undefined && (
-              <span className="processing-time" title="Recognition time after the model is loaded">
-                {(record.processingMs / 1000).toFixed(2)} s processing
+              <span className="processing-time" title={t.turn.processingTitle}>
+                {format(t.turn.processing, { seconds: processingSeconds })}
               </span>
             )}
           </header>
           {record ? (
             draft !== null ? (
               <>
-                <TextArea autoFocus value={draft} onChange={(event) => setDraft(event.target.value)} dir="auto" lang={record.language} aria-label="Edit transcript" className="transcript-editor" />
+                <TextArea autoFocus value={draft} onChange={(event) => setDraft(event.target.value)} dir="auto" lang={record.language} aria-label={t.turn.editTranscript} className="transcript-editor" />
                 <div className="message-actions">
-                  <Button size="sm" variant="outline" onPress={() => setDraft(null)}>Cancel</Button>
-                  <Button size="sm" isDisabled={!draft.trim()} onPress={() => { onEdit(record.id, draft); setDraft(null) }}>Save</Button>
+                  <Button size="sm" variant="outline" onPress={() => setDraft(null)}>{t.turn.cancel}</Button>
+                  <Button size="sm" isDisabled={!draft.trim()} onPress={() => { onEdit(record.id, draft); setDraft(null) }}>{t.turn.save}</Button>
                 </div>
               </>
             ) : (
               <>
                 <p className="transcript-text" lang={record.language} dir="auto">{record.text}</p>
-                <div className="message-actions" role="group" aria-label="Transcript actions">
-                  <Button isIconOnly size="sm" variant="ghost" aria-label={copied ? "Transcript copied" : "Copy transcript"} onPress={() => void copy(record)}>{copied ? <Check /> : <Copy />}</Button>
-                  <Button isIconOnly size="sm" variant="ghost" aria-label="Download transcript" onPress={() => download(record)}><ArrowDownToLine /></Button>
-                  <Button isIconOnly size="sm" variant="ghost" aria-label="Edit transcript" onPress={() => setDraft(record.text)}><Pencil /></Button>
-                  <Button isIconOnly size="sm" variant="ghost" aria-label="Delete transcript" onPress={() => onDelete(record)}><Trash2 /></Button>
+                <div className="message-actions" role="group" aria-label={t.turn.transcriptActions}>
+                  <Button isIconOnly size="sm" variant="ghost" aria-label={copied ? t.turn.copied : t.turn.copyTranscript} onPress={() => void copy(record)}>{copied ? <Check /> : <Copy />}</Button>
+                  <Button isIconOnly size="sm" variant="ghost" aria-label={t.turn.downloadTranscript} onPress={() => download(record)}><ArrowDownToLine /></Button>
+                  <Button isIconOnly size="sm" variant="ghost" aria-label={t.turn.editTranscript} onPress={() => setDraft(record.text)}><Pencil /></Button>
+                  <Button isIconOnly size="sm" variant="ghost" aria-label={t.turn.deleteTranscript} onPress={() => onDelete(record)}><Trash2 /></Button>
                   {replay && (
                     <ModelPicker exclude={record.model} disabled={busy}
                       onModel={(target) => onCompare({ blob: replay, name: record.title, seconds: record.seconds }, target)} />
@@ -123,14 +127,14 @@ export function ChatTurn({ turn, replay, busy, onCompare, onRetry, onDismiss, on
             <>
               <p className="composer-error" role="alert">{attempt.error}</p>
               <div className="message-actions">
-                <Button size="sm" variant="outline" isDisabled={busy} onPress={() => onRetry(attempt)}><RotateCcw /> Retry</Button>
-                <Button isIconOnly size="sm" variant="ghost" aria-label="Dismiss failed recording" onPress={() => onDismiss(attempt.id)}><X /></Button>
+                <Button size="sm" variant="outline" isDisabled={busy} onPress={() => onRetry(attempt)}><RotateCcw /> {t.turn.retry}</Button>
+                <Button isIconOnly size="sm" variant="ghost" aria-label={t.turn.dismissFailed} onPress={() => onDismiss(attempt.id)}><X /></Button>
               </div>
             </>
           ) : (
             <p className="transcription-status" role="status"><Spinner size="sm" color="current" />
-              {attempt?.status === "loading" ? `Loading model${attempt.progress ? ` · ${attempt.progress}%` : "…"}`
-                : attempt?.status === "preparing" ? "Preparing audio…" : "Transcribing audio…"}
+              {attempt?.status === "loading" ? `${t.turn.loadingModel}${attempt.progress ? ` · ${attempt.progress}%` : "…"}`
+                : attempt?.status === "preparing" ? t.turn.preparingAudio : t.turn.transcribingAudio}
             </p>
           )}
         </div>
