@@ -52,6 +52,7 @@ Research snapshot from December 7, 2026. Each indexable route has one main reade
 | `/blog/transcribe-overlapping-speech/` | how to transcribe overlapping speech | transcript simultaneous speakers, mark crosstalk in transcript | Preserve simultaneous speech and uncertainty in a readable interview transcript. |
 
 | `/blog/transcribe-audio-with-background-music/` | how to transcribe audio with background music | speech over music transcript, voice track for transcription, music cues in transcript | Find an aligned voice track, check masked speech against the finished mix, and record meaningful music cues. |
+| `/blog/transcribe-whatsapp-voice-message/` | how to transcribe a WhatsApp voice message | WhatsApp voice note to text, save WhatsApp .opus audio | Use WhatsApp's on-device transcript or save the .opus file, make an .ogg copy, and transcribe it locally in the browser. |
 
 The site home serves people who want to run the tool. `/ru/` is a Russian-language equivalent of `/` with its own canonical URL and mutual hreflang links; blog guides remain in English and `/studio/` remains the English app route. The general file guide answers how to work with an existing recording. The long-recording guide covers selecting export ranges, checking joins, and converting clip times back to the original recording. Keep the Voice Memos article focused on Apple's transcript and the transfer from Voice Memos to Files. Keep the model comparison focused on choosing a model, and use the privacy guide for network and storage details. The local-versus-cloud guide helps choose a route for one recording; its provider-specific conditions support that choice rather than repeat the Dictator.bot storage guide. The editing guide begins with a completed draft.
 
@@ -62,5 +63,7 @@ The Tiny vs Tiny.en article is prepared for December 4, 2026, with a December 3 
 The December 7 Tiny.en vs Moonshine Tiny comparison asks how quickly a short English note turns into usable text and whether the last instruction survives. The December 4 test pairs four new clips and exact transcripts with browser click-to-text timings and cache records.
 
 The December 8 Moonshine Tiny vs Moonshine Base comparison asks whether moving up a size in the same model family reduces the corrections needed for ready-to-use English text. The December 7 test provides four new WAVs, matching reference scripts, unedited transcripts, and separate preload and recognition timings. It leaves proofreading time unquantified.
+
+The December 20 WhatsApp voice message guide covers WhatsApp's on-device transcript and the `.opus` to `.ogg` copy step for browser transcription. Its synthetic `voice-note.opus` sample has a reference transcript and FFprobe output. The article does not claim a transcription accuracy result.
 
 The research used public search results to distinguish tutorials, product pages, Apple support queries, model comparisons, and editorial guidance. No Search Console, Wordstat, or account-level keyword data was used. The article sources document technical and product claims.

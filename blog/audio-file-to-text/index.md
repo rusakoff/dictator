@@ -21,6 +21,8 @@ MP3, WAV, and M4A are good formats to try first. Dictator.bot uses your browserâ
 
 Dictator.bot accepts files up to 64 MB and recordings up to 10 minutes. A small compressed file can still exceed the duration limit. Split a longer recording at a natural break and name the parts in order. Save the original, especially if you need to verify a quote against its original playback time later. Follow the [guide to transcribing a long recording in sections](/blog/transcribe-long-audio/) to choose the cuts and join the text without losing the original timing.
 
+Voice notes exported from messaging apps often arrive as an Ogg Opus file with an `.opus` extension. See [how to transcribe a WhatsApp voice message](/blog/transcribe-whatsapp-voice-message/) for the `.ogg` copy step and a downloadable sample.
+
 | What you see | What to try |
 | --- | --- |
 | The attachment is empty | Download the full recording to your device and select that copy. |
