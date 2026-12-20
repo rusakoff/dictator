@@ -45,6 +45,8 @@ Run the two test clips in [Dictator Studio](/studio/) with the same model and sp
 
 Once you have a useful setting, apply it to a copy of the full recording and [export an audio file for transcription](/blog/audio-file-to-text/). Keep a note of what you did if the transcript will be reviewed later. A marker such as “background noise covers the address at 02:14” helps a reviewer more than a guessed address. [Proofread the transcript against the recording](/blog/edit-an-audio-transcript/).
 
+If long gaps remain after cleanup, see [how to remove silence before transcription](/blog/remove-silence-audio-transcription/) and keep track of the changed timeline.
+
 ## Sources
 
 - [Audacity's Noise Reduction manual](https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/)
