@@ -41,7 +41,7 @@ Keep the original timing within each export. If you remove a stretch of silence 
 
 Open Dictator Studio, choose **Attach audio**, and select `interview-01`. Choose the spoken language if you know it and select **Transcribe**. Save the result with **Download transcript** or use **Copy transcript** to paste it into your working document. Keep the matching part number on each text file or heading as you repeat the process. [Open Dictator Studio](/studio/)
 
-Check the first result before running the rest. If the [language is wrong](/blog/fix-transcript-in-wrong-language/) or whole phrases are missing, resolve that on the first clip. Review unfamiliar names and technical terms with the recording or any notes you have.
+Check the first result before running the rest. If the [language is wrong](/blog/fix-transcript-in-wrong-language/) or whole phrases are missing, resolve that on the first clip. Review unfamiliar names and technical terms with the recording or any notes you have. For a class lecture, the [lecture transcription and study notes workflow](/blog/transcribe-lecture-recording/) covers technical terms, slide references, and a note template to use after the clips are checked.
 
 ## Join the drafts and check the cuts
 
