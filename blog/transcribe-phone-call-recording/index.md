@@ -28,7 +28,7 @@ Google's help page says Google Voice recordings appear in the **Calls** tab, whe
 
 On Android, call recording is not part of one shared menu. Where it exists, it comes from the phone maker's dialer, the carrier, or a separate recorder app. Open that app's recording list or the Files app, find the entry with the right date and number, and use its share or export action to save a copy.
 
-If you only need the gist and the iPhone transcript is available, read it in Notes first. For an editable copy, a language or region without the built-in transcript, or a second model's view, export the audio and continue below. Memos recorded outside the Phone app follow a different path.
+If you only need the gist and the iPhone transcript is available, read it in Notes first. For an editable copy, a language or region without the built-in transcript, or a second model's view, export the audio and continue below. Memos recorded outside the Phone app follow a different path. A message someone left you is stored separately from a call recording; for that case, see [how to transcribe a voicemail](/blog/transcribe-voicemail/).
 
 ## Check the exported file before transcribing
 
