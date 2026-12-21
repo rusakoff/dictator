@@ -41,7 +41,7 @@ If you add chapters via an episode description for Apple Podcasts, Apple asks yo
 
 Open each link. Play the first chapter and a later chapter to make sure they point to the right moments. Confirm names, episode numbers, and anything a listener would need to follow up. If the episode was already assembled from a long recording, use the edited episode timestamps in the notes and keep the source recording references in your working copy.
 
-For a fresh audio clip, create a draft transcript in [Dictator Studio](/studio/), then use it to identify candidate chapters. Keep your final notes short enough that a listener can see the topics and links at a glance.
+For a fresh episode, [transcribe the final audio](/blog/transcribe-podcast-episode/) in Dictator Studio, then use the checked transcript to identify candidate chapters. Keep your final notes short enough that a listener can see the topics and links at a glance.
 
 ## Sources
 
