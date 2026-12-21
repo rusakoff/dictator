@@ -38,6 +38,8 @@ If **View Transcript** and **Copy Transcript** are still missing, [save the reco
 
 Keep the original voice memo until you have checked the text. If you need to cut a long memo into sections, edit a copy and put the sections in playback order. Apple’s export instructions describe how the standard M4A handles layered recordings. [Apple’s Voice Memos export guide](https://support.apple.com/en-ie/guide/iphone/iph831c37815/26/ios/26)
 
+A call recorded in the Phone app is saved separately in Notes. For that path, including how to save the audio and check the transcript, see [how to transcribe a phone call recording](/blog/transcribe-phone-call-recording/).
+
 ## Transcribe the saved memo in Safari
 
 Open [Dictator Studio](/studio/), tap **Attach audio**, and select the memo from Files. Choose the spoken language if you know it, then tap **Transcribe**. Selecting an existing file uses the file picker. Microphone permission is only needed when you choose to record in the site.
