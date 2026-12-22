@@ -16,6 +16,8 @@ related:
 
 Open the recording inside the Recorder app and play the first few seconds. Check that you have the right take. The transcript and the audio are two different things you can share from Recorder, so decide which one you need before opening the share menu.
 
+If you recorded on a Samsung Galaxy phone instead, the [Samsung Voice Recorder guide](/blog/transcribe-samsung-voice-recorder/) covers its Transcript Assist view and Voice file export.
+
 ## Check the existing transcript
 
 Tap **Transcript** within the recording if that view is available. If the text already covers the language and words you expect, use Recorder’s transcript sharing option. Google documents sharing an individual recording as text or audio, and certain options depend on the phone and app version. Review any names or times against the audio before using the exported text in notes.
