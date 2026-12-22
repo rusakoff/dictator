@@ -37,6 +37,8 @@ Voice notes exported from messaging apps often arrive as an Ogg Opus file with a
 3. Choose **Whisper Tiny** for the smaller initial download. Use **Transcribe** to start. Your browser may spend time fetching the model on the first run, then decoding and transcribing the recording.
 4. Review the result while the audio player is available. Use **Edit transcript** and **Save** for corrections, then **Copy transcript** or **Download transcript** to take the result into another app.
 
+If you use Microsoft 365 and want the transcript inside a Word document, [Word's Transcribe pane](/blog/transcribe-audio-to-text-in-word/) accepts WAV, MP4, M4A, and MP3 uploads and saves the audio in OneDrive; that guide covers its account requirements and monthly quota.
+
 On a mixed-language recording, split at a language change when there is a clear boundary and transcribe each part with its own setting. For an iPhone recording still inside Apple’s recorder, follow the steps for [saving a Voice Memo to Files](/blog/transcribe-iphone-voice-memos/).
 
 Attaching an existing file uses the file picker. If you switch to **Record** and get a permission error or silence, [check the browser microphone](/blog/browser-microphone-not-working/) before making another recording.
