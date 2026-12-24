@@ -20,7 +20,7 @@ Start on the computer that recorded the meeting. Keep the original Zoom folder i
 
 Open `Documents/Zoom` on the computer that recorded the meeting and find the folder for its date. If you saved recordings elsewhere, open **Settings** in the Zoom desktop app and select **Recording**. Under **Local recording storage**, click **Open** next to the storage location.
 
-Play the first few seconds of the M4A to confirm the meeting before attaching or editing it. The example names below use Zoom's default naming pattern. If the host recorded to the cloud, open the recording in the Zoom web portal and download the audio if your account has access and an audio-only file is available.
+Play the first few seconds of the M4A to confirm the meeting before attaching or editing it. The example names below use Zoom's default naming pattern. If the host recorded to the cloud, open the recording in the Zoom web portal and download the audio if your account has access and an audio-only file is available. For a local Webex recording, the [Webex local recording guide](/blog/transcribe-webex-local-recording/) covers the MP4, ARF, and WRF formats and the audio extraction step before transcription.
 
 | File in the recording folder | When to use it |
 | --- | --- |
