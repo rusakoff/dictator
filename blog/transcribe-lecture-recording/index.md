@@ -59,7 +59,7 @@ Keep the checked transcript as the source record. Read it while replaying the cl
 
 When a word remains unclear after two listens, mark the gap with a timestamp from the clip, for example `[unclear, 00:42]`. Add the clip's start time to that local timestamp when you refer back to the full lecture. A passage 42 seconds into `lecture-02`, which starts at `08:20`, begins at `09:02` in the original recording. The [transcript editing guide](/blog/edit-an-audio-transcript/) explains how to mark uncertainty without filling gaps from context.
 
-If a single name or term matters for an assignment or quotation, check its spelling against the lecture slides, reading list, or another course source. For a quotation you plan to publish, [verify the words against the recording](/blog/verify-a-quote-against-a-recording/) before sharing them.
+If a single name or term matters for an assignment or quotation, check its spelling against the lecture slides, reading list, or another course source. For a quotation you plan to publish, [verify the words against the recording](/blog/verify-a-quote-against-a-recording/) before sharing them. A church service uses a similar workflow, with its own checks for Scripture references and a shorter notes template; see the [sermon recording guide](/blog/transcribe-sermon-recording/).
 
 ## Turn the checked transcript into study notes
 
