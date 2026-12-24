@@ -44,6 +44,8 @@ Save the labeling convention with the file if the transcript will be reviewed by
 
 When voices speak at the same time, see [how to transcribe overlapping speech](/blog/transcribe-overlapping-speech/) for a way to mark both lines and keep unclear words visible.
 
+For a group session with several participants, use the [focus group transcription guide](/blog/transcribe-focus-group-discussion/) for recording consent, a participant map, and an anonymized summary template.
+
 ## Sources
 
 - [U.S. National Park Service interview transcription guide](https://www.nps.gov/articles/000/oral-history-resources-interview-transcribing.htm)
